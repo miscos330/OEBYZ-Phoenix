@@ -16,7 +16,8 @@
                     }
                 }
                 text_single = { text = "OE_RW_ASSIM_FLAVOR" fontsize = 17 multiline = yes autoresize = yes layoutpolicy_horizontal = expanding }
-                # fx27 UI-2 (Decision 309): O(1) client-side 4-region filter bar (GetVariableSystem).
+                # [V96_FILTER_BEGIN]
+                # v96.0 Wave A: O(1) client-side 6-region (3x2) filter bar covering all 31 Imperial Romanization movements.
                 vbox = {
                     name = "oe_ui2_assim_filter_bar"
                     layoutpolicy_horizontal = expanding
@@ -56,10 +57,6 @@
                             onclick = "[GetVariableSystem.Set('oe_assim_reg','balkan')]"
                             down = "[GetVariableSystem.HasValue('oe_assim_reg','balkan')]"
                         }
-                    }
-                    hbox = {
-                        layoutpolicy_horizontal = expanding
-                        spacing = 4
                         button_secondary_tab_alt = {
                             layoutpolicy_horizontal = expanding
                             size = { -1 30 }
@@ -68,6 +65,10 @@
                             onclick = "[GetVariableSystem.Set('oe_assim_reg','anatolia')]"
                             down = "[GetVariableSystem.HasValue('oe_assim_reg','anatolia')]"
                         }
+                    }
+                    hbox = {
+                        layoutpolicy_horizontal = expanding
+                        spacing = 4
                         button_secondary_tab_alt = {
                             layoutpolicy_horizontal = expanding
                             size = { -1 30 }
@@ -76,8 +77,25 @@
                             onclick = "[GetVariableSystem.Set('oe_assim_reg','medwest')]"
                             down = "[GetVariableSystem.HasValue('oe_assim_reg','medwest')]"
                         }
+                        button_secondary_tab_alt = {
+                            layoutpolicy_horizontal = expanding
+                            size = { -1 30 }
+                            blockoverride "tab_text" { text = "OE_V96_ASSIM_TAB_EAST_SILK" fontsize = 13 }
+                            tooltip = "OE_V96_ASSIM_TAB_EAST_SILK_TT"
+                            onclick = "[GetVariableSystem.Set('oe_assim_reg','east_silk')]"
+                            down = "[GetVariableSystem.HasValue('oe_assim_reg','east_silk')]"
+                        }
+                        button_secondary_tab_alt = {
+                            layoutpolicy_horizontal = expanding
+                            size = { -1 30 }
+                            blockoverride "tab_text" { text = "OE_V96_ASSIM_TAB_NORTH_STEPPE" fontsize = 13 }
+                            tooltip = "OE_V96_ASSIM_TAB_NORTH_STEPPE_TT"
+                            onclick = "[GetVariableSystem.Set('oe_assim_reg','north_steppe')]"
+                            down = "[GetVariableSystem.HasValue('oe_assim_reg','north_steppe')]"
+                        }
                     }
                 }
+                # [V96_FILTER_END]
                 hbox = {
                     name = "oe_rw_turkish_assimilation_row"
                     visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','anatolia'))]"
@@ -798,6 +816,393 @@
                         }
                     }
                 }
+                # [V96_ROWS_BEGIN]
+                hbox = {
+                    name = "oe_v96_hibernia_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','north_steppe'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_HIBERNIA_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_HIBERNIA_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_hibernia_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_HIBERNIA_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_hibernia_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_hibernia_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_hibernia_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_hibernia_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_hibernia_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_hibernia_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_hibernia_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_hibernia_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_hibernia_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_hibernia_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_hibernia_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_scandinavia_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','north_steppe'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_SCANDINAVIA_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_SCANDINAVIA_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_scandinavia_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_SCANDINAVIA_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_scandinavia_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_scandinavia_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_scandinavia_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_scandinavia_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_scandinavia_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_scandinavia_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_scandinavia_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_scandinavia_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_scandinavia_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_scandinavia_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_scandinavia_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_poland_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','north_steppe'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_POLAND_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_POLAND_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_poland_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_POLAND_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_poland_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_poland_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_poland_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_poland_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_poland_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_poland_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_poland_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_poland_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_poland_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_poland_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_poland_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_baltic_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','north_steppe'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_BALTIC_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_BALTIC_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_baltic_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_BALTIC_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_baltic_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_baltic_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_baltic_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_baltic_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_baltic_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_baltic_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_baltic_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_baltic_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_baltic_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_baltic_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_baltic_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_ruthenia_rus_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','north_steppe'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_RUTHENIA_RUS_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_RUTHENIA_RUS_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_ruthenia_rus_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_RUTHENIA_RUS_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_ruthenia_rus_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_ruthenia_rus_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_ruthenia_rus_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_ruthenia_rus_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_ruthenia_rus_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_ruthenia_rus_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_ruthenia_rus_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_rus_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_ruthenia_rus_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_ruthenia_rus_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_ruthenia_rus_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_steppes_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','north_steppe'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_STEPPES_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_STEPPES_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_steppes_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_STEPPES_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_steppes_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_steppes_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_steppes_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_steppes_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_steppes_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_steppes_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_steppes_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_steppe_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_steppes_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_steppes_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_steppes_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_north_caucasus_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','east_silk'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_NORTH_CAUCASUS_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_NORTH_CAUCASUS_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_north_caucasus_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_NORTH_CAUCASUS_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_north_caucasus_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_north_caucasus_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_north_caucasus_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_north_caucasus_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_north_caucasus_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_north_caucasus_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_north_caucasus_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_caucasus_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_north_caucasus_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_north_caucasus_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_north_caucasus_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_persia_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','east_silk'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_PERSIA_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_PERSIA_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_persia_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_PERSIA_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_persia_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_persia_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_persia_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_persia_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_persia_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_persia_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_persia_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_persia_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_persia_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_persia_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_persia_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_khorasan_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','east_silk'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_KHORASAN_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_KHORASAN_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_khorasan_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_KHORASAN_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_khorasan_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_khorasan_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_khorasan_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_khorasan_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_khorasan_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_khorasan_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_khorasan_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_khorasan_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_khorasan_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_khorasan_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_khorasan_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_indus_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','east_silk'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_INDUS_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_INDUS_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_indus_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_INDUS_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_indus_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_indus_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_indus_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_indus_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_indus_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_indus_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_indus_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_indus_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_indus_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_indus_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_indus_tooltip }
+                        }
+                    }
+                }
+                hbox = {
+                    name = "oe_v96_aethiopia_assimilation_row"
+                    visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','east_silk'))]"
+                    layoutpolicy_horizontal = expanding spacing = 14
+                    margin = { 10 8 }
+                    using = bg_paper_card
+                    using = bg_cabinet_card_frame
+                    vbox = {
+                        layoutpolicy_horizontal = expanding spacing = 6
+                        text_single = { text = "OE_V96_ASSIM_AETHIOPIA_ROW" fontsize = 20 layoutpolicy_horizontal = expanding }
+                        text_single = { text = "OE_V96_ASSIM_AETHIOPIA_WAITING" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[Not(GetScriptedGui('oe_v96_aethiopia_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]" }
+                        text_single = { text = "OE_V96_ASSIM_AETHIOPIA_STARTED" fontsize = 16 layoutpolicy_horizontal = expanding visible = "[GetScriptedGui('oe_v96_aethiopia_romanization_started').IsShown(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]" }
+                    }
+                    widget = {
+                        name = "oe_v96_aethiopia_button_host"
+                        size = { 72 72 }
+                        tooltipwidget = { using = oe_v96_assim_aethiopia_tooltip }
+                        mission_task_card_button = {
+                            name = "oe_v96_start_aethiopia_romanization_button"
+                            size = { 72 72 } text = ""
+                            enabled = "[GetScriptedGui('oe_v96_start_aethiopia_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            tooltipwidget = { using = oe_v96_assim_aethiopia_tooltip }
+                            onclick = "[GetScriptedGui('oe_v96_start_aethiopia_romanization').Execute(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End)]"
+                            icon = { size = { 52 52 } parentanchor = center texture = "gfx/interface/icons/movement/oe_v96_aethiopia_identity_movement.dds" alwaystransparent = yes }
+                        }
+                        widget = {
+                            name = "oe_v96_aethiopia_disabled_hover"
+                            ignore_layout = yes
+                            parentanchor = left|top widgetanchor = left|top size = { 72 72 }
+                            alwaystransparent = no
+                            visible = "[Not(GetScriptedGui('oe_v96_start_aethiopia_romanization').IsValid(GuiScope.SetRoot(InternationalOrganizationsView.GetPlayer.MakeScope).End))]"
+                            tooltipwidget = { using = oe_v96_assim_aethiopia_tooltip }
+                        }
+                    }
+                }
+                # [V96_ROWS_END]
                 hbox = {
                     name = "oe_rw_pentarchy_assimilation_row"
                     visible = "[Or(Or(Not(GetVariableSystem.Exists('oe_assim_reg')),GetVariableSystem.HasValue('oe_assim_reg','all')),GetVariableSystem.HasValue('oe_assim_reg','balkan'))]"

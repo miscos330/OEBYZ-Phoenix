@@ -1,4 +1,5 @@
-﻿# Project Phoenix v45.0 — 20 Original HRE Interactive Situation Generic Actions (5 per Situation).
+﻿# [v100.1_ai_throttled]
+# Project Phoenix v45.0 — 20 Original HRE Interactive Situation Generic Actions (5 per Situation).
 # Strictly R09/R10/R11/R12/R49/R53 compliant (automation_tick = never, ai_tick = monthly, ai_will_do).
 
 oe_v45_hre_act_codify_seven_electorates = {
@@ -29,7 +30,7 @@ oe_v45_hre_act_codify_seven_electorates = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -44,6 +45,7 @@ oe_v45_hre_act_codify_seven_electorates = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -85
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_seven_electorates years = 10 mode = replace }
@@ -53,13 +55,13 @@ oe_v45_hre_act_codify_seven_electorates = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_constitution } } set_variable = { name = oe_v45_hre_constitution value = 0 } }
-			if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } change_variable = { name = oe_v45_hre_constitution add = 12 } } else = { change_variable = { name = oe_v45_hre_constitution add = -10 } }
+			if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_constitution add = 12 } } else = { change_variable = { name = oe_v45_hre_constitution add = 4 } } } else = { if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_constitution add = -10 } } else = { change_variable = { name = oe_v45_hre_constitution add = -4 } } }
 			if = { limit = { var:oe_v45_hre_constitution > 100 } set_variable = { name = oe_v45_hre_constitution value = 100 } }
 			if = { limit = { var:oe_v45_hre_constitution < -100 } set_variable = { name = oe_v45_hre_constitution value = -100 } }
 			set_variable = { name = oe_v45_hre_constitution_bar value = var:oe_v45_hre_constitution }
 			change_variable = { name = oe_v45_hre_constitution_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_bull_codification } } set_variable = { name = oe_v45_hre_bull_codification value = 20 } }
-			change_variable = { name = oe_v45_hre_bull_codification add = 14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_bull_codification add = 14 } } else = { change_variable = { name = oe_v45_hre_bull_codification add = 5 } }
 			if = { limit = { var:oe_v45_hre_bull_codification > 100 } set_variable = { name = oe_v45_hre_bull_codification value = 100 } }
 			if = { limit = { var:oe_v45_hre_bull_codification < 0 } set_variable = { name = oe_v45_hre_bull_codification value = 0 } }
 		}
@@ -70,6 +72,7 @@ oe_v45_hre_act_codify_seven_electorates = {
 		if = { limit = { scope:actor = { gold >= 225 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 120 } } add = -10 }
 		if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } add = 14 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -101,7 +104,7 @@ oe_v45_hre_act_guarantee_free_cities = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -116,6 +119,7 @@ oe_v45_hre_act_guarantee_free_cities = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -75
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_free_cities years = 10 mode = replace }
@@ -125,13 +129,13 @@ oe_v45_hre_act_guarantee_free_cities = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_constitution } } set_variable = { name = oe_v45_hre_constitution value = 0 } }
-			if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } change_variable = { name = oe_v45_hre_constitution add = 8 } } else = { change_variable = { name = oe_v45_hre_constitution add = -6 } }
+			if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_constitution add = 8 } } else = { change_variable = { name = oe_v45_hre_constitution add = 3 } } } else = { if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_constitution add = -6 } } else = { change_variable = { name = oe_v45_hre_constitution add = -2 } } }
 			if = { limit = { var:oe_v45_hre_constitution > 100 } set_variable = { name = oe_v45_hre_constitution value = 100 } }
 			if = { limit = { var:oe_v45_hre_constitution < -100 } set_variable = { name = oe_v45_hre_constitution value = -100 } }
 			set_variable = { name = oe_v45_hre_constitution_bar value = var:oe_v45_hre_constitution }
 			change_variable = { name = oe_v45_hre_constitution_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_bull_codification } } set_variable = { name = oe_v45_hre_bull_codification value = 20 } }
-			change_variable = { name = oe_v45_hre_bull_codification add = 10 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_bull_codification add = 10 } } else = { change_variable = { name = oe_v45_hre_bull_codification add = 4 } }
 			if = { limit = { var:oe_v45_hre_bull_codification > 100 } set_variable = { name = oe_v45_hre_bull_codification value = 100 } }
 			if = { limit = { var:oe_v45_hre_bull_codification < 0 } set_variable = { name = oe_v45_hre_bull_codification value = 0 } }
 		}
@@ -142,6 +146,7 @@ oe_v45_hre_act_guarantee_free_cities = {
 		if = { limit = { scope:actor = { gold >= 215 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 110 } } add = -10 }
 		if = { limit = { scope:actor = { stability < 25 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -169,7 +174,7 @@ oe_v45_hre_act_territorial_landfriede = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -184,6 +189,7 @@ oe_v45_hre_act_territorial_landfriede = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -80
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_landfriede years = 10 mode = replace }
@@ -194,13 +200,13 @@ oe_v45_hre_act_territorial_landfriede = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_constitution } } set_variable = { name = oe_v45_hre_constitution value = 0 } }
-			change_variable = { name = oe_v45_hre_constitution add = 10 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_constitution add = 10 } } else = { change_variable = { name = oe_v45_hre_constitution add = 4 } }
 			if = { limit = { var:oe_v45_hre_constitution > 100 } set_variable = { name = oe_v45_hre_constitution value = 100 } }
 			if = { limit = { var:oe_v45_hre_constitution < -100 } set_variable = { name = oe_v45_hre_constitution value = -100 } }
 			set_variable = { name = oe_v45_hre_constitution_bar value = var:oe_v45_hre_constitution }
 			change_variable = { name = oe_v45_hre_constitution_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_bull_codification } } set_variable = { name = oe_v45_hre_bull_codification value = 20 } }
-			change_variable = { name = oe_v45_hre_bull_codification add = 12 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_bull_codification add = 12 } } else = { change_variable = { name = oe_v45_hre_bull_codification add = 4 } }
 			if = { limit = { var:oe_v45_hre_bull_codification > 100 } set_variable = { name = oe_v45_hre_bull_codification value = 100 } }
 			if = { limit = { var:oe_v45_hre_bull_codification < 0 } set_variable = { name = oe_v45_hre_bull_codification value = 0 } }
 		}
@@ -211,6 +217,7 @@ oe_v45_hre_act_territorial_landfriede = {
 		if = { limit = { scope:actor = { gold >= 220 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 115 } } add = -10 }
 		if = { limit = { scope:actor = { stability < 25 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -239,7 +246,7 @@ oe_v45_hre_act_princely_capitulation = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -254,6 +261,7 @@ oe_v45_hre_act_princely_capitulation = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -70
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_capitulation years = 10 mode = replace }
@@ -262,13 +270,13 @@ oe_v45_hre_act_princely_capitulation = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_constitution } } set_variable = { name = oe_v45_hre_constitution value = 0 } }
-			change_variable = { name = oe_v45_hre_constitution add = -14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_constitution add = -14 } } else = { change_variable = { name = oe_v45_hre_constitution add = -5 } }
 			if = { limit = { var:oe_v45_hre_constitution > 100 } set_variable = { name = oe_v45_hre_constitution value = 100 } }
 			if = { limit = { var:oe_v45_hre_constitution < -100 } set_variable = { name = oe_v45_hre_constitution value = -100 } }
 			set_variable = { name = oe_v45_hre_constitution_bar value = var:oe_v45_hre_constitution }
 			change_variable = { name = oe_v45_hre_constitution_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_bull_codification } } set_variable = { name = oe_v45_hre_bull_codification value = 20 } }
-			change_variable = { name = oe_v45_hre_bull_codification add = 10 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_bull_codification add = 10 } } else = { change_variable = { name = oe_v45_hre_bull_codification add = 4 } }
 			if = { limit = { var:oe_v45_hre_bull_codification > 100 } set_variable = { name = oe_v45_hre_bull_codification value = 100 } }
 			if = { limit = { var:oe_v45_hre_bull_codification < 0 } set_variable = { name = oe_v45_hre_bull_codification value = 0 } }
 		}
@@ -279,6 +287,7 @@ oe_v45_hre_act_princely_capitulation = {
 		if = { limit = { scope:actor = { gold >= 210 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 105 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = no } } add = 8 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -310,7 +319,7 @@ oe_v45_hre_act_frankfurt_coronation_diet = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -325,6 +334,7 @@ oe_v45_hre_act_frankfurt_coronation_diet = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -95
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_frankfurt_diet years = 10 mode = replace }
@@ -334,13 +344,13 @@ oe_v45_hre_act_frankfurt_coronation_diet = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_constitution } } set_variable = { name = oe_v45_hre_constitution value = 0 } }
-			if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } change_variable = { name = oe_v45_hre_constitution add = 10 } } else = { change_variable = { name = oe_v45_hre_constitution add = -8 } }
+			if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_constitution add = 10 } } else = { change_variable = { name = oe_v45_hre_constitution add = 4 } } } else = { if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_constitution add = -8 } } else = { change_variable = { name = oe_v45_hre_constitution add = -3 } } }
 			if = { limit = { var:oe_v45_hre_constitution > 100 } set_variable = { name = oe_v45_hre_constitution value = 100 } }
 			if = { limit = { var:oe_v45_hre_constitution < -100 } set_variable = { name = oe_v45_hre_constitution value = -100 } }
 			set_variable = { name = oe_v45_hre_constitution_bar value = var:oe_v45_hre_constitution }
 			change_variable = { name = oe_v45_hre_constitution_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_bull_codification } } set_variable = { name = oe_v45_hre_bull_codification value = 20 } }
-			change_variable = { name = oe_v45_hre_bull_codification add = 16 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_bull_codification add = 16 } } else = { change_variable = { name = oe_v45_hre_bull_codification add = 6 } }
 			if = { limit = { var:oe_v45_hre_bull_codification > 100 } set_variable = { name = oe_v45_hre_bull_codification value = 100 } }
 			if = { limit = { var:oe_v45_hre_bull_codification < 0 } set_variable = { name = oe_v45_hre_bull_codification value = 0 } }
 		}
@@ -351,6 +361,7 @@ oe_v45_hre_act_frankfurt_coronation_diet = {
 		if = { limit = { scope:actor = { gold >= 235 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 130 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = no stability >= 10 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -378,7 +389,7 @@ oe_v45_hre_act_reichskammergericht = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -393,6 +404,7 @@ oe_v45_hre_act_reichskammergericht = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -90
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_reichskammergericht years = 10 mode = replace }
@@ -402,11 +414,11 @@ oe_v45_hre_act_reichskammergericht = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reform_momentum } } set_variable = { name = oe_v45_hre_reform_momentum value = 25 } }
-			change_variable = { name = oe_v45_hre_reform_momentum add = 14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reform_momentum add = 14 } } else = { change_variable = { name = oe_v45_hre_reform_momentum add = 5 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum > 100 } set_variable = { name = oe_v45_hre_reform_momentum value = 100 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum < 0 } set_variable = { name = oe_v45_hre_reform_momentum value = 0 } }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_diet_consensus } } set_variable = { name = oe_v45_hre_diet_consensus value = 40 } }
-			change_variable = { name = oe_v45_hre_diet_consensus add = 8 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_diet_consensus add = 8 } } else = { change_variable = { name = oe_v45_hre_diet_consensus add = 3 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus > 100 } set_variable = { name = oe_v45_hre_diet_consensus value = 100 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus < 0 } set_variable = { name = oe_v45_hre_diet_consensus value = 0 } }
 		}
@@ -417,6 +429,7 @@ oe_v45_hre_act_reichskammergericht = {
 		if = { limit = { scope:actor = { gold >= 230 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 125 } } add = -10 }
 		if = { limit = { scope:actor = { stability < 25 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -447,7 +460,7 @@ oe_v45_hre_act_common_penny_tax = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -462,6 +475,7 @@ oe_v45_hre_act_common_penny_tax = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -65
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_common_penny years = 10 mode = replace }
@@ -471,11 +485,11 @@ oe_v45_hre_act_common_penny_tax = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reform_momentum } } set_variable = { name = oe_v45_hre_reform_momentum value = 25 } }
-			change_variable = { name = oe_v45_hre_reform_momentum add = 16 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reform_momentum add = 16 } } else = { change_variable = { name = oe_v45_hre_reform_momentum add = 6 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum > 100 } set_variable = { name = oe_v45_hre_reform_momentum value = 100 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum < 0 } set_variable = { name = oe_v45_hre_reform_momentum value = 0 } }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_diet_consensus } } set_variable = { name = oe_v45_hre_diet_consensus value = 40 } }
-			change_variable = { name = oe_v45_hre_diet_consensus add = -6 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_diet_consensus add = -6 } } else = { change_variable = { name = oe_v45_hre_diet_consensus add = -2 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus > 100 } set_variable = { name = oe_v45_hre_diet_consensus value = 100 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus < 0 } set_variable = { name = oe_v45_hre_diet_consensus value = 0 } }
 		}
@@ -486,6 +500,7 @@ oe_v45_hre_act_common_penny_tax = {
 		if = { limit = { scope:actor = { gold >= 205 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 100 } } add = -10 }
 		if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } add = 14 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -513,7 +528,7 @@ oe_v45_hre_act_imperial_circles = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -528,6 +543,7 @@ oe_v45_hre_act_imperial_circles = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -95
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_imperial_circles years = 10 mode = replace }
@@ -537,11 +553,11 @@ oe_v45_hre_act_imperial_circles = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reform_momentum } } set_variable = { name = oe_v45_hre_reform_momentum value = 25 } }
-			change_variable = { name = oe_v45_hre_reform_momentum add = 14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reform_momentum add = 14 } } else = { change_variable = { name = oe_v45_hre_reform_momentum add = 5 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum > 100 } set_variable = { name = oe_v45_hre_reform_momentum value = 100 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum < 0 } set_variable = { name = oe_v45_hre_reform_momentum value = 0 } }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_diet_consensus } } set_variable = { name = oe_v45_hre_diet_consensus value = 40 } }
-			change_variable = { name = oe_v45_hre_diet_consensus add = 10 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_diet_consensus add = 10 } } else = { change_variable = { name = oe_v45_hre_diet_consensus add = 4 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus > 100 } set_variable = { name = oe_v45_hre_diet_consensus value = 100 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus < 0 } set_variable = { name = oe_v45_hre_diet_consensus value = 0 } }
 		}
@@ -552,6 +568,7 @@ oe_v45_hre_act_imperial_circles = {
 		if = { limit = { scope:actor = { gold >= 235 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 130 } } add = -10 }
 		if = { limit = { scope:actor = { stability < 25 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -579,7 +596,7 @@ oe_v45_hre_act_regensburg_perpetual_diet = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -594,6 +611,7 @@ oe_v45_hre_act_regensburg_perpetual_diet = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -100
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_regensburg_diet years = 12 mode = replace }
@@ -603,11 +621,11 @@ oe_v45_hre_act_regensburg_perpetual_diet = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reform_momentum } } set_variable = { name = oe_v45_hre_reform_momentum value = 25 } }
-			change_variable = { name = oe_v45_hre_reform_momentum add = 12 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reform_momentum add = 12 } } else = { change_variable = { name = oe_v45_hre_reform_momentum add = 4 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum > 100 } set_variable = { name = oe_v45_hre_reform_momentum value = 100 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum < 0 } set_variable = { name = oe_v45_hre_reform_momentum value = 0 } }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_diet_consensus } } set_variable = { name = oe_v45_hre_diet_consensus value = 40 } }
-			change_variable = { name = oe_v45_hre_diet_consensus add = 14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_diet_consensus add = 14 } } else = { change_variable = { name = oe_v45_hre_diet_consensus add = 5 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus > 100 } set_variable = { name = oe_v45_hre_diet_consensus value = 100 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus < 0 } set_variable = { name = oe_v45_hre_diet_consensus value = 0 } }
 		}
@@ -618,6 +636,7 @@ oe_v45_hre_act_regensburg_perpetual_diet = {
 		if = { limit = { scope:actor = { gold >= 240 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 135 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = no stability >= 10 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -646,7 +665,7 @@ oe_v45_hre_act_estates_gravamina = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -661,6 +680,7 @@ oe_v45_hre_act_estates_gravamina = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -70
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_gravamina years = 10 mode = replace }
@@ -669,11 +689,11 @@ oe_v45_hre_act_estates_gravamina = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reform_momentum } } set_variable = { name = oe_v45_hre_reform_momentum value = 25 } }
-			change_variable = { name = oe_v45_hre_reform_momentum add = -10 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reform_momentum add = -10 } } else = { change_variable = { name = oe_v45_hre_reform_momentum add = -4 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum > 100 } set_variable = { name = oe_v45_hre_reform_momentum value = 100 } }
 			if = { limit = { var:oe_v45_hre_reform_momentum < 0 } set_variable = { name = oe_v45_hre_reform_momentum value = 0 } }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_diet_consensus } } set_variable = { name = oe_v45_hre_diet_consensus value = 40 } }
-			change_variable = { name = oe_v45_hre_diet_consensus add = 14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_diet_consensus add = 14 } } else = { change_variable = { name = oe_v45_hre_diet_consensus add = 5 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus > 100 } set_variable = { name = oe_v45_hre_diet_consensus value = 100 } }
 			if = { limit = { var:oe_v45_hre_diet_consensus < 0 } set_variable = { name = oe_v45_hre_diet_consensus value = 0 } }
 		}
@@ -684,6 +704,7 @@ oe_v45_hre_act_estates_gravamina = {
 		if = { limit = { scope:actor = { gold >= 210 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 105 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = no } } add = 8 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -711,7 +732,7 @@ oe_v45_hre_act_cuius_regio = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -726,6 +747,7 @@ oe_v45_hre_act_cuius_regio = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -80
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_cuius_regio years = 10 mode = replace }
@@ -735,13 +757,13 @@ oe_v45_hre_act_cuius_regio = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_confessional_tension } } set_variable = { name = oe_v45_hre_confessional_tension value = 15 } }
-			change_variable = { name = oe_v45_hre_confessional_tension add = -14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_confessional_tension add = -14 } } else = { change_variable = { name = oe_v45_hre_confessional_tension add = -5 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension > 100 } set_variable = { name = oe_v45_hre_confessional_tension value = 100 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension < -100 } set_variable = { name = oe_v45_hre_confessional_tension value = -100 } }
 			set_variable = { name = oe_v45_hre_confessional_tension_bar value = var:oe_v45_hre_confessional_tension }
 			change_variable = { name = oe_v45_hre_confessional_tension_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_westphalia_accord } } set_variable = { name = oe_v45_hre_westphalia_accord value = 20 } }
-			change_variable = { name = oe_v45_hre_westphalia_accord add = 14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_westphalia_accord add = 14 } } else = { change_variable = { name = oe_v45_hre_westphalia_accord add = 5 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord > 100 } set_variable = { name = oe_v45_hre_westphalia_accord value = 100 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord < 0 } set_variable = { name = oe_v45_hre_westphalia_accord value = 0 } }
 		}
@@ -752,6 +774,7 @@ oe_v45_hre_act_cuius_regio = {
 		if = { limit = { scope:actor = { gold >= 220 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 115 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = no stability >= 10 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -780,7 +803,7 @@ oe_v45_hre_act_catholic_league_treasury = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -795,6 +818,7 @@ oe_v45_hre_act_catholic_league_treasury = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -95
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_catholic_league years = 10 mode = replace }
@@ -804,13 +828,13 @@ oe_v45_hre_act_catholic_league_treasury = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_confessional_tension } } set_variable = { name = oe_v45_hre_confessional_tension value = 15 } }
-			change_variable = { name = oe_v45_hre_confessional_tension add = 16 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_confessional_tension add = 16 } } else = { change_variable = { name = oe_v45_hre_confessional_tension add = 6 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension > 100 } set_variable = { name = oe_v45_hre_confessional_tension value = 100 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension < -100 } set_variable = { name = oe_v45_hre_confessional_tension value = -100 } }
 			set_variable = { name = oe_v45_hre_confessional_tension_bar value = var:oe_v45_hre_confessional_tension }
 			change_variable = { name = oe_v45_hre_confessional_tension_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_westphalia_accord } } set_variable = { name = oe_v45_hre_westphalia_accord value = 20 } }
-			change_variable = { name = oe_v45_hre_westphalia_accord add = -6 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_westphalia_accord add = -6 } } else = { change_variable = { name = oe_v45_hre_westphalia_accord add = -2 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord > 100 } set_variable = { name = oe_v45_hre_westphalia_accord value = 100 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord < 0 } set_variable = { name = oe_v45_hre_westphalia_accord value = 0 } }
 		}
@@ -821,6 +845,7 @@ oe_v45_hre_act_catholic_league_treasury = {
 		if = { limit = { scope:actor = { gold >= 235 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 130 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = yes } } add = 14 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -849,7 +874,7 @@ oe_v45_hre_act_evangelical_union = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -864,6 +889,7 @@ oe_v45_hre_act_evangelical_union = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -90
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_evangelical_union years = 10 mode = replace }
@@ -873,13 +899,13 @@ oe_v45_hre_act_evangelical_union = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_confessional_tension } } set_variable = { name = oe_v45_hre_confessional_tension value = 15 } }
-			change_variable = { name = oe_v45_hre_confessional_tension add = 16 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_confessional_tension add = 16 } } else = { change_variable = { name = oe_v45_hre_confessional_tension add = 6 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension > 100 } set_variable = { name = oe_v45_hre_confessional_tension value = 100 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension < -100 } set_variable = { name = oe_v45_hre_confessional_tension value = -100 } }
 			set_variable = { name = oe_v45_hre_confessional_tension_bar value = var:oe_v45_hre_confessional_tension }
 			change_variable = { name = oe_v45_hre_confessional_tension_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_westphalia_accord } } set_variable = { name = oe_v45_hre_westphalia_accord value = 20 } }
-			change_variable = { name = oe_v45_hre_westphalia_accord add = -6 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_westphalia_accord add = -6 } } else = { change_variable = { name = oe_v45_hre_westphalia_accord add = -2 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord > 100 } set_variable = { name = oe_v45_hre_westphalia_accord value = 100 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord < 0 } set_variable = { name = oe_v45_hre_westphalia_accord value = 0 } }
 		}
@@ -890,6 +916,7 @@ oe_v45_hre_act_evangelical_union = {
 		if = { limit = { scope:actor = { gold >= 230 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 125 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = yes } } add = 14 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -917,7 +944,7 @@ oe_v45_hre_act_westphalian_congress = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -932,6 +959,7 @@ oe_v45_hre_act_westphalian_congress = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -95
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_westphalia_congress years = 12 mode = replace }
@@ -942,13 +970,13 @@ oe_v45_hre_act_westphalian_congress = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_confessional_tension } } set_variable = { name = oe_v45_hre_confessional_tension value = 15 } }
-			change_variable = { name = oe_v45_hre_confessional_tension add = -18 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_confessional_tension add = -18 } } else = { change_variable = { name = oe_v45_hre_confessional_tension add = -6 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension > 100 } set_variable = { name = oe_v45_hre_confessional_tension value = 100 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension < -100 } set_variable = { name = oe_v45_hre_confessional_tension value = -100 } }
 			set_variable = { name = oe_v45_hre_confessional_tension_bar value = var:oe_v45_hre_confessional_tension }
 			change_variable = { name = oe_v45_hre_confessional_tension_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_westphalia_accord } } set_variable = { name = oe_v45_hre_westphalia_accord value = 20 } }
-			change_variable = { name = oe_v45_hre_westphalia_accord add = 18 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_westphalia_accord add = 18 } } else = { change_variable = { name = oe_v45_hre_westphalia_accord add = 6 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord > 100 } set_variable = { name = oe_v45_hre_westphalia_accord value = 100 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord < 0 } set_variable = { name = oe_v45_hre_westphalia_accord value = 0 } }
 		}
@@ -959,6 +987,7 @@ oe_v45_hre_act_westphalian_congress = {
 		if = { limit = { scope:actor = { gold >= 235 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 130 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = no stability >= 10 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -990,7 +1019,7 @@ oe_v45_hre_act_ecclesiastical_reservation = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -1005,6 +1034,7 @@ oe_v45_hre_act_ecclesiastical_reservation = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -85
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_ecclesiastical_res years = 10 mode = replace }
@@ -1014,13 +1044,13 @@ oe_v45_hre_act_ecclesiastical_reservation = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_confessional_tension } } set_variable = { name = oe_v45_hre_confessional_tension value = 15 } }
-			change_variable = { name = oe_v45_hre_confessional_tension add = 14 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_confessional_tension add = 14 } } else = { change_variable = { name = oe_v45_hre_confessional_tension add = 5 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension > 100 } set_variable = { name = oe_v45_hre_confessional_tension value = 100 } }
 			if = { limit = { var:oe_v45_hre_confessional_tension < -100 } set_variable = { name = oe_v45_hre_confessional_tension value = -100 } }
 			set_variable = { name = oe_v45_hre_confessional_tension_bar value = var:oe_v45_hre_confessional_tension }
 			change_variable = { name = oe_v45_hre_confessional_tension_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_westphalia_accord } } set_variable = { name = oe_v45_hre_westphalia_accord value = 20 } }
-			change_variable = { name = oe_v45_hre_westphalia_accord add = 4 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_westphalia_accord add = 4 } } else = { change_variable = { name = oe_v45_hre_westphalia_accord add = 1 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord > 100 } set_variable = { name = oe_v45_hre_westphalia_accord value = 100 } }
 			if = { limit = { var:oe_v45_hre_westphalia_accord < 0 } set_variable = { name = oe_v45_hre_westphalia_accord value = 0 } }
 		}
@@ -1031,6 +1061,7 @@ oe_v45_hre_act_ecclesiastical_reservation = {
 		if = { limit = { scope:actor = { gold >= 225 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 120 } } add = -10 }
 		if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } add = 14 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -1062,7 +1093,7 @@ oe_v45_hre_act_pragmatic_sanction = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -1077,6 +1108,7 @@ oe_v45_hre_act_pragmatic_sanction = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -110
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_pragmatic_sanction years = 12 mode = replace }
@@ -1086,13 +1118,13 @@ oe_v45_hre_act_pragmatic_sanction = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_dualism_balance } } set_variable = { name = oe_v45_hre_dualism_balance value = 10 } }
-			change_variable = { name = oe_v45_hre_dualism_balance add = 16 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_dualism_balance add = 16 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = 6 } }
 			if = { limit = { var:oe_v45_hre_dualism_balance > 100 } set_variable = { name = oe_v45_hre_dualism_balance value = 100 } }
 			if = { limit = { var:oe_v45_hre_dualism_balance < -100 } set_variable = { name = oe_v45_hre_dualism_balance value = -100 } }
 			set_variable = { name = oe_v45_hre_dualism_balance_bar value = var:oe_v45_hre_dualism_balance }
 			change_variable = { name = oe_v45_hre_dualism_balance_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reich_integrity } } set_variable = { name = oe_v45_hre_reich_integrity value = 55 } }
-			change_variable = { name = oe_v45_hre_reich_integrity add = 10 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reich_integrity add = 10 } } else = { change_variable = { name = oe_v45_hre_reich_integrity add = 4 } }
 			if = { limit = { var:oe_v45_hre_reich_integrity > 100 } set_variable = { name = oe_v45_hre_reich_integrity value = 100 } }
 			if = { limit = { var:oe_v45_hre_reich_integrity < 0 } set_variable = { name = oe_v45_hre_reich_integrity value = 0 } }
 		}
@@ -1103,6 +1135,7 @@ oe_v45_hre_act_pragmatic_sanction = {
 		if = { limit = { scope:actor = { gold >= 250 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 145 } } add = -10 }
 		if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } add = 14 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -1134,7 +1167,7 @@ oe_v45_hre_act_prussian_cantonal = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -1149,6 +1182,7 @@ oe_v45_hre_act_prussian_cantonal = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -105
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_prussian_cantonal years = 12 mode = replace }
@@ -1157,13 +1191,13 @@ oe_v45_hre_act_prussian_cantonal = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_dualism_balance } } set_variable = { name = oe_v45_hre_dualism_balance value = 10 } }
-			change_variable = { name = oe_v45_hre_dualism_balance add = -16 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_dualism_balance add = -16 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = -6 } }
 			if = { limit = { var:oe_v45_hre_dualism_balance > 100 } set_variable = { name = oe_v45_hre_dualism_balance value = 100 } }
 			if = { limit = { var:oe_v45_hre_dualism_balance < -100 } set_variable = { name = oe_v45_hre_dualism_balance value = -100 } }
 			set_variable = { name = oe_v45_hre_dualism_balance_bar value = var:oe_v45_hre_dualism_balance }
 			change_variable = { name = oe_v45_hre_dualism_balance_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reich_integrity } } set_variable = { name = oe_v45_hre_reich_integrity value = 55 } }
-			change_variable = { name = oe_v45_hre_reich_integrity add = -6 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reich_integrity add = -6 } } else = { change_variable = { name = oe_v45_hre_reich_integrity add = -2 } }
 			if = { limit = { var:oe_v45_hre_reich_integrity > 100 } set_variable = { name = oe_v45_hre_reich_integrity value = 100 } }
 			if = { limit = { var:oe_v45_hre_reich_integrity < 0 } set_variable = { name = oe_v45_hre_reich_integrity value = 0 } }
 		}
@@ -1174,6 +1208,7 @@ oe_v45_hre_act_prussian_cantonal = {
 		if = { limit = { scope:actor = { gold >= 245 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 140 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = yes } } add = 14 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -1203,7 +1238,7 @@ oe_v45_hre_act_third_germany_league = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -1218,6 +1253,7 @@ oe_v45_hre_act_third_germany_league = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -85
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_third_germany years = 12 mode = replace }
@@ -1227,13 +1263,13 @@ oe_v45_hre_act_third_germany_league = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_dualism_balance } } set_variable = { name = oe_v45_hre_dualism_balance value = 10 } }
-			change_variable = { name = oe_v45_hre_dualism_balance add = -8 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_dualism_balance add = -8 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = -3 } }
 			if = { limit = { var:oe_v45_hre_dualism_balance > 100 } set_variable = { name = oe_v45_hre_dualism_balance value = 100 } }
 			if = { limit = { var:oe_v45_hre_dualism_balance < -100 } set_variable = { name = oe_v45_hre_dualism_balance value = -100 } }
 			set_variable = { name = oe_v45_hre_dualism_balance_bar value = var:oe_v45_hre_dualism_balance }
 			change_variable = { name = oe_v45_hre_dualism_balance_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reich_integrity } } set_variable = { name = oe_v45_hre_reich_integrity value = 55 } }
-			change_variable = { name = oe_v45_hre_reich_integrity add = 12 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reich_integrity add = 12 } } else = { change_variable = { name = oe_v45_hre_reich_integrity add = 4 } }
 			if = { limit = { var:oe_v45_hre_reich_integrity > 100 } set_variable = { name = oe_v45_hre_reich_integrity value = 100 } }
 			if = { limit = { var:oe_v45_hre_reich_integrity < 0 } set_variable = { name = oe_v45_hre_reich_integrity value = 0 } }
 		}
@@ -1244,6 +1280,7 @@ oe_v45_hre_act_third_germany_league = {
 		if = { limit = { scope:actor = { gold >= 225 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 120 } } add = -10 }
 		if = { limit = { scope:actor = { at_war = no stability >= 10 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -1271,7 +1308,7 @@ oe_v45_hre_act_imperial_mediatization = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -1286,6 +1323,7 @@ oe_v45_hre_act_imperial_mediatization = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -100
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_mediatization years = 12 mode = replace }
@@ -1294,13 +1332,13 @@ oe_v45_hre_act_imperial_mediatization = {
 		}
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_dualism_balance } } set_variable = { name = oe_v45_hre_dualism_balance value = 10 } }
-			if = { limit = { exists = international_organization:hre scope:actor = { OR = { tag = HAB is_leader_of_international_organization = international_organization:hre } } } change_variable = { name = oe_v45_hre_dualism_balance add = 8 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = -8 } }
+			if = { limit = { exists = international_organization:hre scope:actor = { OR = { tag = HAB is_leader_of_international_organization = international_organization:hre } } } if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_dualism_balance add = 8 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = 3 } } } else = { if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_dualism_balance add = -8 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = -3 } } }
 			if = { limit = { var:oe_v45_hre_dualism_balance > 100 } set_variable = { name = oe_v45_hre_dualism_balance value = 100 } }
 			if = { limit = { var:oe_v45_hre_dualism_balance < -100 } set_variable = { name = oe_v45_hre_dualism_balance value = -100 } }
 			set_variable = { name = oe_v45_hre_dualism_balance_bar value = var:oe_v45_hre_dualism_balance }
 			change_variable = { name = oe_v45_hre_dualism_balance_bar add = 100 }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reich_integrity } } set_variable = { name = oe_v45_hre_reich_integrity value = 55 } }
-			change_variable = { name = oe_v45_hre_reich_integrity add = -10 }
+			if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reich_integrity add = -10 } } else = { change_variable = { name = oe_v45_hre_reich_integrity add = -4 } }
 			if = { limit = { var:oe_v45_hre_reich_integrity > 100 } set_variable = { name = oe_v45_hre_reich_integrity value = 100 } }
 			if = { limit = { var:oe_v45_hre_reich_integrity < 0 } set_variable = { name = oe_v45_hre_reich_integrity value = 0 } }
 		}
@@ -1311,6 +1349,7 @@ oe_v45_hre_act_imperial_mediatization = {
 		if = { limit = { scope:actor = { gold >= 240 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 135 } } add = -10 }
 		if = { limit = { scope:actor = { stability < 25 } } add = 10 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }
 
@@ -1344,7 +1383,7 @@ oe_v45_hre_act_dissolve_or_renew_crown = {
 	}
 	automation_tick = never
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	select_trigger = {
 		looking_for_a = situation
 		interaction_source_list = {
@@ -1359,6 +1398,7 @@ oe_v45_hre_act_dissolve_or_renew_crown = {
 		}
 	}
 	effect = {
+		if = { limit = { scope:actor = { is_ai = yes } } set_global_variable = { name = oe_v1001_ai_cd_v45_hre value = 1 months = 12 } }
 		scope:actor = {
 			add_gold = -120
 			add_country_modifier = { modifier = oe_v45_hre_mod_act_crown_reckoning years = 15 mode = replace }
@@ -1369,7 +1409,7 @@ oe_v45_hre_act_dissolve_or_renew_crown = {
 		scope:recipient = {
 			if = { limit = { NOT = { has_variable = oe_v45_hre_dualism_balance } } set_variable = { name = oe_v45_hre_dualism_balance value = 10 } }
 			if = { limit = { NOT = { has_variable = oe_v45_hre_reich_integrity } } set_variable = { name = oe_v45_hre_reich_integrity value = 55 } }
-			if = { limit = { exists = international_organization:hre scope:actor = { OR = { tag = HAB is_leader_of_international_organization = international_organization:hre } } } change_variable = { name = oe_v45_hre_dualism_balance add = 14 } change_variable = { name = oe_v45_hre_reich_integrity add = 14 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = -14 } change_variable = { name = oe_v45_hre_reich_integrity add = -14 } }
+			if = { limit = { exists = international_organization:hre scope:actor = { OR = { tag = HAB is_leader_of_international_organization = international_organization:hre } } } if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_dualism_balance add = 14 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = 5 } } if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reich_integrity add = 14 } } else = { change_variable = { name = oe_v45_hre_reich_integrity add = 5 } } } else = { if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_dualism_balance add = -14 } } else = { change_variable = { name = oe_v45_hre_dualism_balance add = -5 } } if = { limit = { scope:actor = { is_ai = no } } change_variable = { name = oe_v45_hre_reich_integrity add = -14 } } else = { change_variable = { name = oe_v45_hre_reich_integrity add = -5 } } }
 			if = { limit = { var:oe_v45_hre_dualism_balance > 100 } set_variable = { name = oe_v45_hre_dualism_balance value = 100 } }
 			if = { limit = { var:oe_v45_hre_dualism_balance < -100 } set_variable = { name = oe_v45_hre_dualism_balance value = -100 } }
 			set_variable = { name = oe_v45_hre_dualism_balance_bar value = var:oe_v45_hre_dualism_balance }
@@ -1384,5 +1424,6 @@ oe_v45_hre_act_dissolve_or_renew_crown = {
 		if = { limit = { scope:actor = { gold >= 260 } } add = 12 }
 		if = { limit = { scope:actor = { gold < 155 } } add = -10 }
 		if = { limit = { exists = international_organization:hre scope:actor = { is_leader_of_international_organization = international_organization:hre } } add = 14 }
+		if = { limit = { scope:actor = { is_ai = yes has_global_variable = oe_v1001_ai_cd_v45_hre } } add = -1000 }
 	}
 }

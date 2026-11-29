@@ -1,17 +1,17 @@
 ![凤凰计划 Project Phoenix](https://raw.githubusercontent.com/wiki/miscos330/OEBYZ-Phoenix/images/cover.jpg)
 
-# Project Phoenix (《凤凰计划》 / OEBYZ) v83.0 — Europa Universalis V 1.4.9
+# Project Phoenix (《凤凰计划》 / OEBYZ) v100.2 — Europa Universalis V 1.4.9
 
 **Target Game Version:** Europa Universalis V `1.4.*` (`1.4.9`)
 **Languages:** Complete Simplified Chinese & English (`l_simp_chinese` + `l_english`)
 **Repository:** https://github.com/miscos330/OEBYZ-Phoenix
 **制作 / Made by:** 寐夜空灵、miscos330 (`Made by: 寐夜空灵, miscos330`)
 
-> **Saves / 存档：** v83.0 is not compatible with older saves; please start a new game. v83.0 不兼容旧存档，请新开一局。
+> **Saves / 存档：** v100.2 is not compatible with older saves; please start a new game. v100.2 不兼容旧存档，请新开一局。
 > **Companion Music Submod / 官方音乐子模组：** [Project Phoenix Soundtrack / 凤凰计划 · 历代交响原声 (`3846593343`)](https://steamcommunity.com/sharedfiles/filedetails/?id=3846593343) — 60 Roman symphonic & Mediterranean tracks (~148 min), checksum-safe.
-> **EN:** v83.0 merges internal waves **v71–v83** after four live test rounds: the **Phoenix Command Dock, Quick Nav and governance console for every human realm in all 12 bookmarks**, **cross-era 3D headwear** (Mongol boqta, Tang winged futou, Late Roman diadem, Sassanian korymbos, Qing court hat, Napoleonic bicorne for generals/admirals), **era-aware country descriptions** (vanilla 1337 texts only from 1300 on), the **dynasty-tooltip error fix**, and with **Chronicles of All Eras**: nomadic sub-appanages & Kurultai, three Eurasian migration chains, opening charters and era governance for all 12 bookmarks, 10 AI personalities, two new international organizations, 30 cross-era units, 7 native roads, religious schools, orders, expeditions, 126 early wonders, 324 characters, 24 disasters and 85 mission trees. Engine CI 99/99. **Known issues:** with Glorp UI, country tooltips do not yet show the Chronicles era descriptions; Tang Taizong's futou clips and Qing court attire is not yet historically accurate. Full notes: `CHANGELOG.md`.
-> **中文：** v83.0 合并 **v71–v83** 研发波次，经四轮实机复验后发布：**凤凰帝国总控台、快捷栏与政务托管台向全 12 剧本所有人类国家开放**、**跨时代 3D 冠帽**（蒙古姑姑冠、唐代展脚幞头、晚期罗马额冠、萨珊球顶王冠、清代朝冠、拿破仑双角帽仅限将领）、**国家介绍按时代显示**（原版 1337 年介绍只在 1300 年以后出现）、**修复王朝悬停刷屏报错**；搭配《全时代编年史》：游牧二级分封与忽里勒台、三条欧亚大迁徙链、全 12 剧本开局大政方略与时代治理、10 套 AI 人格、两个新国际组织、30 支跨时代兵种、7 条原生道路、宗教学派与骑士团、原生探险、126 座早期奇观、324 位传奇人物、24 个大灾难与 85 条任务树。引擎门禁 99/99。**已知问题：**启用 Glorp UI 时国家悬停介绍暂不显示编年史时代介绍；唐太宗幞头帽顶穿模、清代宫廷服饰尚未完全符合史实。详见 `CHANGELOG.md`。
-> **History below / 以下为历代版本说明：** sections marked v70.0 and earlier describe those versions and are kept for reference.
+> **EN:** v100.2 merges internal waves **v84–v100.2** after seven live test rounds: **historical regalia rework** (Qing seasonal court hats, emperor and regent robes, Manchu queue; 10+ 3D regalia sets rebuilt from sources), **Imperial Romanization grows to 34 regions** with live ownership counts, interface icons and banners, region-locked cabinet actions and decisions, an AI throttle for the mercenary situation, rebalanced generic advances, and many load-time fixes; with **Chronicles of All Eras**: 333 portraits with period hair and beards, appanages and hegemonies, laws and parliaments, the Mongol Elder Sons' pact, Muqali's viceroyalty and the Jin Nine Dukes, Sultanate of Rum restoration, strategic goods and financial crises, 58 era units, 60 mission trees, movements, succession crises, treaties and schisms, and deeper content for five thin bookmarks and seven alt-history lines. **Known issues:** the Rum restoration, Spartania's early survival, the mercenary AI throttle and the Rum handling in the National Destinies bridge are not yet verified in long live games. Full notes: `CHANGELOG.md`.
+> **中文：** v100.2 合并 **v84–v100.2** 研发波次，经七轮实机复验后发布：**历史冠服重做**（清代冬夏朝冠、皇帝与摄政王朝袍、满洲剃发；十余套 3D 冠服按史料重做）、**帝国罗马化扩充到 34 个地区**并实时刷新占领计数、界面图标与横幅、内阁行动与决议按地区加锁、雇佣兵局势 AI 节流、通用科技回调与大量载入期修复；搭配《全时代编年史》：333 位历史人物发型胡须、跨时代分封与霸权、律法与议会、蒙古长子西征盟约、木华黎燕京行省与金朝九公、罗姆苏丹国复兴、战略商品与金融危机、58 支时代兵种、60 棵任务树、思潮、继承危机、条约与宗教分裂，以及五个薄弱剧本与七条架空线补强。**已知问题：**罗姆复兴、斯巴达尼亚前期存活、雇佣兵局势 AI 节流与国家命运兼容桥的罗姆统一尚未经过长局实机验证。详见 `CHANGELOG.md`。
+> **History below / 以下为历代版本说明：** sections marked v83.0 and earlier describe those versions and are kept for reference.
 
 ---
 
@@ -107,7 +107,7 @@
 
 ---
 
-## Official Optional Submod Matrix & Load Order / 官方子模组与推荐排序（v83.0）
+## Official Optional Submod Matrix & Load Order / 官方子模组与推荐排序（v100.2）
 
 Place enabled submods **below (after)** the Project Phoenix main mod in the order shown below / 子模组请排在主模组之后，顺序如下：
 
@@ -115,7 +115,7 @@ Place enabled submods **below (after)** the Project Phoenix main mod in the orde
 |---:|---|---|---|
 | 1 | **Project Phoenix (OEBYZ)** (`oebyz.phoenix.main`) | Main mod (1337–1836). Bundles *Descriptions Expanded*. / 主模组，内置描述扩展。 | [`3667460405`](https://steamcommunity.com/sharedfiles/filedetails/?id=3667460405) |
 | 2 | **Chronicles of All Eras 361–1821 / 全时代编年史** (`oebyz.phoenix.chronicles`) | 12 starts (361–1821), Fourth Rome and The Fallen Eagle included; runs standalone. / 12 个开局，含第四罗马与雄鹰陨落，可独立运行。 | [`3844848618`](https://steamcommunity.com/sharedfiles/filedetails/?id=3844848618) |
-| 3 | **National Destinies — Deep Integration / 国家命运深度整合** (`oebyz.phoenix.national_destinies`) | Or the Workshop original + the compatibility bridge; never both. / 或改用原版 + 兼容桥，二者不要同时启用。 | [`3845632867`](https://steamcommunity.com/sharedfiles/filedetails/?id=3845632867) / [`3845632818`](https://steamcommunity.com/sharedfiles/filedetails/?id=3845632818) |
+| 3 | **National Destinies — Deep Integration / 国家命运深度整合** (`oebyz.phoenix.national_destinies`) | Or the Workshop original (`3668193813`) + the compatibility bridge; never both. / 或改用工坊原版（`3668193813`）+ 兼容桥，二者不要同时启用。 | [`3845632867`](https://steamcommunity.com/sharedfiles/filedetails/?id=3845632867) / [`3845632818`](https://steamcommunity.com/sharedfiles/filedetails/?id=3845632818) |
 | 4 | **Map Beautification, pick one / 地图美化三选一** | Classic Atlas / High-Contrast / Imperial Parchment. / 经典制图 / 高对比政区 / 帝国羊皮纸。 | [`3845632643`](https://steamcommunity.com/sharedfiles/filedetails/?id=3845632643) / [`3845632683`](https://steamcommunity.com/sharedfiles/filedetails/?id=3845632683) / [`3845632746`](https://steamcommunity.com/sharedfiles/filedetails/?id=3845632746) |
 | 5 | **Project Phoenix Soundtrack OST / 凤凰计划 · 历代交响原声** (`oebyz.phoenix.soundtrack_ost`) | **NEW!** 60 Roman & Mediterranean Wwise tracks (~148 min); keeps vanilla tracks, checksum-safe, runs standalone. / **全新！** 60 首罗马与地中海交响原声（约 148 分钟），保留原版曲目、不改联机校验、可独立运行。 | [`3846593343`](https://steamcommunity.com/sharedfiles/filedetails/?id=3846593343) |
 | 6 | **Glorp UI 1.4.9 Phoenix edition / Glorp UI 凤凰适配** (`oebyz.phoenix.glorp_ui`) | **Always load last.** / **务必排在最底部。** | [`3845632981`](https://steamcommunity.com/sharedfiles/filedetails/?id=3845632981) |
