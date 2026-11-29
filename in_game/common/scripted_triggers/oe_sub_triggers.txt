@@ -17,6 +17,7 @@ oe_sub_duhu_region = {
 
 # Country scope: whether a country holds the authority to establish Eastern Frontier Protectorates (Duhu).
 oe_sub_can_establish_duhu = {
+    # Project Phoenix v120.3: Eastern Frontier Duhu strictly restricted to Sinosphere / East Asian Empires
     OR = {
         has_or_had_tag = CHI
         has_or_had_tag = YUA
@@ -26,6 +27,12 @@ oe_sub_can_establish_duhu = {
         }
         AND = {
             country_rank = country_rank:rank_empire
+            OR = {
+                culture ?= { has_culture_group = culture_group:chinese_group }
+                culture ?= { has_culture_group = culture_group:jurchen_group }
+                culture ?= { has_culture_group = culture_group:mongolian_group }
+                capital ?= { sub_continent = sub_continent:east_asia }
+            }
             any_subject = {
                 capital ?= { oe_sub_duhu_region = yes }
             }

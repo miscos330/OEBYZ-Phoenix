@@ -1,87 +1,62 @@
-# 《凤凰计划（OEBYZ）》v100.2 更新日志（合并 v84–v100.2 研发波次：历史冠服与肖像、34 区罗马化、跨时代分封与霸权、蒙古金朝与罗姆、经济军事社会宗教扩充）
+# 凤凰计划更新日志 / Project Phoenix Changelog
 
-> **发布状态**：v100.2（适配 EU5 1.4.9），合并 **v84 至 v100.2** 内部研发波次，经七轮实机复验后发布。
-> **存档提示**：v100.2 **不兼容旧版本存档**，请新开一局。
-> **官方音乐子模组**：[《凤凰计划 · 历代交响原声》（Project Phoenix Soundtrack，工坊 ID `3846593343`）](https://steamcommunity.com/sharedfiles/filedetails/?id=3846593343) 完全兼容，无需重新下载。
-> **国家命运二选一**：深度整合版（`3845632867`），或工坊原版国家命运 + 兼容桥（`3845632818`），两者不要同时启用。
+## v120.4（2026-11-29）
 
-制作：寐夜空灵、miscos330
+适配 EU5 1.4.9 ｜ 合并 v101–v120.4 研发波次 ｜ **不兼容旧版本存档，请新开一局**
 
----
+### 一、剧本与内容（v101–v111，编年史为主）
+- 书签扩展为 16 个开局：361–1821 的 12 个历史开局，加 4 个独立架空剧本（1460 第四罗马、769 双罗马、1205 永恒拉丁与蒙古风暴、1445 郑和远航与日落入侵）。
+- 反 IMBA 平衡回调、4 场帝国灾难、3 档难度规则、146 个以上时代与局势事件、539 位历史人物 3D 肖像。
+- 蒙古全球分封：18 个行中书省与海外兀鲁思（M6A–M6R），三阶行省集权；附庸不再私自吞并土地。
 
-## 一、中文更新日志
+### 二、全局机制（v112–v118）
+- 决议面板瘦身：81 条只属于特定国家或地区的编年史决议加上国家、文化、地区门槛，其他国家不再看到。
+- 宏观经济：大帝国四档财政过载、货币与关税法典、4 项财政内阁行动、3 项阶层特许、12 个经济事件。
+- 宿敌 AI 与反霸权：人类玩家扩张过快时，邻近 AI 大国会组织遏制同盟，附 10 个遏制事件，以及可调强度的开关决议。
+- 和平期内政：6 项政体改革（君主、共和、神权、游牧）、5 项王权与阶层契约、18 个内政事件。
+- 战争后勤与海外：4 项军事与海军内阁行动；14 个补给、冬季围城、坑道、私掠、护航与海外总督事件。
+- 6 个薄弱地区（印度、东南亚、波斯与高加索、非洲、美洲、北欧东欧）共 18 个事件和 6 个地标决议；4 个架空剧本各加一条 4 幕剧情弧。
+- 清理大量启动、载入与运行期的脚本报错（远征港口、古典晚期科技树、文化图像、1204 剧本初始数据等）。
 
-### 1. 历史冠服与肖像（主模组 v84 / v87，编年史 v100.2）
+### 三、动态战争与主要 AI（v120.1–v120.3）
+- 修正动态战争的战分刻度：只占一座城或只占首都不会再让对方立刻投降；决胜投降需要开战满 6 个月，并达到全阵营战分门槛。
+- 要塞坚守：省内还有未陷落的敌方要塞时，不会免费整省易主。
+- 主要 AI 加强：各剧本大国按阶段设定扩张目标和战区走廊；兵力明显处于劣势或多线作战时不再自杀式宣战；破产或人力枯竭时休整。
+- 1205 蒙古：游牧万户附庸改为只能通过脚本或由玩家建立，小汗国不能再把大蒙古收为附庸；1204–1259 年间农耕国不会闪击大蒙古的草原本部。大蒙古（含玩家）在 1204–1259 年获得千户万户军势加成：征兵与人力大幅提高，攻城、士气与纪律提升。
+- 532 查士丁尼：北非远征不再误打伊比利亚，北非平定后才转向意大利；1648 年南明存续期间，大清不再分兵进攻日本。
 
-- **清代朝服**：冬朝冠（貂皮翻檐、红缨、金顶）与夏朝冠（凉帽）按月份自动切换（4–9 月夏冠）；皇帝穿明黄朝袍，摄政王穿金黄朝袍；满洲剃发留辫。
-- **十余套历史 3D 冠服按史料重做**：明代翼善冠、宋代通天冠与绛纱袍、朝鲜翼善冠与衮龙袍、日本当世具足兜、奥斯曼缠头、帖木儿缠头、草原铁盔、拜占庭闭式皇冠（1204 拉丁帝国鲍德温一世沿用拜占庭加冕礼服）、条顿无角钢盔、波兰貂皮帽与长袍、阿兹特克绿松石冠带；材质与法线按原版肖像着色器规范重做，不再发黑。
-- **333 位历史人物肖像**（编年史）：按文化配齐发型与胡须；查士丁尼、幼年路易十四、华盛顿等史料净面的人物保持净面。
-- **1648 年大清**：顺治以幼主身份在位，多尔衮任摄政王，1653 年顺治亲政。
+### 四、附庸与称谓（v120.3–v120.4）
+- 收紧 26 类原有自定义附庸的文明与地理条件（例如理藩院外藩只限清朝与中华帝国、只用于东亚内亚），以及古典晚期的 17 项改革、7 部律法、7 项特权、4 座建筑和 19 项局势行动。
+- 新增 7 种主要势力的历史附庸：哥萨克自治军团、羁縻卫所都司、敕书朝贡公国、帝国边防军区、贝格勒贝伊行省、莫卧儿苏巴总督区、联邦王冠采邑公国。
+- 国名与称谓：自建历史国家不再出现“万户伯国”“王藩公国”这样的二次拼接；附庸和非欧洲低阶国家改用本土政体称谓（例如“东道斡赤斤宗王投下”“阿拉木图万户封国”）。
 
-### 2. 帝国罗马化扩充到 34 个地区（主模组 + 编年史，v96）
-
-- 新增 12 个同化地区：苏格兰与爱尔兰、斯堪的纳维亚、波兰与西斯拉夫、波罗的海、罗斯与乌克兰、黑海—里海草原、北高加索、波斯高原、呼罗珊与巴克特里亚、印度河流域、努比亚与埃塞俄比亚，以及第四罗马在新大陆的专属同化链。
-- 罗马化面板加入六大区筛选栏；占领计数改为每月、签订和约当天与成立罗马当天刷新，修复征服后一直显示 0/40、按钮无法点击的问题。
-
-### 3. 跨时代分封、霸权与大帝国（编年史，v85）
-
-- 7 类新分封：条顿与利沃尼亚、拉丁帝国、十字军海外领、帝国边区、拿破仑卫星王国等，附属国外交文本齐全。
-- 6 项时代霸权；24 项跨时代律法与 72 项政策，24 项议会议题。
-- 大帝国熵增与整顿改革循环。
-
-### 4. 蒙古、金朝与罗姆苏丹国（编年史，v97）
-
-- **长子西征战前分封盟约**：出征前许诺分土，换取宗王协战；破敌后履约建国或违约吞并。
-- **木华黎太师国王燕京行省**与真定史氏、保定张氏、东平严氏、益都李氏四家汉人世侯，各守核心路府，不再占满整个华北；后期有李璮之乱。
-- **金朝兴定封建九公**（1220）与严实、张柔倒戈、武仙反复等事件链。
-- **罗姆苏丹国复兴**：安纳托利亚贝伊国可复兴罗姆，附乌吉边疆贝伊与皇子省分封。
-- 拉丁与十字军分封国改用史实国号（如塞萨洛尼基王国、亚该亚亲王国、雅典公国）。
-
-### 5. 经济与军事（编年史，v86 / v89）
-
-- 12 种战略商品（推罗紫、羊皮纸抄本、青瓷、砖茶、草原战马、波罗的海琥珀木材、西伯利亚貂皮、大帆船金银、平纹棉布、焦炭铁、精密钟表、颗粒火药），36 个生产方式，商品插画齐全。
-- 6 条贸易走廊与 6 条三阶段历史金融危机链。
-- 58 支时代特色兵种、4 种附庸军事姿态、6 条参战规则、9 项海战与反霸权同盟。
-
-### 6. 任务树、思潮、王朝与宗教（编年史，v88–v92）
-
-- 60 棵新任务树、18 条薄弱剧本叙事链、156 条按时代区分的国家介绍。
-- 思潮运动由 15 项扩充到 33 项；草原白灾黑灾、5 大瘟疫与迁徙浪潮。
-- 7 场王位继承危机、5 项历史条约、8 条宫廷赞助链（美第奇、撒马尔罕、巴黎沙龙、江户元禄等）。
-- 8 类朝圣圣地与 4 项朝圣经济决议；10 条宗教分裂链（768 圣像破坏、1054 与 1439 东西教会、1204 拉丁—尼西亚宗主教之争等）与条顿世俗化。
-
-### 7. 剧本补强、架空线与其他（编年史，v93 / v94 / v99 / v100）
-
-- 361、476、632、768、1444 五个薄弱剧本各补局势与任务树；双鹰联统、西罗马复兴、卑路斯三世借唐兵复国、查理曼与伊琳娜联姻、澳宋与阿里不哥、拿破仑美洲与希腊伟大理想等七条架空线补齐局势、任务树与事件。
-- 原生游戏规则“架空导演”与终局危机；全 12 剧本 24 位历史积分人物。
-- 768 吐蕃收缩为史实 114 地（陕北朔方归大唐，敦煌沙州归安西），大唐改为朱赭色。
-- 1453 斯巴达尼亚加强前期防守，对阿兹特克开战加门槛。
-
-### 8. 界面、平衡与修复（主模组 + 编年史，v98–v100.2）
-
-- 帝国柱石 8 个按钮、各局势面板徽章与横幅补齐图标。
-- 《传奇雇佣兵团与私掠海盗网络》限定 1450 年以后开启，只有列强 AI 参与，并加冷却与小步进；其余共享进度条局势同步给 AI 加冷却。
-- 内阁行动与决议按国家、文化或地区加锁（如粤海关十三行只给中国政权，兰学西艺只给东亚，梅特涅密探只给欧洲，查理曼联姻、地中海希腊火不再出现在大唐）；6 条配乐点播合并为 1 条《时代管弦乐章点播台》；下架重复的通用内阁行动。
-- 361 年纯数值科技不再在晚期开局默认点亮，通用科技加成回调约 60%。
-- 修复大量载入期脚本报错（无效修正、无效字段、局势结局写法、重复参战规则等）；新国家补齐文化与宗教，修复因此导致的全局刷屏与卡顿。
-
-### 已知问题
-
-- 罗姆苏丹国复兴、1453 斯巴达尼亚的前期存活、雇佣兵局势的 AI 节流，以及“国家命运兼容桥”的罗姆统一，尚未经过长局实机验证。
-- 明代与朝鲜翼善冠的善翅偏小，条顿头盔额头高光略强。
+### 实机验证情况
+- 已验证：
+  - 1205 架空剧本可以直接开局；
+  - 只占首都不会让对方立刻投降（532、1337）；
+  - 投降需要开战满 6 个月（532）；
+  - 法兰西决议栏不再出现无关地区的决议；
+  - 大蒙古 30 年内保持独立，金国不再反抢草原；
+  - 532 北非先被打下并守住；
+  - 1205 蒙古各附庸的称谓显示正确；
+  - 在测试过的剧本里，运行期没有出现来自本模组文件的报错。
+- 已知问题：
+  - 1205 年开局的大蒙古 AI 30 年内仍不进攻金国，改为向西征伐钦察；
+  - 532 年东罗马的意大利远征较晚（实测约 549 年才出发）；
+  - 萨法维“贝格勒贝伊行省”附庸的名称与一条军区修正的说明可能互相显示错文字；
+  - 以下内容尚未经过实机验证：1648 年的清明战局、三藩与汉人世侯称谓、1337 年非欧洲国家的称谓、7 种新附庸的可见范围、1821 与 1445 剧本、正常攻城下的要塞坚守，以及罗姆复兴、斯巴达尼亚前期存活、雇佣兵 AI 节流和国家命运兼容桥的罗姆统一。
 
 ---
 
-## 二、English Changelog
+## v120.4 (2026-11-29) — English
 
-- **Historical regalia & portraits (Main v84 / v87, Chronicles v100.2):** Qing winter and summer court hats switch by month, the emperor in bright yellow and the regent in golden yellow, Manchu queues; more than ten 3D regalia sets rebuilt from historical sources (Ming, Song, Joseon, Japan, Ottomans, Timurids, steppe, Byzantium and the 1204 Latin emperor, Teutonic Order, Poland, Aztecs) with materials redone to the vanilla portrait shader; 333 historical portraits get period hair and beards; 1648 Qing has the child Shunzhi with Dorgon as regent until 1653.
-- **Imperial Romanization to 34 regions (v96):** 12 new regions (Scotland & Ireland, Scandinavia, Poland, the Baltic, Rus', the steppe, the Caucasus, Persia, Khorasan, the Indus, Nubia & Ethiopia, and a New World chain for the Fourth Rome); a region filter bar; ownership counts refresh monthly, on peace and on forming Rome (fixes the stuck 0/40).
-- **Appanages, hegemonies & great empires (v85):** 7 appanage types, 6 era hegemonies, 24 laws with 72 policies, 24 parliament issues, an entropy and reform cycle.
-- **Mongols, Jin & Rum (v97):** the Elder Sons' pact, Muqali's viceroyalty with four Han lords on their core prefectures, the Jin Nine Dukes and their defections, Sultanate of Rum restoration with Uç and Şehzade appanages, historical names for Latin and crusader fiefs.
-- **Economy & military (v86 / v89):** 12 strategic goods, 36 production methods, 6 trade corridors, 6 financial crisis chains, 58 era units, subject military stances, war-participation rules, naval doctrines and anti-hegemony leagues.
-- **Society & religion (v88–v92):** 60 mission trees, 156 era descriptions, 33 movements, plagues and migrations, 7 succession crises, 5 treaties, 8 patronage chains, pilgrimages and 10 schism chains.
-- **Bookmarks & alt-history (v93 / v94 / v99 / v100):** five thin bookmarks and seven alt-history lines deepened; game rules for an alt-history director and endgame crises; 24 history-score figures; 768 Tibet trimmed to 114 locations and Tang in vermilion-ochre; stronger early defence for 1453 Spartania.
-- **Interface, balance & fixes (v98–v100.2):** icons for Empire Pillars and situations; Mercenaries & Privateers from 1450 with AI cooldowns; cabinet actions and decisions locked by region; six music decisions merged into one; late-start bleed of 361 advances removed and generic bonuses cut by about 60%; many load-time script errors fixed; new countries given culture and religion, fixing a global error flood and slowdown.
-- **Known issues:** the Rum restoration, Spartania's early survival, the mercenary AI throttle and the Rum handling in the National Destinies bridge are not yet verified in long live games; the Ming and Joseon crown wings are small and the Teutonic helmet's forehead highlight is a little strong.
+EU5 1.4.9 | waves v101–v120.4 | **Not compatible with old saves; please start a new game.**
+
+- **Bookmarks and content (v101–v111):** 16 starts (12 historical 361–1821 plus 4 standalone alt-history worlds: 1460 Fourth Rome, 769 Two Romes, 1205 Eternal Latin & Mongol Storm, 1445 Zheng He & Sunset Invasion); anti-IMBA rebalance; 4 imperial disasters; 3 difficulty tiers; 146+ era and situation events; 539 3D portraits; global Mongol partition into 18 branch secretariats and overseas uluses (M6A–M6R) with 3-tier provincial centralization; subjects no longer grab land on their own.
+- **Systems (v112–v118):** 81 region-specific Chronicles decisions now gated to the right countries; four-tier fiscal overhead for large empires, monetary and customs laws, fiscal cabinet actions, estate charters and economic events; rival AI and anti-hegemon coalitions with an adjustable toggle; 6 government reforms, 5 crown-estate compacts and 18 peacetime politics events; logistics, winter sieges, mining, privateering, convoys and overseas viceroys; 18 events and 6 landmark decisions for six under-served regions; four-act story arcs for the 4 alt-history worlds; many startup, load and runtime script errors fixed.
+- **Dynamic war and AI (v120.1–v120.3):** corrected war-score scale, so taking one city or only the capital no longer forces an instant surrender; decisive surrender needs 6 months of war and a side-wide war-score threshold; provinces with an unfallen enemy fort no longer flip for free; phased expansion goals and war corridors for the major AIs, no suicidal wars against much stronger coalitions or on several fronts, rest after bankruptcy or manpower collapse. 1205: small khanates can no longer make the Great Mongol Empire their subject, sedentary realms no longer blitz the Mongol steppe, and the Mongols (player included) get a strong 1204–1259 decimal-tumen military bonus. 532: the African expedition no longer drifts into Iberia and turns to Italy only after Africa; 1648: the Qing no longer invade Japan while the Southern Ming exist.
+- **Subjects and titles (v120.3–v120.4):** 26 existing custom subject types and Late-Antique reforms, laws, privileges, buildings and situation actions locked to their civilization and region; 7 new historical subject types (Cossack Host, Jimi Guard Command, Ahdname Principality, Military Frontier, Beglerbeglik, Mughal Subah, Crown Fief Duchy); no more double suffixes on full-title countries, and native rank names for subjects and low-rank non-European realms.
+- **Verified in game:** the 1205 world starts; holding only the capital forces no instant surrender (532, 1337); surrender needs 6 months (532); France no longer sees unrelated regional decisions; the Great Mongol Empire stays independent for 30 years and Jin no longer seizes the steppe; 532 Africa is taken first and held; Mongol subject titles display correctly; no runtime errors from mod files in the tested bookmarks.
+- **Known issues:** in 1205 the Mongol AI still does not attack Jin within 30 years (it rides west against the Kipchaks instead); in 532 the Italian expedition starts late (around 549); the Persian Beglerbeglik subject name may share text with a military-district modifier; not yet verified in game: 1648 Qing–Ming war, Three Feudatories and Han lord titles, 1337 non-European titles, visibility of the 7 new subject types, the 1821 and 1445 bookmarks, fort holdout under a real siege, the Rum restoration, Spartania's early survival, the mercenary AI throttle and the Rum handling in the National Destinies bridge.
 
 Made by: 寐夜空灵, miscos330

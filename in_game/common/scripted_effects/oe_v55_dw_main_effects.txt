@@ -35,18 +35,55 @@ oe_v55_dw_main_seize_province_or_tile = {
 			NOT = { owner ?= $recipient$ }
 			NOT = { oe_conquest_is_native_civil_war = { recipient = $recipient$ } }
 		}
+		save_temporary_scope_as = oe_v55_dw_main_cap_loc
+		owner = { save_temporary_scope_as = oe_v55_dw_main_prev_owner }
+		# [v120.1] Fortress-Holdout & Anti-1-Tile-Snipe Shield:
+		# Whole-province flip requires: (a) NO unconquered enemy fort in province, AND
+		# (b) either the provincial capital itself had a fort (real siege!) OR >= 50% of province locations are held.
 		if = {
 			limit = {
 				has_game_rule = oe_v55_dw_main_rule_province_capital
 				is_province_capital = yes
-				# Human defender protection: AI attackers never whole-province-annex a human player; only the single tile flips.
 				OR = {
 					owner = { is_ai = yes }
 					$recipient$ = { is_ai = no }
 				}
+				NOT = {
+					province = {
+						any_location_in_province = {
+							NOT = { this = scope:oe_v55_dw_main_cap_loc }
+							has_owner = yes
+							owner ?= scope:oe_v55_dw_main_prev_owner
+							has_fort = yes
+							NOT = { controller ?= $recipient$ }
+							NOT = {
+								trigger_if = {
+									limit = { exists = controller }
+									controller = { is_subject_or_below_of = $recipient$ }
+								}
+								trigger_else = { always = no }
+							}
+						}
+					}
+				}
+				OR = {
+					has_fort = yes
+					province = {
+						any_location_in_province = {
+							percent >= 0.50
+							OR = {
+								NOT = { owner ?= scope:oe_v55_dw_main_prev_owner }
+								controller ?= $recipient$
+								owner ?= $recipient$
+								trigger_if = {
+									limit = { exists = controller }
+									controller = { is_subject_or_below_of = $recipient$ }
+								}
+							}
+						}
+					}
+				}
 			}
-			save_temporary_scope_as = oe_v55_dw_main_cap_loc
-			owner = { save_temporary_scope_as = oe_v55_dw_main_prev_owner }
 			province = {
 				every_location_in_province = {
 					limit = {
@@ -55,6 +92,14 @@ oe_v55_dw_main_seize_province_or_tile = {
 						has_owner = yes
 						owner ?= scope:oe_v55_dw_main_prev_owner
 						NOT = { owner ?= $recipient$ }
+						OR = {
+							has_fort = no
+							controller ?= $recipient$
+							trigger_if = {
+								limit = { exists = controller }
+								controller = { is_subject_or_below_of = $recipient$ }
+							}
+						}
 					}
 					add_to_list = oe_v55_dw_main_prov_batch
 				}
@@ -94,31 +139,8 @@ oe_v55_dw_main_seize_province_or_tile = {
 			}
 		}
 		else = {
-			owner = { save_temporary_scope_as = oe_v55_dw_main_single_prev_owner }
-			if = {
-				limit = {
-					has_game_rule = oe_v55_dw_main_rule_province_capital
-					is_province_capital = yes
-				}
-				oe_v55_dw_main_transfer_one = { recipient = $recipient$ }
-				scope:oe_v55_dw_main_single_prev_owner = {
-					if = {
-						limit = {
-							is_ai = no
-							is_rebel_country = no
-							NOT = { has_variable = oe_ely_is_elysia }
-							NOT = { has_or_had_tag = ELR }
-							num_locations > 0
-							NOT = { has_variable = oe_v55_dw_main_alert_cd }
-						}
-						set_variable = { name = oe_v55_dw_main_alert_cd value = 1 days = 90 }
-						trigger_event_non_silently = oe_v55_dw_main.1
-					}
-				}
-			}
-			else = {
-				oe_v55_dw_main_transfer_one = { recipient = $recipient$ }
-			}
+			# Single-tile transfer only (never collapses unconquered forts or whole provinces)
+			oe_v55_dw_main_transfer_one = { recipient = $recipient$ }
 		}
 	}
 }
@@ -136,8 +158,11 @@ oe_v55_dw_main_execute_cb_seizure = {
 			exists = scope:target
 			scope:target = {
 				is_ownable = yes
-				is_province_capital = yes
 				has_owner = yes
+				OR = {
+					is_province_capital = yes
+					has_fort = yes
+				}
 			}
 		}
 		save_temporary_scope_as = oe_v55_dw_main_occupier
@@ -164,8 +189,89 @@ oe_v55_dw_main_execute_cb_seizure = {
 						scope:target = { oe_v55_dw_main_vanilla_upheaval = yes }
 					}
 				}
-				scope:target = {
-					oe_v55_dw_main_seize_province_or_tile = { recipient = scope:oe_v55_dw_main_occupier }
+				# [v120.1] If a non-capital fort fell while the provincial capital is already controlled/owned,
+				# target the provincial capital to complete the province sweep cleanly once all forts are cleared.
+				if = {
+					limit = { scope:target = { is_province_capital = yes } }
+					scope:target = { save_temporary_scope_as = oe_v55_dw_main_eval_cap }
+				}
+				else_if = {
+					limit = {
+						scope:target = {
+							has_fort = yes
+							province = {
+								any_location_in_province = {
+									is_province_capital = yes
+									has_owner = yes
+									owner ?= scope:oe_v55_dw_main_prev_owner
+									OR = {
+										controller ?= scope:oe_v55_dw_main_occupier
+										trigger_if = {
+											limit = { exists = controller }
+											controller = { is_subject_or_below_of = scope:oe_v55_dw_main_occupier }
+										}
+									}
+								}
+							}
+						}
+					}
+					scope:target.province = {
+						random_location_in_province = {
+							limit = {
+								is_province_capital = yes
+								has_owner = yes
+								owner ?= scope:oe_v55_dw_main_prev_owner
+							}
+							save_temporary_scope_as = oe_v55_dw_main_eval_cap
+						}
+					}
+				}
+				# Only trigger CB direct seizure when no enemy fort remains unconquered in province AND
+				# either a fort was sieged down OR >= 50% of the province is already controlled.
+				if = {
+					limit = {
+						exists = scope:oe_v55_dw_main_eval_cap
+						scope:oe_v55_dw_main_eval_cap = {
+							NOT = {
+								province = {
+									any_location_in_province = {
+										NOT = { this = scope:target }
+										has_owner = yes
+										owner ?= scope:oe_v55_dw_main_prev_owner
+										has_fort = yes
+										NOT = { controller ?= scope:oe_v55_dw_main_occupier }
+										NOT = {
+											trigger_if = {
+												limit = { exists = controller }
+												controller = { is_subject_or_below_of = scope:oe_v55_dw_main_occupier }
+											}
+											trigger_else = { always = no }
+										}
+									}
+								}
+							}
+							OR = {
+								scope:target = { has_fort = yes }
+								province = {
+									any_location_in_province = {
+										percent >= 0.50
+										OR = {
+											NOT = { owner ?= scope:oe_v55_dw_main_prev_owner }
+											controller ?= scope:oe_v55_dw_main_occupier
+											owner ?= scope:oe_v55_dw_main_occupier
+											trigger_if = {
+												limit = { exists = controller }
+												controller = { is_subject_or_below_of = scope:oe_v55_dw_main_occupier }
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					scope:oe_v55_dw_main_eval_cap = {
+						oe_v55_dw_main_seize_province_or_tile = { recipient = scope:oe_v55_dw_main_occupier }
+					}
 				}
 			}
 		}
@@ -331,10 +437,13 @@ oe_v55_dw_main_check_capitulation = {
 		}
 		save_temporary_scope_as = oe_v55_dw_main_victor
 		every_current_war = {
+			save_temporary_scope_as = oe_v55_dw_main_cur_war
 			if = {
 				limit = {
 					NOT = { exists = scope:oe_v55_dw_main_found_war }
 					NOT = { is_civil_war_for = scope:oe_v55_dw_main_victor }
+					# [v120.1] Minimum 6 months of real fighting before decisive capitulation can trigger.
+					war_length >= 6
 					OR = {
 						AND = { attacker_leader ?= scope:oe_v55_dw_main_victor exists = defender_leader }
 						AND = { defender_leader ?= scope:oe_v55_dw_main_victor exists = attacker_leader }
@@ -366,11 +475,17 @@ oe_v55_dw_main_check_capitulation = {
 								capital = { oe_v55_dw_main_vanilla_upheaval = yes }
 							}
 						}
+						# [v120.1] TRUE EU5 1.4.9 -100..+100 WARSCORE SCALE + WHOLE-SIDE COALITION GUARD!
+						# Prevents stronger enemy alliances (e.g. Hungary+Poland) from surrendering after 1 unfortified city.
 						scope:oe_v55_dw_main_victor = {
+							war_score_in_war_whole_side = { war = scope:oe_v55_dw_main_cur_war value >= 65 }
 							OR = {
-								war_score_versus = { target = scope:oe_v55_dw_main_cand_enemy value >= 0.80 }
 								AND = {
-									war_score_versus = { target = scope:oe_v55_dw_main_cand_enemy value >= 0.65 }
+									war_score_versus = { target = scope:oe_v55_dw_main_cand_enemy value >= 85 }
+									war_score_in_war_whole_side = { war = scope:oe_v55_dw_main_cur_war value >= 80 }
+								}
+								AND = {
+									war_score_versus = { target = scope:oe_v55_dw_main_cand_enemy value >= 70 }
 									scope:oe_v55_dw_main_cand_enemy = {
 										exists = capital
 										capital = {
@@ -382,6 +497,19 @@ oe_v55_dw_main_check_capitulation = {
 													controller = { is_subject_or_below_of = scope:oe_v55_dw_main_victor }
 												}
 											}
+										}
+										OR = {
+											any_owned_location = {
+												percent >= 0.35
+												OR = {
+													controller ?= scope:oe_v55_dw_main_victor
+													trigger_if = {
+														limit = { exists = controller }
+														controller = { is_subject_or_below_of = scope:oe_v55_dw_main_victor }
+													}
+												}
+											}
+											army_size <= scope:oe_v55_dw_main_victor.army_size
 										}
 									}
 								}
