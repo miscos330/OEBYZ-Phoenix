@@ -1,62 +1,98 @@
 # 凤凰计划更新日志 / Project Phoenix Changelog
 
-## v120.4（2026-11-29）
+## v128.9（2026-12-01）
 
-适配 EU5 1.4.9 ｜ 合并 v101–v120.4 研发波次 ｜ **不兼容旧版本存档，请新开一局**
+适配 EU5 1.4.9 ｜ 合并 v120.5–v128.9 研发波次 ｜ **不兼容旧版本存档，请新开一局**
 
-### 一、剧本与内容（v101–v111，编年史为主）
-- 书签扩展为 16 个开局：361–1821 的 12 个历史开局，加 4 个独立架空剧本（1460 第四罗马、769 双罗马、1205 永恒拉丁与蒙古风暴、1445 郑和远航与日落入侵）。
-- 反 IMBA 平衡回调、4 场帝国灾难、3 档难度规则、146 个以上时代与局势事件、539 位历史人物 3D 肖像。
-- 蒙古全球分封：18 个行中书省与海外兀鲁思（M6A–M6R），三阶行省集权；附庸不再私自吞并土地。
+### 一、封面与界面（v128.8）
+- 全新手绘油画封面、主菜单底图与中英双语欢迎页。
+- 新增 361 贵霜、532 查士丁尼、1204 忽里勒台读图，以及 361、532 书签横幅与局势、国际组织横幅。
+- 草原大忽里勒台联盟专属面板：显示大蒙古凝聚与离心度、四档成员身份说明和百科提示。
 
-### 二、全局机制（v112–v118）
-- 决议面板瘦身：81 条只属于特定国家或地区的编年史决议加上国家、文化、地区门槛，其他国家不再看到。
-- 宏观经济：大帝国四档财政过载、货币与关税法典、4 项财政内阁行动、3 项阶层特许、12 个经济事件。
-- 宿敌 AI 与反霸权：人类玩家扩张过快时，邻近 AI 大国会组织遏制同盟，附 10 个遏制事件，以及可调强度的开关决议。
-- 和平期内政：6 项政体改革（君主、共和、神权、游牧）、5 项王权与阶层契约、18 个内政事件。
-- 战争后勤与海外：4 项军事与海军内阁行动；14 个补给、冬季围城、坑道、私掠、护航与海外总督事件。
-- 6 个薄弱地区（印度、东南亚、波斯与高加索、非洲、美洲、北欧东欧）共 18 个事件和 6 个地标决议；4 个架空剧本各加一条 4 幕剧情弧。
-- 清理大量启动、载入与运行期的脚本报错（远征港口、古典晚期科技树、文化图像、1204 剧本初始数据等）。
+### 二、全时代核心（v120.5–v128.0）
+- 361–1821 全时代要塞体系重做；征服节奏与动态战争重做；议会、战区、附庸的关键问题修复。
+- 1453 君士坦丁堡围城；奇观、威尼斯与人物特质扩充；主要大国的法律、内阁行动与阶层特权扩充；多个时代的历史服饰修正。
+- 书签大厅统一为羊皮纸风格，共 18 个开局：古典晚期 361 / 395 / 476 / 532，早盛中世纪，晚中世纪 1204 / 1337 / 1444，近代革命，以及架空历史 IF。
+- 867 与 1066 全面重建；1644 甲申之变；俄罗斯边疆；宋、唐王朝命名与 1648 年服饰修正。
 
-### 三、动态战争与主要 AI（v120.1–v120.3）
-- 修正动态战争的战分刻度：只占一座城或只占首都不会再让对方立刻投降；决胜投降需要开战满 6 个月，并达到全阵营战分门槛。
-- 要塞坚守：省内还有未陷落的敌方要塞时，不会免费整省易主。
-- 主要 AI 加强：各剧本大国按阶段设定扩张目标和战区走廊；兵力明显处于劣势或多线作战时不再自杀式宣战；破产或人力枯竭时休整。
-- 1205 蒙古：游牧万户附庸改为只能通过脚本或由玩家建立，小汗国不能再把大蒙古收为附庸；1204–1259 年间农耕国不会闪击大蒙古的草原本部。大蒙古（含玩家）在 1204–1259 年获得千户万户军势加成：征兵与人力大幅提高，攻城、士气与纪律提升。
-- 532 查士丁尼：北非远征不再误打伊比利亚，北非平定后才转向意大利；1648 年南明存续期间，大清不再分兵进攻日本。
+### 三、361 古典晚期与贵霜帝国（v128.3–v128.9）
+- 重建 361 剧本，新增可玩的贵霜帝国：寄多罗一世金冠金袍、154 格、帝国级，有贵霜专属的开局国史。
+- 古典四大帝国局势与 8 节点任务树；萨珊沙普尔二世改戴萨珊王冠。
+- 古典剧本可成立原版幻想国家：新迦太基、凯尔特尼亚、本都。
 
-### 四、附庸与称谓（v120.3–v120.4）
-- 收紧 26 类原有自定义附庸的文明与地理条件（例如理藩院外藩只限清朝与中华帝国、只用于东亚内亚），以及古典晚期的 17 项改革、7 部律法、7 项特权、4 座建筑和 19 项局势行动。
-- 新增 7 种主要势力的历史附庸：哥萨克自治军团、羁縻卫所都司、敕书朝贡公国、帝国边防军区、贝格勒贝伊行省、莫卧儿苏巴总督区、联邦王冠采邑公国。
-- 国名与称谓：自建历史国家不再出现“万户伯国”“王藩公国”这样的二次拼接；附庸和非欧洲低阶国家改用本土政体称谓（例如“东道斡赤斤宗王投下”“阿拉木图万户封国”）。
+### 四、532 查士丁尼光复（v128.4–v128.9）
+- 七大战区收复局势：北非、意大利、西班牙、南高卢、伊利里亚、多瑙河、不列颠，各配进度条、事件与总督区。
+- 局势不再在意大利光复后提前结束；南高卢进度条实时更新；全场只有一位托提拉。
+- 第一阶段凯旋后，接续第二阶段《罗马疆域再造》（554–635）：毛里塔尼亚、北高卢、莱茵河界墙、不列颠与东线。
+
+### 五、1204 蒙古（v127.0–v128.9）
+- 草原大忽里勒台联盟重做：入盟范围扩大，分四档成员身份，并与离心度联动。
+- 历史节奏：
+  - 金国与蒙古 1211 年后才开战，1230 年前灭亡；
+  - 花剌子模 1218 年开战后迅速崩溃；
+  - 1223 年前不攻钦察与格鲁吉亚，1236 年前不攻罗斯；
+  - 高丽只作附庸，不被吞并；
+  - 德里在 1275 年前受保护。
+- 黄金家族承统：大汗按史实依次传给拖雷、窝阔台、脱列哥那、贵由、蒙哥、忽必烈；金帐为术赤、拔都、别儿哥，察合台为察合台、哈剌旭烈、也速蒙哥，伊儿汗国为旭烈兀、阿八哈。另加防暗杀护卫。
+- 离心度随时间上升，四大汗国最终分立；1250 年后才分封伊儿汗国；岭北行省 1260 年前不会提前出现。
+- 1255 年后独立的金帐汗国接入原版《鞑靼枷锁》；拉丁帝国可颁行《罗马尼亚法典》；新增 40 条随王朝与宗主变化的动态国名。
+
+### 六、稳定性
+- 修复 1204 观察局约 1245 年出现的除零闪退：小国囤金触发了引擎的定点数溢出，现在 6 格以下的 AI 小国国库会被自动压到 300 以下（v128.9 收紧）。
+- 361 贵霜与草原文案年代校订（「嚈哒」改为「匈尼特」）。
+- 清理大量启动与运行期报错，包括忽里勒台的非法触发器、532 第二阶段事件提前触发、361 剧本的非法字段等。
 
 ### 实机验证情况
 - 已验证：
-  - 1205 架空剧本可以直接开局；
-  - 只占首都不会让对方立刻投降（532、1337）；
-  - 投降需要开战满 6 个月（532）；
-  - 法兰西决议栏不再出现无关地区的决议；
-  - 大蒙古 30 年内保持独立，金国不再反抢草原；
-  - 532 北非先被打下并守住；
-  - 1205 蒙古各附庸的称谓显示正确；
-  - 在测试过的剧本里，运行期没有出现来自本模组文件的报错。
-- 已知问题：
-  - 1205 年开局的大蒙古 AI 30 年内仍不进攻金国，改为向西征伐钦察；
-  - 532 年东罗马的意大利远征较晚（实测约 549 年才出发）；
-  - 萨法维“贝格勒贝伊行省”附庸的名称与一条军区修正的说明可能互相显示错文字；
-  - 以下内容尚未经过实机验证：1648 年的清明战局、三藩与汉人世侯称谓、1337 年非欧洲国家的称谓、7 种新附庸的可见范围、1821 与 1445 剧本、正常攻城下的要塞坚守，以及罗姆复兴、斯巴达尼亚前期存活、雇佣兵 AI 节流和国家命运兼容桥的罗姆统一。
+  - 启动日志无新增错误类型；
+  - 新封面、主菜单、361 与 1204 读图，以及 361、532 书签横幅正常显示；
+  - 贵霜帝国开局与专属国史正常；
+  - 1204 观察局一直跑到 1268 年没有崩溃（v128.7）；
+  - 1204 局：金国 1211 年后开战、1230 年前灭亡；花剌子模 1223–1225 年崩溃；到 1226 年钦察、格鲁吉亚、罗斯与高丽都保持完整（v128.8）；
+  - 1204 局：离心度上升，1259 年三大汗国分立；旭烈兀 1253 年建伊儿汗国（v128.7）；
+  - 532 局：局势到 559 年仍在进行，意大利约 552 年光复，南高卢进度实时更新（v128.7）。
+- 修后未实机复测：
+  - 1204 年西夏 1225 年前不再被吞并（v128.9 修复）；
+  - 德里艾巴克去世后由伊勒图特米什即位，不再长期空位（v128.9 修复）；
+  - 德里存活至 1275 年；
+  - 1241 年后贵由、蒙哥、忽必烈的承统，以及金帐拔都、别儿哥的承统；
+  - 忽里勒台联盟专属面板；
+  - 1255 年后的鞑靼枷锁桥接；
+  - 532 第二阶段《罗马疆域再造》；
+  - 拉丁帝国宪章；
+  - 古典幻想可成立国；
+  - 40 条动态国名。
 
 ---
 
-## v120.4 (2026-11-29) — English
+## v128.9 (2026-12-01) — English
 
-EU5 1.4.9 | waves v101–v120.4 | **Not compatible with old saves; please start a new game.**
+EU5 1.4.9 | waves v120.5–v128.9 | **Not compatible with old saves; please start a new game.**
 
-- **Bookmarks and content (v101–v111):** 16 starts (12 historical 361–1821 plus 4 standalone alt-history worlds: 1460 Fourth Rome, 769 Two Romes, 1205 Eternal Latin & Mongol Storm, 1445 Zheng He & Sunset Invasion); anti-IMBA rebalance; 4 imperial disasters; 3 difficulty tiers; 146+ era and situation events; 539 3D portraits; global Mongol partition into 18 branch secretariats and overseas uluses (M6A–M6R) with 3-tier provincial centralization; subjects no longer grab land on their own.
-- **Systems (v112–v118):** 81 region-specific Chronicles decisions now gated to the right countries; four-tier fiscal overhead for large empires, monetary and customs laws, fiscal cabinet actions, estate charters and economic events; rival AI and anti-hegemon coalitions with an adjustable toggle; 6 government reforms, 5 crown-estate compacts and 18 peacetime politics events; logistics, winter sieges, mining, privateering, convoys and overseas viceroys; 18 events and 6 landmark decisions for six under-served regions; four-act story arcs for the 4 alt-history worlds; many startup, load and runtime script errors fixed.
-- **Dynamic war and AI (v120.1–v120.3):** corrected war-score scale, so taking one city or only the capital no longer forces an instant surrender; decisive surrender needs 6 months of war and a side-wide war-score threshold; provinces with an unfallen enemy fort no longer flip for free; phased expansion goals and war corridors for the major AIs, no suicidal wars against much stronger coalitions or on several fronts, rest after bankruptcy or manpower collapse. 1205: small khanates can no longer make the Great Mongol Empire their subject, sedentary realms no longer blitz the Mongol steppe, and the Mongols (player included) get a strong 1204–1259 decimal-tumen military bonus. 532: the African expedition no longer drifts into Iberia and turns to Italy only after Africa; 1648: the Qing no longer invade Japan while the Southern Ming exist.
-- **Subjects and titles (v120.3–v120.4):** 26 existing custom subject types and Late-Antique reforms, laws, privileges, buildings and situation actions locked to their civilization and region; 7 new historical subject types (Cossack Host, Jimi Guard Command, Ahdname Principality, Military Frontier, Beglerbeglik, Mughal Subah, Crown Fief Duchy); no more double suffixes on full-title countries, and native rank names for subjects and low-rank non-European realms.
-- **Verified in game:** the 1205 world starts; holding only the capital forces no instant surrender (532, 1337); surrender needs 6 months (532); France no longer sees unrelated regional decisions; the Great Mongol Empire stays independent for 30 years and Jin no longer seizes the steppe; 532 Africa is taken first and held; Mongol subject titles display correctly; no runtime errors from mod files in the tested bookmarks.
-- **Known issues:** in 1205 the Mongol AI still does not attack Jin within 30 years (it rides west against the Kipchaks instead); in 532 the Italian expedition starts late (around 549); the Persian Beglerbeglik subject name may share text with a military-district modifier; not yet verified in game: 1648 Qing–Ming war, Three Feudatories and Han lord titles, 1337 non-European titles, visibility of the 7 new subject types, the 1821 and 1445 bookmarks, fort holdout under a real siege, the Rum restoration, Spartania's early survival, the mercenary AI throttle and the Rum handling in the National Destinies bridge.
+- **Cover and interface (v128.8):** new hand-painted cover, main-menu art and bilingual welcome screen; 361 Kushan, 532 Justinian and 1204 Kurultai loading screens; 361 and 532 bookmark banners and situation/organization banners; a dedicated Steppe Kurultai panel with the cohesion and drift readout, the four member tiers and a help hint.
+- **All-era core (v120.5–v128.0):** all-era fort overhaul (361–1821); reworked conquest and dynamic-war pacing; parliament, theatre and subject fixes; the 1453 siege of Constantinople; wonders, Venice and traits; laws, cabinet actions and estate privileges for major powers; historical attire fixes; one parchment bookmark lobby with 18 starts; rebuilt 867 and 1066; the 1644 Jiashen crisis; Russian frontiers.
+- **361 and the Kushan Empire (v128.3–v128.9):** rebuilt 361 with a playable Kushan Empire (Kidara I in gold crown and robes, 154 locations, empire rank, its own opening history), the Four Classical Empires situation and an 8-node mission tree, a Sasanian crown for Shapur II, and the Late-Antique fantasy formables Neo-Carthage, Celtica and Pontus.
+- **532 Justinian (v128.4–v128.9):** a seven-front Renovatio Imperii (Africa, Italy, Hispania, southern Gaul, Illyricum, the Danube, Britannia) with gauges, events and exarchates; no early end; a live Gaul gauge; a single Totila; then the 554–635 Restitutio Orbis (Mauretania, northern Gaul, the Rhine limes, Britannia and the east).
+- **1204 Mongols (v127.0–v128.9):** reworked Steppe Kurultai with four member tiers linked to drift; historical pacing (Jin war after 1211 and Jin gone by 1230, Khwarazm collapsing after 1218, no attacks on Cumania and Georgia before 1223 or on Rus before 1236, Goryeo kept as a subject, Delhi shielded until 1275); historical Borjigin successions with anti-assassination guards; rising drift and the khanates splitting; the Ilkhanate only after 1250 and no early Lingbei; the independent Golden Horde joins the vanilla Tatar Yoke after 1255; the Latin Empire Assizes of Romania; 40 dynamic country names.
+- **Stability:** fixed the divide-by-zero crash around 1245 in 1204 (tiny AI countries hoarding gold overflowed an engine fixed-point value; their treasuries are now kept under 300 since v128.9); 361 steppe texts corrected to the Chionites; many startup and runtime errors cleaned.
+- **Verified in game:**
+  - no new startup error types;
+  - the new cover, menu, 361 and 1204 loading screens and the 361/532 banners display correctly;
+  - the Kushan start and its own history text work;
+  - an observer run of 1204 reached 1268 without a crash (v128.7);
+  - in 1204, Jin was attacked after 1211 and gone by 1230, Khwarazm fell in 1223–1225, and Cumania, Georgia, Rus and Goryeo were intact in 1226 (v128.8);
+  - in 1204, drift kept rising and the khanates split in 1259, and Hulagu founded the Ilkhanate in 1253 (v128.7);
+  - in 532, the situation was still running in 559, Italy was retaken around 552 and the Gaul gauge updated live (v128.7).
+- **Fixed but not yet re-tested in game:**
+  - Western Xia no longer annexed before 1225 (fixed in v128.9);
+  - Iltutmish takes the Delhi throne after Aibak, no long interregnum (fixed in v128.9);
+  - Delhi surviving to 1275;
+  - the post-1241 Guyuk, Mongke and Kublai successions and the Batu–Berke succession in the Golden Horde;
+  - the Kurultai panel;
+  - the Tatar Yoke bridge;
+  - the 532 Restitutio Orbis;
+  - the Latin charter;
+  - the fantasy formables;
+  - the dynamic names.
 
 Made by: 寐夜空灵, miscos330

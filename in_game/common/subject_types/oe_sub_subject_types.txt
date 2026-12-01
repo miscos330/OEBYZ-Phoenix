@@ -56,20 +56,18 @@ oe_sub_foederati = {
     }
 
     creation_visible = {
-        # Project Phoenix v120.3: European/Roman/Anatolian Foederati identity gate
+        # Project Phoenix v121.0 (Batch A4): Strict Roman/Byzantine/Rus Foederati gate (Europe/Anatolia capital)
         OR = {
             has_or_had_tag = BYZ
             has_or_had_tag = ROM
+            has_or_had_tag = ELR
             has_or_had_tag = RUS
             has_or_had_tag = MOS
-            AND = {
-                country_rank = country_rank:rank_empire
-                capital ?= {
-                    OR = {
-                        continent = continent:europe
-                        region = region:anatolia_region
-                    }
-                }
+        }
+        capital ?= {
+            OR = {
+                continent = continent:europe
+                region = region:anatolia_region
             }
         }
     }
@@ -133,7 +131,14 @@ oe_sub_charter_city = {
     }
 
     creation_visible = {
+        # Project Phoenix v121.0 (Batch A4): European / Christian / Mercantile Chartered City gate
+        is_ai = no
         country_rank_level >= 3
+        OR = {
+            capital ?= { continent = continent:europe }
+            religion.group = religion_group:christian
+            government_type = government_type:republic
+        }
     }
     visible_through_diplomacy = { always = no }
     visible_through_treaty = { always = no }
@@ -199,7 +204,10 @@ oe_sub_brother_kingdom = {
     }
 
     creation_visible = {
+        # Project Phoenix v121.0 (Batch A4): Monarchical Imperial Brother-Kingdom gate
+        is_ai = no
         country_rank = country_rank:rank_empire
+        government_type = government_type:monarchy
     }
     visible_through_diplomacy = { always = no }
     visible_through_treaty = { always = no }
