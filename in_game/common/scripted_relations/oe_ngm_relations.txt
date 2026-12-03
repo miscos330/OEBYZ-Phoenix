@@ -48,6 +48,9 @@ oe_ngm_anti_hegemon_pact = {
 			NOT = { is_at_war_with = scope:recipient }
 			NOT = { is_rival_of = scope:recipient }
 		}
+		# [v139.0] Monarchies and Revolutionary states NEVER sign free mutual-defense anti-hegemon pacts!
+		NOT = { AND = { scope:actor = { is_revolutionary = yes } scope:recipient = { is_revolutionary = no } } }
+		NOT = { AND = { scope:actor = { is_revolutionary = no } scope:recipient = { is_revolutionary = yes } } }
 	}
 
 	cancel_enabled = {
@@ -62,6 +65,8 @@ oe_ngm_anti_hegemon_pact = {
 			scope:second = { is_hegemon = yes }
 			scope:first = { is_subject = yes }
 			scope:second = { is_subject = yes }
+			AND = { scope:first = { is_revolutionary = yes } scope:second = { is_revolutionary = no } }
+			AND = { scope:first = { is_revolutionary = no } scope:second = { is_revolutionary = yes } }
 		}
 	}
 

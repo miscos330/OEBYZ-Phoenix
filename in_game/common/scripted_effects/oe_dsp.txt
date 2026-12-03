@@ -190,7 +190,7 @@ oe_dsp_opt_2a = {
 # .2 b: despot as an exception, 4 more authority; the envoys' gift changes hands.
 oe_dsp_opt_2b = {
     oe_dsp_confer = { t = despotes }
-    international_organization:oe_byz_empire_pillars ?= { change_variable = { name = oe_pillars_authority add = -4 } clamp_variable = { name = oe_pillars_authority min = 0 max = 100 } }
+    international_organization:oe_byz_empire_pillars ?= { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = -4 } clamp_variable = { name = oe_pillars_authority min = 0 max = 100 } }
     add_gold = { value = var:oe_dsp_fee_v }
     var:oe_dsp_t ?= {
         add_gold = { value = var:oe_dsp_pay multiply = -1 }
@@ -209,7 +209,7 @@ oe_dsp_opt_2c = {
 oe_dsp_opt_3a = {
     oe_dsp_confer = { t = despotes }
     add_prestige = 10
-    if = { limit = { NOT = { var:oe_dsp_t ?= { oe_dsp_exc_applies = yes } } } international_organization:oe_byz_empire_pillars ?= { change_variable = { name = oe_pillars_authority add = 4 } clamp_variable = { name = oe_pillars_authority min = 0 max = 100 } } }
+    if = { limit = { NOT = { var:oe_dsp_t ?= { oe_dsp_exc_applies = yes } } } international_organization:oe_byz_empire_pillars ?= { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = 4 } clamp_variable = { name = oe_pillars_authority min = 0 max = 100 } } }
     var:oe_dsp_t ?= {
         set_variable = { name = oe_dsp_bond years = 20 }
         if = { limit = { has_variable = oe_dsp_succ } remove_variable = oe_dsp_succ } if = { limit = { has_variable = oe_dsp_succ_from } remove_variable = oe_dsp_succ_from } if = { limit = { has_variable = oe_dsp_succ_until } remove_variable = oe_dsp_succ_until } if = { limit = { has_variable = oe_dsp_prev } remove_variable = oe_dsp_prev } if = { limit = { has_variable = oe_dsp_resk } remove_variable = oe_dsp_resk }

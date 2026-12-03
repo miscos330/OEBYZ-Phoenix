@@ -5,6 +5,7 @@ oe_twe_act_translatio_edict = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			oe_twe_is_east_tag = yes
 			is_subject = no
@@ -51,6 +52,7 @@ oe_twe_act_translatio_edict = {
 				limit = { has_variable = oe_twe_hub_east var:oe_twe_hub_east >= 3 }
 				change_variable = { name = oe_twe_balance add = 4 }
 			}
+			if = { limit = { NOT = { has_variable = oe_twe_tension } } set_variable = { name = oe_twe_tension value = 0 } }
 			change_variable = { name = oe_twe_tension add = 6 }
 			clamp_variable = { name = oe_twe_balance max = 100 min = 0 }
 			clamp_variable = { name = oe_twe_tension max = 100 min = 0 }
@@ -67,6 +69,7 @@ oe_twe_act_hre_diet_defiance = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			is_emperor = yes
 			NOT = { oe_twe_is_east_tag = yes }
@@ -118,6 +121,7 @@ oe_twe_act_hre_diet_defiance = {
 		}
 		situation:oe_sit_two_emperors = {
 			change_variable = { name = oe_twe_balance add = -8 }
+			if = { limit = { NOT = { has_variable = oe_twe_tension } } set_variable = { name = oe_twe_tension value = 0 } }
 			change_variable = { name = oe_twe_tension add = 5 }
 			clamp_variable = { name = oe_twe_balance max = 100 min = 0 }
 			clamp_variable = { name = oe_twe_tension max = 100 min = 0 }
@@ -134,6 +138,7 @@ oe_twe_act_french_counterweight = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			tag = FRA
 			NOT = { is_emperor = yes }
@@ -189,6 +194,7 @@ oe_twe_act_french_counterweight = {
 		}
 		situation:oe_sit_two_emperors = {
 			change_variable = { name = oe_twe_balance add = 6 }
+			if = { limit = { NOT = { has_variable = oe_twe_tension } } set_variable = { name = oe_twe_tension value = 0 } }
 			change_variable = { name = oe_twe_tension add = 4 }
 			clamp_variable = { name = oe_twe_balance max = 100 min = 0 }
 			clamp_variable = { name = oe_twe_tension max = 100 min = 0 }
@@ -205,6 +211,7 @@ oe_twe_act_papal_arbitration = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			NOT = { oe_twe_is_east_tag = yes }
 			NOT = { is_emperor = yes }
@@ -254,11 +261,13 @@ oe_twe_act_papal_arbitration = {
 							AND = { has_variable = oe_twe_balance var:oe_twe_balance >= 55 }
 						}
 					}
+					if = { limit = { NOT = { has_variable = oe_twe_concord } } set_variable = { name = oe_twe_concord value = 0 } }
 					change_variable = { name = oe_twe_concord add = 5 }
 					change_variable = { name = oe_twe_tension add = -3 }
 				}
 				else = {
 					change_variable = { name = oe_twe_balance add = -3 }
+					if = { limit = { NOT = { has_variable = oe_twe_tension } } set_variable = { name = oe_twe_tension value = 0 } }
 					change_variable = { name = oe_twe_tension add = 2 }
 				}
 				clamp_variable = { name = oe_twe_balance max = 100 min = 0 }
@@ -284,6 +293,7 @@ oe_twe_act_protestant_subsidy = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			oe_twe_is_protestant_actor = yes
 		}
@@ -327,6 +337,7 @@ oe_twe_act_protestant_subsidy = {
 			set_global_variable = { name = oe_twe_prot_sub_gcd value = 1 years = 1 }
 			situation:oe_sit_two_emperors = {
 				change_variable = { name = oe_twe_balance add = 3 }
+				if = { limit = { NOT = { has_variable = oe_twe_tension } } set_variable = { name = oe_twe_tension value = 0 } }
 				change_variable = { name = oe_twe_tension add = 3 }
 				clamp_variable = { name = oe_twe_balance max = 100 min = 0 }
 				clamp_variable = { name = oe_twe_tension max = 100 min = 0 }
@@ -344,6 +355,7 @@ oe_twe_act_two_romes_envoy = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			OR = {
 				oe_twe_is_east_tag = yes
@@ -377,7 +389,9 @@ oe_twe_act_two_romes_envoy = {
 			add_country_modifier = { modifier = oe_twe_envoy_detente_mod years = 5 mode = replace }
 		}
 		situation:oe_sit_two_emperors = {
+			if = { limit = { NOT = { has_variable = oe_twe_concord } } set_variable = { name = oe_twe_concord value = 0 } }
 			change_variable = { name = oe_twe_concord add = 14 }
+			if = { limit = { NOT = { has_variable = oe_twe_tension } } set_variable = { name = oe_twe_tension value = 0 } }
 			change_variable = { name = oe_twe_tension add = -8 }
 			if = {
 				limit = { has_variable = oe_twe_balance var:oe_twe_balance > 54 }

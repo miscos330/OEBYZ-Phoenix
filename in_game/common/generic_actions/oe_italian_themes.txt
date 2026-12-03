@@ -1,7 +1,7 @@
 ﻿oe_ir_italian_theme = {
     type = internationalorganization
     show_message = no
-    potential = { exists = international_organization:oe_byz_empire_pillars scope:actor = { oe_is_phoenix_empire = yes } }
+    potential = { exists = scope:actor exists = international_organization:oe_byz_empire_pillars scope:actor = { oe_is_phoenix_empire = yes } }
     allow = {
         scope:actor = {
             oe_is_phoenix_empire = yes
@@ -29,7 +29,7 @@
                 scope:recipient = { this = international_organization:oe_byz_empire_pillars var:oe_pillars_authority >= 20 }
                 scope:actor = { oe_is_phoenix_empire = yes NOT = { has_variable = oe_ir_italian_theme_done } oe_ir_italy_half_owned = yes }
             }
-            scope:recipient = { change_variable = { name = oe_pillars_authority add = -20 } }
+            scope:recipient = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = -20 } }
             scope:actor = {
                 set_variable = oe_ir_italian_theme_done
                 set_variable = oe_ir_italian_theme_pending
@@ -44,7 +44,7 @@
 oe_create_theme_in_italy = {
     type = internationalorganization
     show_message = no
-    potential = { exists = international_organization:oe_byz_empire_pillars scope:actor = { oe_is_phoenix_empire = yes has_variable = oe_ir_italian_theme_done } }
+    potential = { exists = scope:actor exists = international_organization:oe_byz_empire_pillars scope:actor = { oe_is_phoenix_empire = yes has_variable = oe_ir_italian_theme_done } }
     allow = {
         scope:actor = {
             oe_is_phoenix_empire = yes
@@ -100,7 +100,7 @@ oe_create_theme_in_italy = {
             }
             if = {
                 limit = { scope:target = { any_location_in_province = { oe_theme_region_center_creatable = yes } } }
-                scope:recipient = { change_variable = { name = oe_pillars_authority add = -5 } }
+                scope:recipient = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = -5 } }
                 scope:target = { random_location_in_province = { limit = { oe_theme_region_center_creatable = yes } save_scope_as = oe_theme_seat } }
                 scope:actor = {
                     hidden_effect = { oe_theme_found_at_seat_empire = yes }
@@ -115,7 +115,7 @@ oe_create_theme_in_italy = {
                         area = { NOT = { any_location_in_area = { oe_theme_location_occupied_trigger = yes } } }
                     }
                 }
-                scope:recipient = { change_variable = { name = oe_pillars_authority add = -5 } }
+                scope:recipient = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = -5 } }
                 scope:target = {
                     hidden_effect = {
                         every_location_in_province = {

@@ -27,6 +27,7 @@ oe_nf_relief = {
     if = {
         limit = { oe_nf_relief_ready = { slot = $slot$ } }
         oe_nf_spend_interaction_authority = { slot = $slot$ amount = 2 }
+        if = { limit = { NOT = { has_variable = oe_pillars_public_opinion } } set_variable = { name = oe_pillars_public_opinion value = 27 } }
         change_variable = { name = oe_pillars_public_opinion add = 2 }
         clamp_variable = { name = oe_pillars_public_opinion min = 0 max = 100 }
         set_variable = { name = oe_nf_relief_cooldown value = 1 months = 3 }
@@ -109,6 +110,7 @@ oe_nf_mediate = {
             limit = { has_variable = oe_nf_dynasty_4 OR = { var:oe_nf_head_4 = scope:first_head var:oe_nf_head_4 = scope:second_head } }
             oe_nf_change_influence = { slot = 4 amount = -25 }
         }
+        if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } }
         change_variable = { name = oe_pillars_authority add = 1 }
         clamp_variable = { name = oe_pillars_authority min = 0 max = 100 }
         set_variable = { name = oe_nf_mediation_cooldown value = 1 months = 12 }
@@ -117,6 +119,7 @@ oe_nf_mediate = {
 oe_nf_end_monopoly = {
     if = {
         limit = { oe_nf_antimonopoly_ready = yes scope:target_province = { oe_nf_antimonopoly_target = yes } }
+        if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } }
         change_variable = { name = oe_pillars_authority subtract = 5 }
         scope:target_province.province_definition = { save_scope_as = oe_nf_banned_province }
         # fx21 L1 (decision 305): guard against duplicate entries in oe_nf_protected_provinces

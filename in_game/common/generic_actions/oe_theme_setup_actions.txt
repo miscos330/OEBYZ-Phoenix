@@ -4,7 +4,7 @@
 oe_theme_found_all_action = { # 一键设立军区
     type = internationalorganization
     show_message = no
-    potential = { exists = international_organization:oe_byz_empire_pillars scope:actor = { oe_is_phoenix_empire = yes } }
+    potential = { exists = scope:actor exists = international_organization:oe_byz_empire_pillars scope:actor = { oe_is_phoenix_empire = yes } }
     allow = {
         scope:actor = {
             at_war = no
@@ -41,7 +41,7 @@ oe_theme_found_all_action = { # 一键设立军区
 oe_theme_move_seat_action = { # 迁移军区治所
     type = internationalorganization
     show_message = no
-    potential = { exists = international_organization:oe_byz_empire_pillars scope:actor = { oe_is_phoenix_empire = yes } }
+    potential = { exists = scope:actor exists = international_organization:oe_byz_empire_pillars scope:actor = { oe_is_phoenix_empire = yes } }
     allow = {
         scope:actor = { at_war = no }
         international_organization:oe_byz_empire_pillars ?= {
@@ -88,7 +88,7 @@ oe_theme_move_seat_action = { # 迁移军区治所
         visible = { oe_theme_seat_candidate = yes }
     }
     effect = {
-        international_organization:oe_byz_empire_pillars = { change_variable = { name = oe_pillars_authority add = -5 } }
+        international_organization:oe_byz_empire_pillars = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = -5 } }
         custom_tooltip = oe_theme_move_seat_tt
         # The effect is also evaluated for the tooltip before a theme and a location are chosen.
         hidden_effect = {

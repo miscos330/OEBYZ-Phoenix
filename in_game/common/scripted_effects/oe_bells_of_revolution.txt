@@ -22,8 +22,10 @@ oe_bells_change_clamor = {
         value = $amount$
         situation:oe_bells_of_revolution = {
             save_scope_value_as = { name = oe_bells_before value = var:oe_bells_clamor }
+            if = { limit = { NOT = { has_variable = oe_bells_clamor } } set_variable = { name = oe_bells_clamor value = 0 } }
             change_variable = { name = oe_bells_clamor add = scope:oe_bells_requested_change }
             clamp_variable = { name = oe_bells_clamor min = 0 max = 100 }
+            if = { limit = { NOT = { has_variable = oe_bells_log_sequence } } set_variable = { name = oe_bells_log_sequence value = 0 } }
             change_variable = { name = oe_bells_log_sequence add = 1 }
             add_to_variable_list = { name = oe_bells_history target = var:oe_bells_log_sequence }
             add_to_variable_map = { name = oe_bells_log_actor key = var:oe_bells_log_sequence value = scope:oe_bells_actor }
@@ -135,6 +137,7 @@ oe_bells_create_thinker = {
         add_character_modifier = { modifier = oe_bells_dangerous_thinker years = -1 mode = replace }
     }
     add_to_variable_list = { name = oe_bells_thinkers target = scope:oe_bells_new_thinker }
+    if = { limit = { NOT = { has_variable = oe_bells_thinkers_created } } set_variable = { name = oe_bells_thinkers_created value = 0 } }
     change_variable = { name = oe_bells_thinkers_created add = 1 }
 }
 # Country scope: check current top THREE direct landed subjects first, THEN test disloyalty.
@@ -167,6 +170,7 @@ oe_bells_check_country_crises = {
 }
 # Situation scope; this is the only monthly settlement. Continuous changes do not flood the log.
 oe_bells_monthly = {
+    if = { limit = { NOT = { has_variable = oe_bells_clamor } } set_variable = { name = oe_bells_clamor value = 0 } }
     change_variable = { name = oe_bells_clamor add = oe_bells_monthly_total }
     clamp_variable = { name = oe_bells_clamor min = 0 max = 100 }
     oe_bells_check_thinker_thresholds = yes

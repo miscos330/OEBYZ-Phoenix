@@ -2,6 +2,7 @@
 	type = internationalorganization
 	show_message = no
 	potential = {
+		exists = scope:actor
 		exists = international_organization:oe_byz_empire_pillars
 		scope:actor = { oe_is_phoenix_empire = yes }
 	}
@@ -80,7 +81,7 @@
 		}
 	}
 	effect = {
-        international_organization:oe_byz_empire_pillars = { change_variable = { name = oe_pillars_authority add = -5 } }
+        international_organization:oe_byz_empire_pillars = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = -5 } }
 		custom_tooltip = {
 			text = oe_create_theme_tt
 		# v26.0 WP11: inside the 79 Roman regions delegate to unified Option 2A Hub-deploying oe_theme_found_at_seat_empire;
@@ -170,6 +171,7 @@ oe_byz_empire_org_action_abolish_theme = {#裁撤军区
 	type = internationalorganization
 	
 	potential = {
+		exists = scope:actor
 		exists = international_organization:oe_byz_empire_pillars
 		scope:actor = { oe_is_phoenix_empire = yes }
 	}
@@ -239,7 +241,7 @@ oe_byz_empire_org_action_abolish_theme = {#裁撤军区
                 scope:target_country = { oe_theme_member_trigger = yes }
                 international_organization:oe_byz_empire_pillars = { var:oe_pillars_authority >= 5 }
             }
-            international_organization:oe_byz_empire_pillars = { change_variable = { name = oe_pillars_authority add = -5 } }
+            international_organization:oe_byz_empire_pillars = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = -5 } }
             scope:target_country = {
                 if = { limit = { exists = capital capital = { has_variable = oe_theme_region_occupied } } capital = { remove_variable = oe_theme_region_occupied } }
             }
@@ -263,6 +265,7 @@ oe_byz_empire_org_action_abolish_army = {#下令裁军
 	type = internationalorganization
 	
 	potential = {
+		exists = scope:actor
 		scope:actor = { tag = BYZ }
 	}
 
@@ -348,6 +351,7 @@ oe_byz_empire_org_action_abolish_ruler = {#进京述职
 	type = internationalorganization
 	
 	potential = {
+		exists = scope:actor
 		exists = international_organization:oe_byz_empire_pillars
 		scope:actor = { tag = BYZ }
 	}
@@ -463,6 +467,7 @@ oe_byz_empire_org_action_abolish_ruler = {#进京述职
                     }
                     scope:oe_theme_recalled_governor = { move_country = scope:actor }
                     international_organization:oe_byz_empire_pillars = {
+                        if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } }
                         change_variable = { name = oe_pillars_authority add = -1 }
                     }
                 }
@@ -477,6 +482,7 @@ oe_byz_empire_org_action_create_pronia_infastry = {#普罗尼亚征召
 	type = internationalorganization
 	
 	potential = {
+		exists = scope:actor
 		scope:actor = { tag = BYZ }
 	}
 
@@ -605,7 +611,7 @@ oe_byz_empire_org_action_create_pronia_infastry = {#普罗尼亚征召
 oe_pillars_protect_peasants = {
 	type = internationalorganization
 	show_message = no
-	potential = { scope:actor = { tag = BYZ } }
+	potential = { exists = scope:actor scope:actor = { tag = BYZ } }
 	allow = {
 		scope:actor = {
 			at_war = no
@@ -646,7 +652,7 @@ oe_pillars_protect_peasants = {
 oe_pillars_protect_noble = {
 	type = internationalorganization
 	show_message = no
-	potential = { scope:actor = { tag = BYZ } }
+	potential = { exists = scope:actor scope:actor = { tag = BYZ } }
 	allow = {
 		scope:actor = {
 			at_war = no
@@ -687,7 +693,7 @@ oe_pillars_protect_noble = {
 oe_pillars_own_greek_country = {
 	type = internationalorganization
 	show_message = no
-	potential = { scope:actor = { tag = BYZ } }
+	potential = { exists = scope:actor scope:actor = { tag = BYZ } }
 	allow = {
 		scope:actor = {
 			at_war = no

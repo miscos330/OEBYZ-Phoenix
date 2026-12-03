@@ -233,44 +233,46 @@ mercs.4 = {
 	
 	trigger = {
 		at_war = yes
-		any_hired_mercenary ?= {
-			count > 0
-			any_mercenary_sub_unit ?= {
-				exists = this
+		# [v139.0] Inspect living army mercenary sub_units directly (bypasses dead 4294967295 handles in any_mercenary_sub_unit!)
+		any_army = {
+			any_sub_unit = {
+				is_mercenary = yes
 				subunit_strength_percentage < 0.7
 			}
 		}
-		
 		prestige >= 40.00
 	}
 
-
 	immediate = {
 		hidden_effect = {
-			random_hired_mercenary = {
+			random_army = {
 				limit = {
-					any_mercenary_sub_unit ?= {
-						exists = this
+					any_sub_unit = {
+						is_mercenary = yes
 						subunit_strength_percentage < 0.7
 					}
 				}
-				save_scope_as = veteran_mercs
+				save_scope_as = veteran_merc_army
 			}
-		}event_illustration_government_estate_effect = yes
+		}
+		event_illustration_government_estate_effect = yes
 	}
 
 	option = {
 		name = mercs.4.a
-		scope:veteran_mercs = {
-			ordered_mercenary_sub_unit = {
-				order_by = {
-					value = subunit_strength_percentage
-					multiply = -1
+		if = {
+			limit = { exists = scope:veteran_merc_army }
+			scope:veteran_merc_army = {
+				ordered_sub_unit = {
+					limit = { is_mercenary = yes }
+					order_by = {
+						value = subunit_strength_percentage
+						multiply = -1
+					}
+					max = 10
+					check_range_bounds = no
+					add_subunit_strength_percentage = 0.2
 				}
-				max = 10
-				check_range_bounds = no
-					
-				add_subunit_strength_percentage = 0.2
 			}
 		}
 	}
@@ -287,23 +289,21 @@ mercs.5 = {
 	outcome = neutral
 	image = "gfx/interface/illustrations/units/army_cavalry_elephant_tag.dds"
 	trigger = {
-		capital = { continent = continent:europe }
-		
-		any_hired_mercenary ?= {
-			count > 0
-			any_mercenary_sub_unit ?= {
-				exists = this
+		capital ?= { continent = continent:europe }
+		# [v139.0] Inspect living army mercenary sub_units directly (bypasses dead 4294967295 handles!)
+		any_army = {
+			any_sub_unit = {
+				is_mercenary = yes
 				sub_unit_type = unit_type:a_indian_elephant_cavalry
 			}
 		}
 	}
 
-
 	immediate = {
-		random_hired_mercenary = {
+		random_army = {
 			limit = {
-				any_mercenary_sub_unit ?= {
-					exists = this
+				any_sub_unit = {
+					is_mercenary = yes
 					sub_unit_type = unit_type:a_indian_elephant_cavalry
 				}
 			}

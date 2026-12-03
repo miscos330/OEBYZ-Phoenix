@@ -289,6 +289,7 @@ oe_nf_support_slot = {
             has_variable = oe_nf_dynasty_$slot$
         }
         c:BYZ = { add_legitimacy = -3 }
+        if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } }
         change_variable = { name = oe_pillars_authority add = 2 }
         clamp_variable = { name = oe_pillars_authority min = 0 max = 100 }
         set_variable = { name = oe_nf_support_cooldown value = 1 months = 12 }
@@ -299,6 +300,7 @@ oe_nf_support_slot = {
 oe_nf_spend_interaction_authority = {
     if = {
         limit = { has_variable = oe_nf_dynasty_$slot$ var:oe_pillars_authority >= $amount$ }
+        if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } }
         change_variable = { name = oe_pillars_authority subtract = $amount$ }
         # Macro parameters must be scalar: evaluate the doubled cost in the native effect.
         change_variable = { name = oe_nf_influence_$slot$ add = { value = $amount$ multiply = 2 } }

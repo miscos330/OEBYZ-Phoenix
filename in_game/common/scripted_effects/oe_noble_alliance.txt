@@ -37,6 +37,7 @@ oe_nf_pressure_house = {
     if = {
         limit = { oe_nf_pressure_ready = yes scope:target_head = { oe_nf_alliance_head_target = yes } }
         # A court action, not a house interaction: do not credit the target influence for this expense.
+        if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } }
         change_variable = { name = oe_pillars_authority subtract = 2 }
         set_variable = { name = oe_nf_pressure_cooldown value = 1 months = 3 }
         if = { limit = { has_variable = oe_nf_dynasty_1 var:oe_nf_head_1 = scope:target_head } oe_nf_change_influence = { slot = 1 amount = -25 } }
@@ -56,6 +57,7 @@ oe_nf_grant_honors = {
 oe_nf_political_ally_support = {
     if = {
         limit = { oe_nf_ally_support_ready = { slot = $slot$ } }
+        if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } }
         change_variable = { name = oe_pillars_authority add = 5 }
         clamp_variable = { name = oe_pillars_authority min = 0 max = 100 }
         c:BYZ.ruler = { add_adm = 3 add_dip = 3 add_mil = 3 }

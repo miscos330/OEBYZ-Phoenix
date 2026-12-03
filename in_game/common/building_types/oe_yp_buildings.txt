@@ -21,10 +21,26 @@ oe_yp_xingsheng_seat = {
 	build_time = 3
 	can_destroy = { always = no }
 	allow = { always = no }
+	# v133.0 Cross-Era Unification: accepts 1337 CHI as well as Chronicles YUA/MGE/MNG/QNG/MCH/CSH/CSO
 	remove_if = {
 		OR = {
-			NOT = { owner ?= { country_type = building is_subject_of = c:CHI is_subject_type = oe_yp_xingsheng } }
-			NOT = { location = { owner ?= c:CHI } }
+			NOT = {
+				owner ?= {
+					country_type = building
+					is_subject = yes
+					is_subject_type = oe_yp_xingsheng
+					overlord ?= {
+						OR = { tag = CHI tag = YUA tag = MGE tag = MNG tag = QNG tag = MCH tag = CSH tag = CSO }
+					}
+				}
+			}
+			NOT = {
+				location = {
+					owner ?= {
+						OR = { tag = CHI tag = YUA tag = MGE tag = MNG tag = QNG tag = MCH tag = CSH tag = CSO }
+					}
+				}
+			}
 		}
 	}
 	country_potential = { is_subject_type = oe_yp_xingsheng }

@@ -57,10 +57,12 @@ oe_ths_a_tick = {
     }
     else_if = {
         limit = { var:oe_ths_stage_a ?= 2 NOT = { has_variable = oe_ths_a_pending } }
+        if = { limit = { NOT = { has_variable = oe_ths_bm } } set_variable = { name = oe_ths_bm value = 0 } }
         change_variable = { name = oe_ths_bm add = 1 }
+        if = { limit = { NOT = { has_variable = oe_ths_will } } set_variable = { name = oe_ths_will value = 0 } }
         change_variable = { name = oe_ths_will add = -1 }
-        if = { limit = { oe_ths_encircled = yes } change_variable = { name = oe_ths_will add = -1 } }
-        if = { limit = { has_variable = oe_ths_ven_galleys } change_variable = { name = oe_ths_will add = 1 } }
+        if = { limit = { oe_ths_encircled = yes } if = { limit = { NOT = { has_variable = oe_ths_will } } set_variable = { name = oe_ths_will value = 0 } } change_variable = { name = oe_ths_will add = -1 } }
+        if = { limit = { has_variable = oe_ths_ven_galleys } if = { limit = { NOT = { has_variable = oe_ths_will } } set_variable = { name = oe_ths_will value = 0 } } change_variable = { name = oe_ths_will add = 1 } }
         clamp_variable = { name = oe_ths_will min = 0 max = 100 }
         oe_ths_a_mods = yes
         oe_ths_blockade_mod = yes
@@ -439,9 +441,11 @@ oe_ths_d_tick = {
     }
     else_if = {
         limit = { var:oe_ths_stage_d ?= 1 NOT = { has_variable = oe_ths_d_pending } }
+        if = { limit = { NOT = { has_variable = oe_ths_bm } } set_variable = { name = oe_ths_bm value = 0 } }
         change_variable = { name = oe_ths_bm add = 1 }
+        if = { limit = { NOT = { has_variable = oe_ths_will } } set_variable = { name = oe_ths_will value = 0 } }
         change_variable = { name = oe_ths_will add = -1 }
-        if = { limit = { oe_ths_encircled = yes } change_variable = { name = oe_ths_will add = -1 } }
+        if = { limit = { oe_ths_encircled = yes } if = { limit = { NOT = { has_variable = oe_ths_will } } set_variable = { name = oe_ths_will value = 0 } } change_variable = { name = oe_ths_will add = -1 } }
         clamp_variable = { name = oe_ths_will min = 0 max = 100 }
         oe_ths_blockade_mod = yes
         if = { limit = { NOT = { location:thessaloniki = { owner ?= c:BYZ } } } oe_ths_d_end = { why = 6 } }

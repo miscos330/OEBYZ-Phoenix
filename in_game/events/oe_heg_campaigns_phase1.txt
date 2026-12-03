@@ -463,7 +463,7 @@ oe_hc.101 = {
     desc = oe_hc.101.d
     trigger = { exists = international_organization:oe_byz_empire_pillars is_rebel_country = no tag = BYZ }
     option = { name = oe_hc.101.a
-        add_prestige = prestige_severe_bonus add_stability = stability_mild_bonus international_organization:oe_byz_empire_pillars = { change_variable = { name = oe_pillars_authority add = 15 } } trigger_event_non_silently = oe_hc.110
+        add_prestige = prestige_severe_bonus add_stability = stability_mild_bonus international_organization:oe_byz_empire_pillars = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = 15 } } trigger_event_non_silently = oe_hc.110
     }
 }
 
@@ -475,7 +475,7 @@ oe_hc.102 = {
     desc = oe_hc.102.d
     trigger = { exists = international_organization:oe_byz_empire_pillars is_rebel_country = no tag = BYZ }
     option = { name = oe_hc.102.a
-        add_prestige = prestige_mild_bonus international_organization:oe_byz_empire_pillars = { change_variable = { name = oe_pillars_authority add = 5 } } trigger_event_non_silently = oe_hc.110
+        add_prestige = prestige_mild_bonus international_organization:oe_byz_empire_pillars = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = 5 } } trigger_event_non_silently = oe_hc.110
     }
 }
 
@@ -500,7 +500,7 @@ oe_hc.110 = {
     trigger = { exists = international_organization:oe_byz_empire_pillars is_rebel_country = no tag = BYZ has_variable = oe_hc_last_region }
     option = { name = oe_hc.110.a ai_chance = { base = 50 }
         trigger = { any_owned_location = { var:oe_hc_gain ?= root.var:oe_hc_last_region } international_organization:oe_byz_empire_pillars = { var:oe_pillars_authority >= 5 } }
-        international_organization:oe_byz_empire_pillars = { change_variable = { name = oe_pillars_authority add = -5 } }
+        international_organization:oe_byz_empire_pillars = { if = { limit = { NOT = { has_variable = oe_pillars_authority } } set_variable = { name = oe_pillars_authority value = 25 } } change_variable = { name = oe_pillars_authority add = -5 } }
         custom_tooltip = oe_hc.110.a.tt
         hidden_effect = { oe_hc_pick_seat = yes if = { limit = { exists = scope:oe_hc_seat } oe_hc_found_theme = yes } }
     }

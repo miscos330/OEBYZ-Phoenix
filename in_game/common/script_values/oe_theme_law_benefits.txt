@@ -13,3 +13,20 @@ oe_theme_law_pay_ratio = {
     min = 0
     max = 1
 }
+
+# [v129.1 P1 Crash Fix] Negative morale/loyalty penalty when BYZ underfunds theme army pay (0 at full pay, -1 at 0 pay).
+# Evaluated in script_values/ (post-DB init) instead of international_organization_special_statuses/ so EU5 1.4.9's
+# parallel DB loader never dereferences InternationalOrganizationPayments before its singleton is constructed.
+oe_theme_army_pay_penalty = {
+    value = 0
+    if = {
+        limit = {
+            country_exists = c:BYZ
+            exists = international_organization:oe_byz_empire_pillars
+        }
+        add = oe_theme_law_pay_ratio
+        subtract = 1
+    }
+    min = -1
+    max = 0
+}

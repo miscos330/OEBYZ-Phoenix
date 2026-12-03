@@ -5,6 +5,7 @@ oe_end_act_join_hegemon_bloc = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			is_rebel_country = no
 			is_subject = no
@@ -40,6 +41,7 @@ oe_end_act_join_hegemon_bloc = {
 			add_country_modifier = { modifier = oe_end_hegemon_aligned_mod years = 10 mode = replace }
 		}
 		situation:oe_sit_eurasian_great_war = {
+			if = { limit = { NOT = { has_variable = oe_end_balance } } set_variable = { name = oe_end_balance value = 0 } }
 			change_variable = { name = oe_end_balance add = 4 }
 			clamp_variable = { name = oe_end_balance min = 0 max = 100 }
 		}
@@ -69,6 +71,7 @@ oe_end_act_join_coalition_bloc = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			is_rebel_country = no
 			is_subject = no
@@ -104,6 +107,7 @@ oe_end_act_join_coalition_bloc = {
 			add_country_modifier = { modifier = oe_end_coalition_aligned_mod years = 10 mode = replace }
 		}
 		situation:oe_sit_eurasian_great_war = {
+			if = { limit = { NOT = { has_variable = oe_end_balance } } set_variable = { name = oe_end_balance value = 0 } }
 			change_variable = { name = oe_end_balance add = -4 }
 			clamp_variable = { name = oe_end_balance min = 0 max = 100 }
 		}
@@ -131,6 +135,7 @@ oe_end_act_armed_neutrality = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			is_rebel_country = no
 			is_subject = no
@@ -187,6 +192,7 @@ oe_end_act_war_subsidy_chest = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			is_rebel_country = no
 			OR = {
@@ -248,9 +254,11 @@ oe_end_act_war_subsidy_chest = {
 		situation:oe_sit_eurasian_great_war = {
 			if = {
 				limit = { scope:actor = { oe_end_is_bloc_a = yes } }
+				if = { limit = { NOT = { has_variable = oe_end_balance } } set_variable = { name = oe_end_balance value = 0 } }
 				change_variable = { name = oe_end_balance add = 5 }
 			}
 			else = {
+				if = { limit = { NOT = { has_variable = oe_end_balance } } set_variable = { name = oe_end_balance value = 0 } }
 				change_variable = { name = oe_end_balance add = -5 }
 			}
 			clamp_variable = { name = oe_end_balance min = 0 max = 100 }
@@ -271,6 +279,7 @@ oe_end_act_levee_en_masse = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			is_rebel_country = no
 			OR = {
@@ -313,12 +322,15 @@ oe_end_act_levee_en_masse = {
 			add_country_modifier = { modifier = oe_end_levee_en_masse_mod years = 6 mode = replace }
 		}
 		situation:oe_sit_eurasian_great_war = {
+			if = { limit = { NOT = { has_variable = oe_end_exhaustion } } set_variable = { name = oe_end_exhaustion value = 0 } }
 			change_variable = { name = oe_end_exhaustion add = 4 }
 			if = {
 				limit = { scope:actor = { oe_end_is_bloc_a = yes } }
+				if = { limit = { NOT = { has_variable = oe_end_balance } } set_variable = { name = oe_end_balance value = 0 } }
 				change_variable = { name = oe_end_balance add = 4 }
 			}
 			else = {
+				if = { limit = { NOT = { has_variable = oe_end_balance } } set_variable = { name = oe_end_balance value = 0 } }
 				change_variable = { name = oe_end_balance add = -4 }
 			}
 			clamp_variable = { name = oe_end_balance min = 0 max = 100 }
@@ -340,6 +352,7 @@ oe_end_act_summon_peace_congress = {
 	type = situation
 	show_message = no
 	potential = {
+		exists = scope:actor
 		scope:actor = {
 			is_rebel_country = no
 			is_subject = no
@@ -382,6 +395,7 @@ oe_end_act_summon_peace_congress = {
 				change_variable = { name = oe_end_balance add = -10 }
 			}
 			else = {
+				if = { limit = { NOT = { has_variable = oe_end_exhaustion } } set_variable = { name = oe_end_exhaustion value = 0 } }
 				change_variable = { name = oe_end_exhaustion add = 20 }
 				if = {
 					limit = { has_variable = oe_end_exhaustion var:oe_end_exhaustion >= 85 }
