@@ -474,7 +474,10 @@ flavor_gen.9 = {
 	trigger = {
 		country_exists = c:FRA
 		government_type = government_type:republic
-		NOT = { c:FRA = international_organization:hre.leader_country }
+		trigger_if = {
+			limit = { exists = international_organization:hre.leader_country }
+			NOT = { c:FRA = international_organization:hre.leader_country }
+		}
 
 		c:FRA = {
 			num_of_non_rural >= 10
@@ -493,7 +496,7 @@ flavor_gen.9 = {
 			base = 10
 		}
 		c:FRA = { add_opinion = { target = root modifier = gen_pro_guelph }	}
-		international_organization:hre.leader_country = {	add_opinion = { target = root modifier = gen_anti_ghibellines }	}
+		international_organization:hre.leader_country ?= {	add_opinion = { target = root modifier = gen_anti_ghibellines }	}
 		if = {
 			limit = {
 				situation:guelphs_and_ghibellines = { situation_is_active = yes }
@@ -518,7 +521,7 @@ flavor_gen.9 = {
 				is_allied_with = { target = c:FRA }
 			}
 		}
-		international_organization:hre.leader_country = {	add_opinion = { target = root modifier = gen_pro_ghibellines } 	}
+		international_organization:hre.leader_country ?= {	add_opinion = { target = root modifier = gen_pro_ghibellines } 	}
 		c:FRA = {	add_opinion = { target = root modifier = gen_anti_guelph } }
 		if = {
 			limit = {

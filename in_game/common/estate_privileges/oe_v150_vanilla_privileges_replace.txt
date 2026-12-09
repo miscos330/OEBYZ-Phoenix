@@ -1933,11 +1933,12 @@ REPLACE:lat_latin_crusader_elite = {
 		NOT = { has_or_had_tag = BYZ } # Project Phoenix uses its own privileges.
 
 		is_frankokratia_state = yes
-		NOT = { culture = culture:greek_culture }
 	}
 	allow = {
-		"culture_percentage_in_country(root.culture)" < 0.33
-		is_frankokratia_state = yes
+		OR = {
+			"culture_percentage_in_country(root.culture)" < 0.20
+			has_reform = government_reform:military_order_reform
+		}
 		NOT = { culture = culture:greek_culture }
 	}
 
@@ -3878,7 +3879,7 @@ REPLACE:embellish_great_works_of_faith = {
 	estate = clergy_estate
 	country_modifier = {
 		monthly_towards_centralization = societal_value_minor_monthly_move
-		tolerance_own = 0.1
+		tolerance_own = 0.5
 		global_clergy_estate_power = 0.33
 	}
 }
@@ -5186,10 +5187,16 @@ REPLACE:tun_ungovernable_agriculturalists = {
 	}
 
 	on_deactivate = {
-		add_country_modifier = {
-			mode = add
-			modifier = tun_control_over_countryside_restored
-			years = modifier_duration_years_extended
+		if = {
+			limit = {
+				NOT = { has_variable = revoked_tun_ungovernable_agriculturalists }
+			}
+			add_country_modifier = {
+				mode = add
+				modifier = tun_control_over_countryside_restored
+				years = modifier_duration_years_extended
+			}
+			set_variable = revoked_tun_ungovernable_agriculturalists
 		}
 	}
 }

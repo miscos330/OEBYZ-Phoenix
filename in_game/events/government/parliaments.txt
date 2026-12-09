@@ -999,14 +999,14 @@ parliaments.17 = {
 			}
 		}
 		any_owned_location = {
-			dominant_religion != root.religion
+			dominant_religion ?= { NOT = { this = root.religion } }
 		}
 	}
 
 	immediate = {
 		random_owned_location = {
 			limit = {
-				dominant_religion != root.religion
+				dominant_religion ?= { NOT = { this = root.religion } }
 			}
 			save_scope_as = target_location
 
@@ -1797,7 +1797,7 @@ parliaments.30 = {
 			}
 		}
 		any_owned_location = {
-			dominant_religion != root.religion
+			dominant_religion ?= { NOT = { this = root.religion } }
 		}
 		NOT = {
 			has_estate_privilege = estate_privilege:clergy_religious_state
@@ -1807,7 +1807,7 @@ parliaments.30 = {
 	immediate = {
 		random_owned_location = {
 			limit = {
-				dominant_religion != root.religion
+				dominant_religion ?= { NOT = { this = root.religion } }
 			}
 			save_scope_as = target_location
 			event_illustration_estate_in_location_effect = { estate_type = estate_type:clergy_estate }
@@ -3355,7 +3355,18 @@ parliaments.51 = {
 		name = parliaments.51.a
 
 		scope:target_location = {
-			change_control = control_mild_bonus
+			if = {
+				limit = {
+					local_control <= {
+						value = this.max_control
+						subtract = control_mild_bonus
+					}
+				}
+				change_control = control_mild_bonus
+			}
+			else = {
+				change_prosperity = prosperity_weak_bonus
+			}
 		}
 		add_gold = {
 			value = monthly_income_trade_and_tax

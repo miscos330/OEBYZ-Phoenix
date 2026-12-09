@@ -1,9 +1,8 @@
-# Project Phoenix (《凤凰计划》) — v139.2 Offline Candidate
+# Project Phoenix (《凤凰计划》) — v139.3 Offline Candidate (EU5 1.4.10)
 
-- **Target Game Version**: Europa Universalis V `1.4.9` (with official DLC assets enabled)
-- **Package**: Main Mod (`OEBYZ-Phoenix-v139.2`)
-- **Key Highlights (`v139.1 -> v139.2` — Live v139.1 Acceptance Closure)**:
-  - **Rebel-Inclusive 4-Tier O(1) Global AI Treasury Cap**: Removes `is_rebel_country = no` from the `>= 36`-location ceiling, upgrades `>= 36` to instant `set_gold = 12500`, and hooks `on_ending_war`, `on_winning_war`, and `on_civil_war_start` so huge rebel tags and mid-month war-reparation windfalls are clamped on the exact tick they happen.
-  - **VFS Load-Order Revolution Guard**: Adds the 1776-1792 France-First and 1776-1800 USA guards to `oe_v135_main_revolution_unblock.txt` so Main Mod never shadows Chronicles' revolution gates.
-  - **Observer-Safe Frankokratia Situation Panel (`201 -> 0` errors)**: Converts `OeLatFrankokratiaPhase` to `type = situation` and binds `oe_sit_frankokratia.gui` via native `SelectLocalization` + `GreaterThanOrEqualTo_CFixedPoint`.
-  - **Retains 100% of `v139.1` Footprint & VRAM Compression** (live-verified S1/S3/S4/N5/N9) and passes **`192/192 --strict` CI (`384/384` self-tests, `hard_errors=0`, `advisories=0`)**. Pending live EU5 `1.4.9` retest.
+- **Target Game Version**: Europa Universalis V `1.4.10` ("Río Salado", `buildid 27086590`, official DLC assets enabled)
+- **Package**: Main Mod (`OEBYZ-Phoenix-v139.3`)
+- **Key Highlights (`v139.2 -> v139.3` — Full EU5 1.4.10 Adaptation)**:
+  - **Clean 3-Way Rebase of `red_turban_rebellions.txt` & RTR Situation**: Inherits `rtr_add_cores_to_spawn_geography`, `rtr_released_tags`, `dynasty:rtr_bayad_dynasty`, `red_turban_rebellions.20/.21` null-rebel guards & `.21.c` fallback, and all 15 warlord preview tooltips + `secondary_map_color`, while preserving 100% of Project Phoenix RTR balance/AI/Y7/YLY/Tibet patches.
+  - **All 1.4.10 Override & `REPLACE:` Merges**: Synchronizes `flavor_BYZ.txt`, `flavor_GEN.txt`, `flavor_wittelsbach_house_union.txt`, `parliaments.txt` (`max_control` + `dominant_religion ?=`), `mercs.txt`, `rise_of_the_ottomans.txt` (`trunk_road_to_erzurum_pending_var`), `07_cities_and_buildings.txt` (Bergen Hanseatic kontor), D009/vanilla privileges (`mor_andalusian_refugees`, `mudejar_aljamas`, `embellish_great_works_of_faith`, `lat_latin_crusader_elite`, `tun_ungovernable_agriculturalists`), `change_primary_culture`, Hussite actions (`check_range_bounds = no`), `pronoia`, Timurid rank `country_flavor` entries (with `exists = character:chg_timur_lame_borjigin`), and `revolution_disaster` `revolution_surrendered_var`.
+  - **Retains 100% of `v139.1` Asset Compression & `v139.2` Closure Fixes** and passes **`193/193 --strict` CI (`386/386` self-tests, `hard_errors=0`, `advisories=0`)** + **`0 P0 / 0 P1 / 0 P2` 8-Mod Patch Radar verification**. Pending live EU5 `1.4.10` playtest.

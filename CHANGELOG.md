@@ -1,5 +1,25 @@
 # 凤凰计划更新日志 / Project Phoenix Changelog
 
+## v139.3（2026-12-09）
+
+适配 **EU5 1.4.10** ｜ 在 v139.2 基础上更新 ｜ **不兼容旧版本存档，请新开一局**
+
+- 适配 EU5 1.4.10：所有改写原版的文件都按 1.4.10 重新合并，吸收官方本次的修正与新内容——1337 红巾军起义重做（地图上预览各路军阀的出生地与颜色）、神圣罗马帝国权威事件、教廷枢机席位与投票、议会与佣兵事件、奥斯曼崛起、海峡之战、帖木儿的专属头衔、更换主文化、普罗诺亚、多项阶层特权与胡斯战争行动；Glorp UI 教廷面板的投票图标与国家命运相关文件同步更新。
+- 模组自己的改动（v139.2 的全部内容）原样保留。另加几处防报错：亚该亚不存在时相关拜占庭事件不再触发；红巾军事件找不到对应王朝时直接跳过；编年史中 1000 年以前不再补选枢机席位、没有神圣罗马帝国时权威事件不再报错、帖木儿本人不存在时相关事件不再报错。
+- 三款地图美化与 1.4.10 没有冲突，只更新版本号。
+- 未实机复测：v139.3 的 1.4.10 适配尚未在游戏内实测；v139.2 的修复（1776 年 AI 法国按史实走完大革命路线、大清开局不再变身“中国”而陷入内战、1776–1791 年列强开局防内战、奥地利、俄国、普鲁士按史实继位、第一次反法同盟英国与西班牙参战、叛军与战争结算当日的国库上限、1204 年大元改为帝制君主政体、6 处模组运行报错与开局君主任期告警清理）同样还没有复测。1776 局 1808 年之后（半岛战争、征俄、滑铁卢）尚未完整实机跑通。
+
+## v139.3 (2026-12-09) — English
+
+Built for **EU5 1.4.10** | update on top of v139.2 | **Not compatible with old saves; please start a new game.**
+
+- Updated for EU5 1.4.10: every file that rewrites a vanilla file was merged again onto 1.4.10 so the official fixes and additions come through: the reworked 1337 Red Turban Rebellions (map previews of where each warlord rises), Holy Roman Empire authority events, cardinal seats and church votes, parliament and mercenary events, the Rise of the Ottomans, the Battle for the Strait, Timur's own titles, changing primary culture, pronoia, several estate privileges and the Hussite War actions; the Glorp UI church-panel vote icons and the National Destinies files follow suit.
+- Everything from v139.2 is kept. Extra guards against errors: the Byzantine events about Achaea no longer fire when Achaea does not exist; the Red Turban events skip a dynasty that is missing; in Chronicles, cardinal seats are no longer refilled before the year 1000, the imperial authority events no longer error without a Holy Roman Empire, and the Timurid events no longer error when Timur himself does not exist.
+- The three map styles do not conflict with 1.4.10; only their version number changes.
+- **Not yet re-tested in game:** the v139.3 adaptation to EU5 1.4.10 has not been tested in game, and neither have the v139.2 fixes (AI France following the historical revolution path in 1776, Qing no longer turning into China at the start and falling into civil war, great powers shielded from early civil wars in 1776–1791, historical successions in Austria, Russia and Prussia, Britain and Spain joining the First Coalition, the treasury cap for rebels and on war settlement, the 1204 Great Yuan becoming a monarchy, and 6 mod runtime errors and the start-date ruler-term warnings cleaned). The 1776 game after 1808 (Peninsular War, Russia, Waterloo) has not been run through in game.
+
+---
+
 ## v139.2（2026-12-04）
 
 适配 EU5 1.4.9 ｜ 合并 v129.0–v139.2 研发波次 ｜ **不兼容旧版本存档，请新开一局**
