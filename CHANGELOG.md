@@ -1,5 +1,29 @@
 # 凤凰计划更新日志 / Project Phoenix Changelog
 
+## v139.5（2026-12-10）
+
+适配 **EU5 1.4.10** ｜ 在 v139.3 基础上更新 ｜ **不兼容旧版本存档，请新开一局**
+
+- 1776 法国大革命加强：全民皆兵、恐怖统治与大军团的加成大幅提高，1792 年第一次反法同盟开战时立即动员；1792–1814 年 AI 革命法国在战时获得军费、兵源与厌战补助；AI 法国的旺代叛乱不再把布列塔尼和诺曼底送给登陆的英军（玩家仍面对完整的叛乱）；新增只对 AI 法国生效、不涉及玩家战争与领土的 1795 年巴塞尔和约（普鲁士、西班牙退出同盟，收复被 AI 联军占去的本土，取得奥属尼德兰）、1797 年坎波福米奥和约（奥地利、萨伏伊退出，取得萨伏伊、尼斯与伦巴第）与 1799 年雾月巩固；1804 年加冕后正确换成拿破仑帝国旗。
+- 1776 年爱尔兰显示为“爱尔兰王国”（原为“希伯尼亚”）；俄国按史实由叶卡捷琳娜二世传保罗一世再传亚历山大一世，西班牙由卡洛斯三世传卡洛斯四世、王储斐迪南七世；1776–1819 年除法国外的 AI 列强不再轻易爆发大革命内战，列强防内战保护延长到 1815 年（玩家不受限制）；532 年埃塞俄比亚的阿克苏姆旗帜载入报错已修好。
+- 美术升级：新增和重绘一批事件油画与局势横幅（1204 蒙古熔炉局势不再误用东印度公司图），编年史旗舰局势面板显示双方领袖 3D 肖像；重大事件配上原版交响提示音；拿破仑帝国旗与波旁复辟白旗随剧情切换，补齐缺旗国家的纹章；清帝朝冠、蒙古姑姑冠、罗马桂冠、唐帝冠等 3D 头冠与拿破仑大衣解锁；修好任务树的问号图标；1,438 张纹章规范化；88 位名人新增或同步 3D 外貌（苏沃洛夫、库图佐夫、威灵顿、郑成功、多尔衮等）；清理重复和无用贴图。
+- 国家命运删去 821 张没有被引用的重复修正图标；三款地图、兼容桥与 Glorp UI 只更新版本号。
+- 实机情况：本版的美术升级在 EU5 1.4.10 上跑过一局 1776 观察局（到 1799 年）：大清保持不变、大革命事件链完整触发、模组运行报错为 0、没有缺图报错。
+- 未实机复测：本版的法国大革命加强、和约、爱尔兰译名、俄西继位与列强防内战改动尚未在游戏内实测；1799 年之后（称帝、半岛战争、征俄、滑铁卢）以及其他剧本的美术改动也还没有实机检查。
+
+## v139.5 (2026-12-10) — English
+
+Built for **EU5 1.4.10** | update on top of v139.3 | **Not compatible with old saves; please start a new game.**
+
+- Stronger French Revolution in 1776: much bigger bonuses from the levée en masse, the Terror and the Grande Armée, with mobilisation as soon as the First Coalition war starts in 1792; AI revolutionary France gets war funds, manpower and war-exhaustion relief in 1792–1814; the AI Vendée revolt no longer hands Brittany and Normandy to landing British troops (players still face the full revolt); new AI-only settlements that never touch a player's wars or land: the 1795 Peace of Basel (Prussia and Spain leave the coalition, occupied French land is returned, the Austrian Netherlands go to France), the 1797 Treaty of Campo Formio (Austria and Savoy leave; Savoy, Nice and Lombardy go to France) and the 1799 Brumaire consolidation; the 1804 coronation now switches to the imperial flag.
+- Ireland shows as the Kingdom of Ireland in 1776 (it was Hibernia); Russia follows Catherine II, Paul I and Alexander I, and Spain Charles III, Charles IV and heir Ferdinand VII; AI great powers other than France no longer fall easily into revolutionary civil wars in 1776–1819, and the great-power civil-war shield now lasts to 1815 (players are not restricted); the load error on the 532 Aksumite flag of Ethiopia is fixed.
+- Art upgrade: new and repainted event paintings and situation banners (the 1204 Mongol situation no longer uses the East India Company picture), Chronicles flagship situation panels show both leaders as 3D portraits; major events get the vanilla orchestral stingers; Napoleon's imperial flag and the white Bourbon flag follow the story, and missing coats of arms were added; 3D headgear (Qing court crown, Mongol boqta, Roman laurel, Tang crown and more) and Napoleon's coat are unlocked; question-mark mission icons fixed; 1,438 coats of arms normalised; 88 historical figures get new or synced 3D looks (Suvorov, Kutuzov, Wellington, Koxinga, Dorgon and more); duplicate and unused textures removed.
+- National Destinies drops 821 unreferenced duplicate modifier icons; the three map styles, the bridge and Glorp UI only change their version number.
+- **Tested in game:** the art upgrade ran one 1776 observer game on EU5 1.4.10 (to 1799): Qing stayed Qing, the revolution event chain fired in full, 0 mod runtime errors and no missing-texture errors.
+- **Not yet re-tested in game:** the French Revolution changes, the peace settlements, the Ireland name, the Russian and Spanish successions and the great-power civil-war gate have not been tested in game; the game after 1799 (empire, Peninsular War, Russia, Waterloo) and the art in the other start dates have not been checked in game either.
+
+---
+
 ## v139.3（2026-12-09）
 
 适配 **EU5 1.4.10** ｜ 在 v139.2 基础上更新 ｜ **不兼容旧版本存档，请新开一局**

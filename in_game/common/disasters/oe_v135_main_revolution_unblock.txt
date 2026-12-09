@@ -34,6 +34,18 @@ REPLACE:revolution_disaster = {
 			at_war = no
 			war_exhaustion >= 3
 		}
+		# [v139.5] 1776-1819 AI Anti-Coalition-Collapse Gate (prevents RUS/HAB/PRU/SPA/SWE/MCH exploding into 350-loc rev rebels)
+		OR = {
+			is_ai = no
+			tag = FRA
+			current_year < 1776
+			current_year >= 1820
+			AND = {
+				stability < -15
+				war_exhaustion >= 10
+				num_loans >= 5
+			}
+		}
 		has_embraced_institution = institution:enlightenment
 		OR = {
 			average_country_literacy > 45
@@ -80,6 +92,7 @@ REPLACE:revolution_disaster = {
 				is_great_power = yes
 				societal_value:absolutism_vs_liberalism < -35
 				current_year >= 1785
+				OR = { is_ai = no current_year < 1776 current_year >= 1820 }
 			}
 		}
 	}

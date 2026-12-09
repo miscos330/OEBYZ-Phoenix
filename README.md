@@ -1,8 +1,7 @@
-# Project Phoenix (《凤凰计划》) — v139.3 Offline Candidate (EU5 1.4.10)
+# Project Phoenix (《凤凰计划》) — v139.5 Offline Candidate (EU5 1.4.10)
 
 - **Target Game Version**: Europa Universalis V `1.4.10` ("Río Salado", `buildid 27086590`, official DLC assets enabled)
-- **Package**: Main Mod (`OEBYZ-Phoenix-v139.3`)
-- **Key Highlights (`v139.2 -> v139.3` — Full EU5 1.4.10 Adaptation)**:
-  - **Clean 3-Way Rebase of `red_turban_rebellions.txt` & RTR Situation**: Inherits `rtr_add_cores_to_spawn_geography`, `rtr_released_tags`, `dynasty:rtr_bayad_dynasty`, `red_turban_rebellions.20/.21` null-rebel guards & `.21.c` fallback, and all 15 warlord preview tooltips + `secondary_map_color`, while preserving 100% of Project Phoenix RTR balance/AI/Y7/YLY/Tibet patches.
-  - **All 1.4.10 Override & `REPLACE:` Merges**: Synchronizes `flavor_BYZ.txt`, `flavor_GEN.txt`, `flavor_wittelsbach_house_union.txt`, `parliaments.txt` (`max_control` + `dominant_religion ?=`), `mercs.txt`, `rise_of_the_ottomans.txt` (`trunk_road_to_erzurum_pending_var`), `07_cities_and_buildings.txt` (Bergen Hanseatic kontor), D009/vanilla privileges (`mor_andalusian_refugees`, `mudejar_aljamas`, `embellish_great_works_of_faith`, `lat_latin_crusader_elite`, `tun_ungovernable_agriculturalists`), `change_primary_culture`, Hussite actions (`check_range_bounds = no`), `pronoia`, Timurid rank `country_flavor` entries (with `exists = character:chg_timur_lame_borjigin`), and `revolution_disaster` `revolution_surrendered_var`.
-  - **Retains 100% of `v139.1` Asset Compression & `v139.2` Closure Fixes** and passes **`193/193 --strict` CI (`386/386` self-tests, `hard_errors=0`, `advisories=0`)** + **`0 P0 / 0 P1 / 0 P2` 8-Mod Patch Radar verification**. Pending live EU5 `1.4.10` playtest.
+- **Package**: Main Mod (`OEBYZ-Phoenix-v139.5`)
+- **Key Highlights (`v139.4 -> v139.5` — Live v139.4 EU5 1.4.10 Playtest Closure)**:
+  - **1776-1819 AI Anti-Coalition-Collapse `revolution_disaster` Gate**: Synchronizes `oe_v135_main_revolution_unblock.txt` with Chronicles so non-French AI Great Powers (`RUS`, `HAB`, `PRU`, `SPA`, `GBR`, `SWE`, `MCH`, `TUR`) do not self-destruct into 350-location revolutionary civil wars right after 1792.9 unless genuinely collapsing (`stability < -15`, `war_exhaustion >= 10`, `num_loans >= 5`), while preserving unrestricted player, pre-1776, and post-1820 revolution mechanics.
+  - **Retains 100% of `v139.4` HOI4 Art, 3D Attire & EU5 `1.4.10` Adaptation** (already proven with `0` runtime mod script errors and `0` texture/gene errors on live EU5 `1.4.10`), and passes **`195/195 --strict` CI (`390/390` self-tests, `hard_errors=0`, `advisories=0`)**. Pending live `v139.5` EU5 `1.4.10` playtest.
