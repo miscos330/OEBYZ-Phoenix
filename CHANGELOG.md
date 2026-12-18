@@ -1,5 +1,79 @@
 # 凤凰计划更新日志 / Project Phoenix Changelog
 
+## v139.8（2026-12-18）
+
+适配 **EU5 1.4.10** ｜ 在 v139.5 基础上更新，包含 v139.6、v139.7（均未单独发布）与 v139.8 的内容 ｜ **不兼容旧版本存档，请新开一局**
+
+- 1821 开局越南的国名改为“越南阮朝帝国”：v139.7 只改了形容词与文字，国名仍是无等级词的“大越”。国名等级词改按这个全称的标记判断，不再按 1802–1900 年份，其他开局走到 1802 年后的“大越”也保留等级词。
+- 1644 开局大明新增本年代国家简介（崇祯在位、大顺军逼近北京），此前显示的是 1648 年南明永历朝廷的简介。
+- 主模组：国名等级词规则里的越南条件改为只认编年史 1821 开局给越南加的全称标记，不再按 1802–1900 年份判断；版本号与简介更新为 139.8。
+- 本次（v139.6–v139.8）的命名、国家简介与拿破仑法国等修正都在全时代编年史（3844848618）中，只启用主模组不会生效。国家命运、三款地图、兼容桥与 Glorp UI 只更新版本号，内容自 v139.5 起未改。
+- 实机情况：v139.7 内容于 2026-12-18 实机复测（1776–1815 主线与 867、1066、1644、1821 开局）；v139.8 的两项修正未实机复测。复测用 EU5 1.4.10 与主模组 + 编年史 + Glorp UI，另用加入国家命运深度整合包（3845632867，排在编年史之后）的播放集复查国名。
+- 1776 观察局跑到 1815 年：法国疆域没有再崩溃（v139.6 曾在 1809 年失去大片本土），1802 年执政、1805 年称帝，吕内维尔、普雷斯堡、提尔西特、美泉宫四个和约节点都已触发；莱茵河左岸的科隆、美因茨等地仍是独立小邦；“战局不利可议和”一项没有遇到对应的战争，未直接观察到。
+- 已核对：1776 年爱尔兰王国；867 年大唐帝国、李儇的名字，唐、阿拔斯与埃塞俄比亚的 867 年简介；1066 年西州回鹘王国、皮亚斯特波兰公国等国名只有一个等级词，西夏、吐蕃简介与萨利安罗马帝国；1644 年郑芝龙的名字与文化；1821 年越南的开局文字与德川家齐。国家命运排在编年史之后时，1066 年国名同样只有一个等级词。
+- 同一轮发现 1821 越南国名仍是“大越”、1644 大明显示 1648 年简介，已在 v139.8 修正，尚未复测。
+- 未实机复测：v139.8 的两项修正；867 与 1066 两个改名决议的提示框；361 拓跋寔的英文名；1644 甲申局势文字；532、632 及其他开局；新单位插画与新事件图在游戏里的显示；地图包、国家命运兼容桥（3845632818）与官方交响原声子模组（3846593343）的搭配。
+
+## v139.8 (2026-12-18) — English
+
+Built for **EU5 1.4.10** | update on top of v139.5, covering v139.6 and v139.7 (neither published on its own) and v139.8 | **Not compatible with old saves; please start a new game.**
+
+- At the 1821 start Viet Nam is now named Empire of Viet Nam (越南阮朝帝国); v139.7 only changed the adjective and texts, and the country still showed Dai Viet with no rank word. The rank-word rule now follows the mark that comes with this full title instead of the years 1802–1900, so Dai Viet in other starts keeps its rank word after 1802.
+- Ming at the 1644 start gets its own country description (the Chongzhen Emperor on the throne, the Shun armies closing on Beijing); it used to show the 1648 Southern Ming text.
+- Main mod: the rank-word rule for Viet Nam now relies only on the full-title mark Chronicles sets at the 1821 start, not on the years 1802–1900; version number and description updated to 139.8.
+- The naming, country description and Napoleonic France fixes of v139.6–v139.8 are in Chronicles (3844848618); they take effect only with Chronicles enabled. National Destinies, the three map styles, the bridge and Glorp UI only change their version number; their content is unchanged since v139.5.
+- **Tested in game:** v139.7 was re-tested in game on 2026-12-18 (the 1776–1815 main line and the 867, 1066, 1644 and 1821 starts); the two v139.8 fixes have not been re-tested in game. The re-test used EU5 1.4.10 with the main mod, Chronicles and Glorp UI, plus a playset with National Destinies Deep Integration (3845632867, after Chronicles) for the country names.
+- A 1776 observer game ran to 1815: France no longer collapsed (v139.6 lost much of its heartland in 1809), the consulate came in 1802 and the empire in 1805, and all four treaty checkpoints (Lunéville, Pressburg, Tilsit, Schönbrunn) fired; Cologne, Mainz and other Rhine left-bank lands stayed independent minors; peace while losing was not observed because no such war came up.
+- Checked: the 1776 Kingdom of Ireland; in 867 大唐帝国, Li Xuan's name and the 867 descriptions of Tang, the Abbasids and Ethiopia; in 1066 a single rank word on 西州回鹘王国, 皮亚斯特波兰公国 and others, the Western Xia and Tibet descriptions and the Salian Roman Empire; Zheng Zhilong's name and culture in 1644; the 1821 Viet Nam start texts and Tokugawa Ienari. With National Destinies after Chronicles, the 1066 names also kept a single rank word.
+- Found in the same test and fixed in v139.8, not yet re-tested: Viet Nam still named Dai Viet in 1821, and Ming showing its 1648 description in 1644.
+- **Not yet re-tested in game:** the two v139.8 fixes; the tooltips of the two 867 and 1066 renaming decisions; Tuoba Shi's English name in 361; the 1644 Jiashen situation text; the 532, 632 and other starts; the new unit illustrations and event pictures in game; the map styles, the ND Compat Bridge (3845632818) and the Soundtrack submod (3846593343) with this version.
+
+---
+
+## v139.7（未单独发布，随 v139.8 发布）
+
+- 1066 年 ZMF（吐鲁番、别失八里一带）改为“西州回鹘”（v139.6 误作晚了约 600 年的“准噶尔”）。
+- 1821 年越南的形容词、开局大厅文字与国家简介统一为“越南”，不再用 1839 年才启用的“大南”。
+- 修正一批人物名字重复显示姓氏的问题，如李儇（后来的唐僖宗）此前显示为“李李儇”；并未覆盖全部人物，以“某氏”为王朝名的部分中文人名仍会重复姓氏。
+- 修正部分国名里重复的等级词，如“大大唐帝国”改为“大唐帝国”、“皮亚斯特波兰公国王国”改为“皮亚斯特波兰公国”、1776 年“爱尔兰王国王国”改为“爱尔兰王国”。
+- 867 与 1066 开局的国家简介不再借用其他年代的文字（867 年唐、阿拔斯、拜占庭等不再显示 768 年简介，1066 年西夏、吐蕃、库曼不再显示 1204 年简介），867 年埃塞俄比亚补写本年代简介。
+- AI 拿破仑法国的天然疆界在 1813 年前受到保护：新增吕内维尔（1801）、普雷斯堡（1805）、提尔西特（1807）、美泉宫（1809）四个和约节点，了结法国未占上风的对奥、普、俄战争；吕内维尔时法国持有的本土、比利时与莱茵河左岸等地，和平时若被 AI 国家占有会交还法国。只对 AI 生效，不涉及玩家的战争与领土。
+- 1789–1815 年的 AI 旗舰国家（法、奥、普、俄、英等）战局不利时，不再被“拒绝议和”状态锁在战争里。
+- 修正 1644 年郑芝龙的无效文化设置（此前会产生载入报错）。
+- 主模组（v139.6–v139.7）：国名等级词规则补入编年史 1066 部分国家与 1821 越南的防重复条件，不受国家命运及其兼容桥加载顺序影响；去掉单位插画脚本第一行的内部注释（主模组与编年史）。
+- 实机情况：见 v139.8 条目。
+
+## v139.7 (not published on its own; released with v139.8) — English
+
+- 1066 ZMF (around Turfan and Beshbalik) is now Qocho Uyghurs (西州回鹘); v139.6 called it Dzungaria, a name about 600 years too late.
+- Viet Nam's 1821 adjective, start-screen text and country description now say Viet Nam instead of Dai Nam, a name only adopted in 1839.
+- Fixed doubled surnames for a batch of characters, such as Li Xuan (the future Emperor Xizong), who showed as Li Li Xuan; not every character is covered, and some Chinese names whose dynasty is a clan name still repeat the surname in Chinese.
+- Fixed doubled rank words in some Chinese country names (大唐帝国, 皮亚斯特波兰公国 and the 1776 爱尔兰王国 no longer get a second rank word); the 1776 Kingdom of Ireland name is fixed in English too.
+- 867 and 1066 country descriptions no longer borrow other eras' texts (867 Tang, the Abbasids, Byzantium and others showed their 768 text, 1066 Western Xia, Tibet and the Cumans their 1204 text); 867 Ethiopia gets its own description.
+- AI Napoleonic France's natural frontiers are protected until 1813: four new treaty checkpoints (Lunéville 1801, Pressburg 1805, Tilsit 1807, Schönbrunn 1809) settle AI wars with Austria, Prussia and Russia that France is not clearly winning, and land France held at Lunéville (France proper, Belgium, the Rhine's left bank and more) returns to France if an AI country holds it in peacetime. AI only; player wars and land are never touched.
+- AI flagship countries of 1789–1815 (France, Austria, Prussia, Russia, Britain and others) are no longer locked out of peace talks while losing a war.
+- Fixed an invalid culture on Zheng Zhilong in 1644 (it caused a load error).
+- Main mod (v139.6–v139.7): the country-name rank rule now also keeps the rank word single for the Chronicles 1066 realms and 1821 Viet Nam, whatever order National Destinies or its bridge load in; an internal comment line was removed from the unit illustration scripts (main mod and Chronicles).
+- Test status: see the v139.8 entry.
+
+---
+
+## v139.6（未单独发布，随 v139.8 发布）
+
+- 全 18 个开局的国名、王朝与人物译名修正 110 余处（867 年君主的王朝名不再显示内部 ID，补齐贝格霍与基奥贾，修正 1776 年沃伦·黑斯廷斯与 1821 年德川家齐，以及 395 后燕、532 高欢、632 营州与凉州都督府、1644 新格拉纳达王国、1821 匈牙利王国等时代称谓）。
+- 9 组旗舰事件与局势的史实和中英文案修订 131 处（史实 71、译文 14、润色 46）：法国大革命与拿破仑、1644 甲申、867 与 1066 旗舰、开局链与各时代的历史转折点。
+- 美术：新增 76 幅单位插画（主模组 62、编年史 14，各配遮罩）；编年史新增 278 张事件配图（1648 系列 71、1776 系列 94、1821 系列 113）；更新 361、476、632、768、867、1066、1776 共 7 张开局封面；另有 62 张事件、局势、灾难、制度与国际组织配图更新，其中 46 张由 DXT5/BC7 转为 DXT1 以减小体积，16 张换成新图。
+- 实机情况：见 v139.8 条目；新单位插画与新事件图在游戏里的显示、532、632 及其他开局未实机复测。
+
+## v139.6 (not published on its own; released with v139.8) — English
+
+- 110+ fixes to country, dynasty and character names across all 18 starts (867 rulers no longer show internal dynasty IDs, Begho and Chioggia added, Warren Hastings in 1776 and Tokugawa Ienari in 1821 fixed, plus era-correct names such as Later Yan in 395, Gao Huan's Hebei command in 532, the Yingzhou and Liangzhou commands in 632, the Kingdom of New Granada in 1644, and the Kingdom of Hungary in 1821).
+- 131 revisions to the facts and the Chinese and English text of 9 flagship event and situation sets (71 factual, 14 translation, 46 wording): the French Revolution and Napoleon, 1644, the 867 and 1066 flagships, the start-date openings and turning points of every era.
+- Art: 76 new unit illustrations (62 in the main mod, 14 in Chronicles, each with a mask); 278 new event pictures in Chronicles (71 for the 1648 set, 94 for 1776, 113 for 1821); 7 updated start-screen covers (361, 476, 632, 768, 867, 1066, 1776); 62 other event, situation, disaster, institution and organisation pictures updated: 46 converted from DXT5/BC7 to DXT1 to save space and 16 replaced with new pictures.
+- Test status: see the v139.8 entry; the new unit illustrations and event pictures in game and the 532, 632 and other starts are not yet re-tested in game.
+
+---
+
 ## v139.5（2026-12-10）
 
 适配 **EU5 1.4.10** ｜ 在 v139.3 基础上更新 ｜ **不兼容旧版本存档，请新开一局**
