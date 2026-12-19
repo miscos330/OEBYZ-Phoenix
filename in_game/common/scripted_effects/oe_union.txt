@@ -37,7 +37,6 @@ oe_un_init = {
     set_global_variable = oe_un_on
     set_variable = { name = oe_un_st value = 0 }
     if = { limit = { religion = religion:catholic } set_variable = { name = oe_un_st value = 5 } }
-    debug_log = "OE_UN init: st=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_st')|0]"
 }
 
 # BYZ scope, monthly. The line closes on 1453.6.1, or when Constantinople has been out of our hands for 24 months in a
@@ -57,7 +56,6 @@ oe_un_end_check = {
         set_variable = oe_un_off
         if = { limit = { has_country_modifier = oe_un_emperor_away } remove_country_modifier = oe_un_emperor_away }
         location:constantinople = { if = { limit = { has_location_modifier = oe_un_city_strife } remove_location_modifier = oe_un_city_strife } if = { limit = { has_location_modifier = oe_un_city_unease } remove_location_modifier = oe_un_city_unease } }
-        debug_log = "OE_UN closed: st=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_st')|0]"
     }
 }
 
@@ -69,7 +67,6 @@ oe_un_book = {
     if = {
         limit = { NOT = { has_variable = oe_un_strong } oe_un_strong_now = yes }
         set_variable = oe_un_strong
-        debug_log = "OE_UN strong route: the historical events of the union are void"
     }
     # oe_br.9 (John V goes west, 1369): read, never changed. The answer is known once oe_br_union_scandal is on (1 the
     # emperor submitted in Rome: 10 years of talks, as long as oe_br_western_aid), or 3 months after the event fired
@@ -145,7 +142,6 @@ oe_un_emp_check = {
             limit = { NOT = { has_variable = oe_un_need_21 } NOT = { var:oe_un_emp ?= { is_ruler_of = c:BYZ } } }
             set_variable = { name = oe_un_need_21 value = 0 }
             oe_un_emp_record = yes
-            debug_log = "OE_UN a new emperor while the union is in force: .21 is due"
         }
     }
     else = {
@@ -166,7 +162,6 @@ oe_un_wait_21 = {
         limit = { var:oe_un_need_21 > 6 }
         remove_variable = oe_un_need_21
         set_variable = { name = oe_un_done_21 value = 2 }
-        debug_log = "OE_UN .21 passed: no free month within 6 months of the new reign"
     }
 }
 
@@ -258,7 +253,6 @@ oe_un_jewels_sync = {
             limit = { has_global_variable = oe_cw_jewels_in_venice work_of_art:byzantine_crown_jewels = { owner ?= c:BYZ } }
             oe_mf_jewels_to_venice = yes
             oe_un_jw_count = yes
-            debug_log = "OE_UN jewels: pawned but at home; the work of art goes to Venice"
         }
         else_if = {
             limit = {
@@ -267,7 +261,6 @@ oe_un_jewels_sync = {
             }
             oe_mf_jewels_home = yes
             oe_un_jw_count = yes
-            debug_log = "OE_UN jewels: redeemed but still in Venice; the work of art comes home"
         }
     }
 }
@@ -285,7 +278,6 @@ oe_un_do_job = {
         limit = { var:oe_un_job ?= 3 }
         set_variable = oe_un_convert
         trigger_event_non_silently = flavor_byz.55
-        debug_log = "OE_UN vanilla flavor_byz.55 called (oe_un.12 d)"
     }
     remove_variable = oe_un_job
 }
@@ -295,7 +287,6 @@ oe_un_vacate_union = {
     if = {
         limit = { oe_ecc_live = yes NOT = { var:oe_ecc_pat_f ?= 3 } NOT = { has_variable = oe_ecc_vacancy } }
         oe_ecc_vacate = { reason = 7 } oe_ecc_offer_party = { f = 3 }
-        debug_log = "OE_UN the see falls vacant for the union (D2 reason 7)"
     }
 }
 # BYZ scope (phase 2, .21 c). D2: the see falls vacant because the union ends (reason 8) while the church framework runs
@@ -304,7 +295,6 @@ oe_un_vacate_void = {
     if = {
         limit = { oe_ecc_live = yes NOT = { var:oe_ecc_pat_f ?= 1 } NOT = { has_variable = oe_ecc_vacancy } }
         oe_ecc_vacate = { reason = 8 } oe_ecc_offer_party = { f = 1 }
-        debug_log = "OE_UN the see falls vacant for the end of the union (D2 reason 8)"
     }
 }
 
@@ -331,7 +321,6 @@ oe_un_proclaim_1452 = {
             }
         }
     }
-    debug_log = "OE_UN the union is read out in Hagia Sophia: y1452=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_1452')|0] opp=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_opp')|0]"
 }
 # BYZ scope (.23 b). The City calms by one step: strife becomes unease, unease goes.
 oe_un_city_calm = {
@@ -353,7 +342,7 @@ oe_un_city_clear = {
 }
 
 # BYZ scope. One debug_log line with the readouts (test page, observer logs).
-oe_un_log = { debug_log = "OE_UN st=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_st')|0] talk=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_talk')|0] opp=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_opp')|0] bonus=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_west_bonus')|0] will=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_west_will')|0] code=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_state_value')|0] trip=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_trip')|0] done=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_done')|0] c12=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_c12')|0] r1369=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_1369')|0] sch=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_scholars')|0] jw=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_jw')|0] flags=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_flags')|0] last=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_last')|0] ecc=[GetCountry('BYZ').MakeScope.ScriptValue('oe_ecc_live_value')|0] mark=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_mark')|0] need21=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_need21')|0] done2=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_done2')|0] c21=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_c21')|0] c22=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_c22')|0] c23=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_c23')|0] y1452=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_1452')|0] done3=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_done3')|0] c34=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_c34')|0] f34=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_f34')|0]" }
+oe_un_log = { }
 
 # ---- test buttons only (DEV_LINES)
 # BYZ scope. For .11 and .12 without .10: the journey to the pope's council, unless one is already recorded.
@@ -450,5 +439,4 @@ oe_un_test_same = {
         set_variable = { name = oe_ecc_dep_reason value = 9 }
         oe_ecc_emp_pick = yes
     }
-    debug_log = "OE_UN test: a new emperor under a union and a reason for oe_ecc.32 in one month; need21=[GetCountry('BYZ').MakeScope.ScriptValue('oe_un_rd_need21')|0] ecc=[GetCountry('BYZ').MakeScope.ScriptValue('oe_ecc_live_value')|0]"
 }

@@ -295,6 +295,171 @@ oe_gk_monthly_dispatch = {
 			oe_ghh_monthly = yes
 		}
 	}
+
+	# --- C. v139.9 F1 (gen_v1399_onaction.py): eleven former per-country *_fallback_pulse on_actions ---
+	# Each was tested on every country's monthly pulse and ran its line in the first country that passed. Their
+	# bodies only use globals and explicit c: / global_var: scopes, so the country this runs in does not matter: each
+	# block keeps the old host test as an existence check and the old once-a-month guard. The bodies are
+	# self-guarded, so the main-line scheduler's call later in the month is a no-op, as it already was whenever a
+	# fallback host ran first. Lines that use the host country itself stay on their pulse files.
+	# irt / plc / red were never limited to the 1337 start; they still run at every start from 1337 on.
+	# 54 irt: Late Iran Plateau (was oe_irt_pulse.txt)
+	if = {
+		limit = {
+			current_year >= 1337
+			NOT = { global_var:oe_irt_ran_m ?= oe_irt_m_now }
+			OR = {
+				AND = { country_exists = c:IRA c:IRA = { is_rebel_country = no } }
+				AND = { NOT = { country_exists = c:IRA } country_exists = c:AQQ c:AQQ = { is_rebel_country = no } }
+				AND = { NOT = { country_exists = c:IRA } NOT = { country_exists = c:AQQ } country_exists = c:QAR c:QAR = { is_rebel_country = no } }
+				AND = { NOT = { country_exists = c:IRA } NOT = { country_exists = c:AQQ } NOT = { country_exists = c:QAR } country_exists = c:TIM c:TIM = { is_rebel_country = no } }
+				AND = { NOT = { country_exists = c:IRA } NOT = { country_exists = c:AQQ } NOT = { country_exists = c:QAR } NOT = { country_exists = c:TIM } country_exists = c:TUR c:TUR = { is_rebel_country = no } }
+				any_country = { is_rebel_country = no oe_irt_human_fallback_eligible = yes }
+			}
+		}
+		oe_irt_monthly = yes
+	}
+	# 49 plc: Poland-Lithuania (was oe_plc_pulse.txt)
+	if = {
+		limit = {
+			current_year >= 1337
+			NOT = { global_var:oe_plc_ran_m ?= oe_plc_m_now }
+			OR = {
+				AND = { country_exists = c:POL c:POL = { is_rebel_country = no } }
+				AND = { NOT = { country_exists = c:POL } country_exists = c:LIT c:LIT = { is_rebel_country = no } }
+				AND = { NOT = { country_exists = c:POL } NOT = { country_exists = c:LIT } country_exists = c:PLC c:PLC = { is_rebel_country = no } }
+				any_country = { is_rebel_country = no oe_plc_human_fallback_eligible = yes }
+			}
+		}
+		oe_plc_monthly = yes
+	}
+	# 53 red: Red Sea, Holy Land & Trajan's Canal (was oe_red_pulse.txt)
+	if = {
+		limit = {
+			current_year >= 1337
+			NOT = { global_var:oe_red_ran_m ?= oe_red_m_now }
+			OR = {
+				AND = { country_exists = c:ROM c:ROM = { is_rebel_country = no } }
+				AND = { country_exists = c:BYZ c:BYZ = { is_rebel_country = no } }
+				AND = { NOT = { country_exists = c:ROM } NOT = { country_exists = c:BYZ } country_exists = c:MAM c:MAM = { is_rebel_country = no } }
+				AND = { NOT = { country_exists = c:ROM } NOT = { country_exists = c:BYZ } NOT = { country_exists = c:MAM } country_exists = c:ETH c:ETH = { is_rebel_country = no } }
+				any_country = { is_rebel_country = no oe_red_human_fallback_eligible = yes }
+			}
+		}
+		oe_red_monthly = yes
+	}
+	# The other eight did nothing outside the 1337 start (their bodies sat under oe_start_is_1337).
+	if = {
+		limit = { oe_start_is_1337 = yes }
+		# 55 itw: Italian Wars Byzantine Intervention (was oe_itw_pulse.txt)
+		if = {
+			limit = {
+				current_year >= 1337
+				oe_itw_era_open = yes
+				NOT = { global_var:oe_itw_ran_m ?= oe_itw_m_now }
+				OR = {
+					AND = { country_exists = c:BYZ c:BYZ = { is_rebel_country = no } }
+					AND = { country_exists = c:ROM c:ROM = { is_rebel_country = no } }
+				}
+			}
+			oe_itw_monthly = yes
+		}
+		# 64 nbe: Nordic-Baltic, Danube & East Asian Rim (was oe_nbe_pulse.txt)
+		if = {
+			limit = {
+				NOT = { has_global_variable = oe_nbe_done }
+				OR = { has_global_variable = oe_nbe_on current_year >= 1380 }
+				trigger_if = {
+					limit = { has_global_variable = oe_nbe_ran_m }
+					NOT = { global_var:oe_nbe_ran_m = oe_nbe_m_now }
+				}
+				any_country = { is_rebel_country = no country_type = location num_locations > 0 oe_nbe_pulse_candidate = yes }
+			}
+			oe_nbe_monthly = yes
+		}
+		# 78 plat: Venice & Genoa (was oe_plat_pulse.txt)
+		if = {
+			limit = {
+				current_year >= 1337
+				NOT = { global_var:oe_plat_ran_m ?= oe_ml_month_now }
+				OR = {
+					AND = { country_exists = c:VEN c:VEN = { is_rebel_country = no } }
+					AND = { NOT = { country_exists = c:VEN } country_exists = c:GEN c:GEN = { is_rebel_country = no } }
+					any_country = { is_rebel_country = no is_ai = no oe_plat_is_host = yes }
+				}
+			}
+			oe_plat_monthly = yes
+		}
+		# 77 pplc: Poland-Lithuania Intermarium (was oe_pplc_pulse.txt)
+		if = {
+			limit = {
+				current_year >= 1337
+				NOT = { global_var:oe_pplc_ran_m ?= oe_ml_month_now }
+				OR = {
+					AND = { country_exists = c:PLC c:PLC = { is_rebel_country = no } }
+					AND = { NOT = { country_exists = c:PLC } country_exists = c:POL c:POL = { is_rebel_country = no } }
+					AND = { NOT = { country_exists = c:PLC } NOT = { country_exists = c:POL } country_exists = c:LIT c:LIT = { is_rebel_country = no } }
+					any_country = { is_rebel_country = no is_ai = no oe_pplc_is_host = yes }
+				}
+			}
+			oe_pplc_monthly = yes
+		}
+		# 60 rem: Russian Empire 1600-1800 (was oe_rem_pulse.txt)
+		if = {
+			limit = {
+				NOT = { has_global_variable = oe_rem_done }
+				OR = { has_global_variable = oe_rem_on current_year >= 1600 }
+				trigger_if = {
+					limit = { has_global_variable = oe_rem_ran_m }
+					NOT = { global_var:oe_rem_ran_m = oe_rem_m_now }
+				}
+				any_country = { is_rebel_country = no country_type = location num_locations > 0 oe_rem_pulse_host_candidate = yes }
+			}
+			oe_rem_monthly = yes
+		}
+		# 52 srk: Silk Road Twin Phoenix (was oe_srk_pulse.txt)
+		if = {
+			limit = {
+				current_date >= 1385.1.1
+				current_date < 1535.1.1
+				oe_srk_rule_enabled = yes
+				NOT = { global_var:oe_srk_ran_m ?= oe_srk_m_now }
+				OR = {
+					AND = { country_exists = c:BYZ c:BYZ = { is_rebel_country = no } }
+					AND = { country_exists = c:ROM c:ROM = { is_rebel_country = no } }
+					AND = { country_exists = c:CHI c:CHI = { is_rebel_country = no } }
+				}
+			}
+			oe_srk_monthly = yes
+		}
+		# 59 yem: Restored Yuan 1450-1750 (was oe_yem_pulse.txt)
+		if = {
+			limit = {
+				current_date >= 1450.1.1
+				current_date < 1750.1.1
+				NOT = { global_var:oe_yem_ran_m ?= oe_yem_m_now }
+				OR = {
+					AND = { country_exists = c:CHI c:CHI = { is_rebel_country = no } }
+					AND = { country_exists = c:BYZ c:BYZ = { is_rebel_country = no } }
+				}
+			}
+			oe_yem_monthly = yes
+		}
+		# 51 ytm: Restored Yuan vs Timur (was oe_ytm_pulse.txt)
+		if = {
+			limit = {
+				current_date >= 1370.1.1
+				current_date < 1430.1.1
+				NOT = { global_var:oe_ytm_ran_m ?= oe_ytm_m_now }
+				OR = {
+					AND = { country_exists = c:CHI c:CHI = { is_rebel_country = no } }
+					AND = { country_exists = c:TIM c:TIM = { is_rebel_country = no } }
+					AND = { country_exists = c:BYZ c:BYZ = { is_rebel_country = no } }
+				}
+			}
+			oe_ytm_monthly = yes
+		}
+	}
 }
 
 # Quarterly global dispatcher (months 1 / 4 / 7 / 10).

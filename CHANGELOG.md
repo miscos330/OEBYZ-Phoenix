@@ -1,5 +1,56 @@
 # 凤凰计划更新日志 / Project Phoenix Changelog
 
+## v140.1（2026-12-20）
+
+适配 **EU5 1.4.10** ｜ 在 v139.8 基础上更新，包含 v139.9、v140.0（均未单独发布）与 v140.1 的内容 ｜ **不兼容旧版本存档，请新开一局**
+Built for **EU5 1.4.10** | update on top of v139.8, covering v139.9 and v140.0 (neither published on its own) and v140.1 | **Not compatible with old saves; please start a new game**
+
+**实机情况 / Test status：** v139.8 至 v140.1 的改动都未实机复测：v139.9 只跑过一次 1776 开局性能对比（差异在波动范围内，不能下结论），其余只做了离线检查（严格审计、开局数据与简介的模拟检查）。最近一次实机复测是 2026-12-18 的 v139.7（1776–1815 法国主线与 867、1066、1644、1821 开局抽查）。
+None of the v139.8 to v140.1 changes have been re-tested in game: v139.9 only had one 1776 performance comparison (inside the noise, inconclusive), the rest was checked offline only (strict audits and simulated checks of start data and descriptions). The last in-game re-test was v139.7 on 2026-12-18 (the 1776–1815 French main line and spot checks of the 867, 1066, 1644 and 1821 starts).
+
+### 主模组 / Main mod
+
+以下改动未实机复测（只做了离线检查，没有启动游戏）。
+The changes below have not been re-tested in game (offline checks only; the game was not started).
+
+- v140.0：开局专用的每月、每年检查改挂在各开局的上层检查之下，没有启用的开局不再逐国运行；737 个决议把便宜的条件放到显示条件最前，以减轻后期卡顿。
+  v140.0: start-specific monthly and yearly checks now hang under one parent check per start, so starts that are not in play no longer run them for every country; 737 decisions test their cheapest conditions first, to reduce late-game lag.
+- v140.0：国家简介按开局分段，每条时代简介只在本开局到下一开局之间显示；Descriptions Expanded 的国家简介限于 1337–1443 年。
+  v140.0: country descriptions are split by start, each era text showing only from its start to the next one; the Descriptions Expanded country texts are limited to 1337–1443.
+- v140.0：并入未发布的 v139.9（每月、每年检查的兜底触发并入统一调度，悬停国家简介改由一个选择器判断）；发布包去掉调试日志；部分插图无损转为 BC1，删除无引用的文件。
+  v140.0 also folds in the unpublished v139.9 (the monthly and yearly fallback triggers merged into one dispatcher, the hover country description chosen by one selector); debug logging is stripped from the release; some pictures are losslessly converted to BC1 and unreferenced files removed.
+- v140.1：532–631 年没有专属简介的国家所显示的通用时代简介改为写 532 年夏的局面（尼卡暴动已于 1 月平定，北魏孝武帝 6 月由高欢拥立）；其余内容与 v140.0 相同。
+  v140.1: the general era text shown in 532–631 for countries without a description of their own now describes summer 532 (the Nika riots crushed in January, Emperor Xiaowu of Northern Wei enthroned by Gao Huan in June); everything else is as in v140.0.
+
+### 全时代编年史（3844848618）/ Chronicles of All Eras
+
+只在同时启用编年史时生效。/ Active only with Chronicles enabled.
+
+以下改动未实机复测（只做了离线检查，没有启动游戏）。
+The changes below have not been re-tested in game (offline checks only; the game was not started).
+
+- v140.1：1644 开局按 1644 年 4 月的局面调整君主、继承人与配偶，补写本年代国家简介与一组 1644 年后的事件；黑森-卡塞尔与曼托瓦由幼主的母亲摄政。
+  v140.1: the 1644 start's rulers, heirs and consorts follow the situation of April 1644, with new country descriptions and a set of events after 1644; Hesse-Kassel and Mantua start under the regency of the young rulers' mothers.
+- v140.1：867 开局补写 25 国简介与一组事件；1066 开局补写 25 国简介与一组事件，补齐多位继承人。
+  v140.1: 25 new country descriptions and a set of events for the 867 start; 25 new country descriptions and a set of events for the 1066 start, with several heirs added.
+- v140.1：1444 开局与“如果”1444、1460 开局修正君主、继承人、配偶与摄政，“如果”开局（768、1204、1444、1460）补写国家简介（1444 年卡斯蒂利亚王后为阿拉贡的玛丽亚，1460 年教宗以教名“庇护”显示）；532、632、768 开局补写简介与事件；1776、1821 开局修正继承与人物（1821 年加拿大的继承人为拉姆齐勋爵乔治）。
+  v140.1: the 1444, What-If 1444 and What-If 1460 starts get corrected rulers, heirs, consorts and regencies, and the What-If starts (768, 1204, 1444, 1460) get new country descriptions (Maria of Aragon is queen of Castile in 1444, the pope shows under his papal name, Pius, in 1460); new descriptions and events for 532, 632 and 768; corrected successions and characters for 1776 and 1821 (George, Lord Ramsay is the heir of Canada in 1821).
+- v140.1：事件文字不再把事件之后才发生的结局写成既成事实；新写的开局简介（532 除外）只在开局当年和次年显示。
+  v140.1: event texts no longer state outcomes that came after the event as settled fact; the new start descriptions (except 532) show only in the start year and the year after.
+- v140.1：532 开局改为 532 年 6 月 16 日，即北魏孝武帝元修即位之后；当年 1 月的尼卡暴动作为已平定的背景，东罗马在这个开局里不再经历它（更早的开局玩到 532 年仍会发生）。
+  v140.1: the 532 start moves to 16 June 532, just after Emperor Xiaowu (Yuan Xiu) of Northern Wei took the throne; the Nika riots of that January are background already put down, so the Eastern Romans no longer go through them in this start (earlier starts that reach 532 still have them).
+- v140.1：14 个专为 1204 开局（含“如果”1204）或 1776 开局编写的每月、每年检查（蒙古与中亚剧情、开局人物的继位与族谱、国力与国库保护）改为只在本开局运行，从更早的开局玩到这些年代时不再运行。
+  v140.1: 14 monthly and yearly checks written for the 1204 start (What-If 1204 included) or the 1776 start (the Mongol and Central Asian storylines, successions and family trees of the start characters, strength and treasury safeguards) now run only in that start, no longer in games that reach those years from an earlier start.
+- v140.0：开局剧本国名由开局效果赋予并按各自时限到期；修正等级与头衔、重复的中文姓氏；1648 失效内容迁移或删除；768 时代范围不再延伸到 867。
+  v140.0: start-screen country names are applied by the start effect and expire on their own dates; ranks and titles and doubled Chinese surnames fixed; dead 1648 content moved or removed; the 768 era range no longer reaches 867.
+
+### 其他子模组 / Other packages
+
+- 国家命运（3845632867）：AI 扩张、AI 目标与几个每月检查把游戏规则判断移到“是否 AI”之前，国家银行的两个检查把银行规则判断放到最前（这些规则默认关闭，检查可以更早结束），只调整顺序，结果不变。版本号同步到 140.1。
+  National Destinies (3845632867): in some AI expansion, AI aim and monthly checks the game-rule test now comes before the is-AI test, and the two national bank checks test the bank rule first (these rules are off by default, so the checks stop earlier); order only, same result. Version synced to 140.1.
+- 三款地图主题、兼容桥（3845632818）与 Glorp UI 兼容桥接：只同步版本号，内容未变。
+  The three map styles, the ND Compat Bridge (3845632818) and the Glorp UI bridge: version number only, content unchanged.
+
 ## v139.8（2026-12-18）
 
 适配 **EU5 1.4.10** ｜ 在 v139.5 基础上更新，包含 v139.6、v139.7（均未单独发布）与 v139.8 的内容 ｜ **不兼容旧版本存档，请新开一局**

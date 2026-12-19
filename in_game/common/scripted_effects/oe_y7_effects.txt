@@ -144,7 +144,6 @@ oe_y7_begin_p1 = {
     set_global_variable = { name = oe_y7_amnesty value = 0 }
     set_global_variable = { name = oe_y7_amn_ph value = 0 }
     set_global_variable = { name = oe_y7_wait value = 0 }
-    debug_log = "oe_y7: phase 1 (the suppression) begins"
 }
 # Any scope. The militia myriarchies become the generals' armies (phase 2).
 oe_y7_to_warlords = {
@@ -165,7 +164,6 @@ oe_y7_to_phase2 = {
     if = { limit = { NOT = { global_var:oe_y7_camp ?= 3 } } set_global_variable = { name = oe_y7_camp value = 0 } }
     set_global_variable = { name = oe_y7_amn_ph value = 0 }
     if = { limit = { has_global_variable = oe_y7_noq } remove_global_variable = oe_y7_noq }
-    debug_log = "oe_y7: phase 2 (the generals hold the armies)"
 }
 # Any scope. Usage: oe_y7_to_phase3 = { rest = yes|no }: Toqto'a stays (phase 3): the court's command at one share, the
 # restoration modifier when Gaoyou was won.
@@ -179,7 +177,6 @@ oe_y7_to_phase3 = {
     set_global_variable = { name = oe_y7_camp value = 0 }
     set_global_variable = { name = oe_y7_amn_ph value = 0 }
     if = { limit = { has_global_variable = oe_y7_noq } remove_global_variable = oe_y7_noq }
-    debug_log = "oe_y7: phase 3 (Toqto'a stays)"
 }
 # Any scope, monthly. Phase changes by date and state (design 3.2).
 oe_y7_phase_step = {
@@ -192,7 +189,6 @@ oe_y7_phase_step = {
         # Gaoyou without an edict (no Toqto'a at .11, or the edict dropped): the campaign's end starts phase 2.
         if = {
             limit = { global_var:oe_y7_camp ?= 2 has_global_variable = oe_y7_camp_done global_var:oe_y7_noq ?= 1 }
-            debug_log = "oe_y7: the Gaoyou campaign ended without an edict"
             oe_y7_to_phase2 = yes
         }
         # The latest end of phase 1 (S+57), unless the Gaoyou campaign still runs or waits for its edict or outcome.
@@ -229,7 +225,6 @@ oe_y7_quarter = {
     if = {
         limit = { global_var:oe_y7_shi >= 70 }
         every_country = { limit = { oe_y7_warlord = yes oe_y7_aligned = no } add_opinion = { modifier = oe_y7_bias_awe target = c:CHI } }
-        debug_log = "oe_y7: momentum high, the warlords are awed"
     }
     if = { limit = { global_var:oe_y7_shi < 30 } c:CHI ?= { add_country_modifier = { modifier = oe_y7_despair months = 3 mode = replace } } }
     set_global_variable = { name = oe_y7_qnext value = global_var:oe_y7_m }
@@ -275,7 +270,6 @@ oe_y7_seats = {
         limit = { OR = { global_var:oe_y7_ps_1 = 1 global_var:oe_y7_ps_1 = 2 global_var:oe_y7_ps_1 = 3 global_var:oe_y7_ps_1 = 5 } NOT = { character:oe_y7_zhennan ?= { is_alive = yes owner ?= c:CHI } } }
         if = { limit = { OR = { global_var:oe_y7_ps_1 = 1 global_var:oe_y7_ps_1 = 3 } } province_definition:yangzhou_province = { every_location_in_province_definition = { limit = { has_location_modifier = oe_y7_seat_guard } remove_location_modifier = oe_y7_seat_guard } } }
         set_global_variable = { name = oe_y7_ps_1 value = 4 }
-        debug_log = "oe_y7: prince 1 dead or no longer at the Yuan court (status 4)"
     }
     if = {
         limit = { OR = { global_var:oe_y7_ps_1 = 1 global_var:oe_y7_ps_1 = 3 } }
@@ -291,7 +285,6 @@ oe_y7_seats = {
         limit = { OR = { global_var:oe_y7_ps_2 = 1 global_var:oe_y7_ps_2 = 2 global_var:oe_y7_ps_2 = 3 global_var:oe_y7_ps_2 = 5 } NOT = { character:oe_y7_weishun ?= { is_alive = yes owner ?= c:CHI } } }
         if = { limit = { OR = { global_var:oe_y7_ps_2 = 1 global_var:oe_y7_ps_2 = 3 } } province_definition:wuchang_province = { every_location_in_province_definition = { limit = { has_location_modifier = oe_y7_seat_guard } remove_location_modifier = oe_y7_seat_guard } } }
         set_global_variable = { name = oe_y7_ps_2 value = 4 }
-        debug_log = "oe_y7: prince 2 dead or no longer at the Yuan court (status 4)"
     }
     if = {
         limit = { OR = { global_var:oe_y7_ps_2 = 1 global_var:oe_y7_ps_2 = 3 } }
@@ -307,7 +300,6 @@ oe_y7_seats = {
         limit = { OR = { global_var:oe_y7_ps_3 = 1 global_var:oe_y7_ps_3 = 2 global_var:oe_y7_ps_3 = 3 global_var:oe_y7_ps_3 = 5 } NOT = { character:oe_y7_xuanrang ?= { is_alive = yes owner ?= c:CHI } } }
         if = { limit = { OR = { global_var:oe_y7_ps_3 = 1 global_var:oe_y7_ps_3 = 3 } } province_definition:luzhou_province = { every_location_in_province_definition = { limit = { has_location_modifier = oe_y7_seat_guard } remove_location_modifier = oe_y7_seat_guard } } }
         set_global_variable = { name = oe_y7_ps_3 value = 4 }
-        debug_log = "oe_y7: prince 3 dead or no longer at the Yuan court (status 4)"
     }
     if = {
         limit = { OR = { global_var:oe_y7_ps_3 = 1 global_var:oe_y7_ps_3 = 3 } }
@@ -337,8 +329,8 @@ oe_y7_garrisons = {
 oe_y7_campaign = {
     if = {
         limit = { global_var:oe_y7_camp ?= 1 NOT = { has_global_variable = oe_y7_camp_done } }
-        if = { limit = { location:xuzhou = { controller ?= c:CHI } } set_global_variable = { name = oe_y7_camp_ok value = 1 } set_global_variable = oe_y7_camp_done debug_log = "oe_y7: Xuzhou campaign won" }
-        else_if = { limit = { global_var:oe_y7_m >= global_var:oe_y7_campend } set_global_variable = { name = oe_y7_camp_ok value = 0 } set_global_variable = oe_y7_camp_done debug_log = "oe_y7: Xuzhou campaign failed" }
+        if = { limit = { location:xuzhou = { controller ?= c:CHI } } set_global_variable = { name = oe_y7_camp_ok value = 1 } set_global_variable = oe_y7_camp_done }
+        else_if = { limit = { global_var:oe_y7_m >= global_var:oe_y7_campend } set_global_variable = { name = oe_y7_camp_ok value = 0 } set_global_variable = oe_y7_camp_done }
     }
     else_if = {
         limit = { global_var:oe_y7_camp ?= 2 NOT = { has_global_variable = oe_y7_camp_done } }
@@ -351,24 +343,24 @@ oe_y7_campaign = {
                     AND = { has_global_variable = oe_y7_opp2 country_exists = global_var:oe_y7_opp2 global_var:oe_y7_opp2 = { oe_y7_aligned = yes } }
                 }
             }
-            set_global_variable = { name = oe_y7_camp_ok value = 1 } set_global_variable = oe_y7_camp_done debug_log = "oe_y7: Gaoyou campaign won"
+            set_global_variable = { name = oe_y7_camp_ok value = 1 } set_global_variable = oe_y7_camp_done 
         }
-        else_if = { limit = { global_var:oe_y7_m >= global_var:oe_y7_campend } set_global_variable = { name = oe_y7_camp_ok value = 0 } set_global_variable = oe_y7_camp_done debug_log = "oe_y7: Gaoyou campaign failed" }
+        else_if = { limit = { global_var:oe_y7_m >= global_var:oe_y7_campend } set_global_variable = { name = oe_y7_camp_ok value = 0 } set_global_variable = oe_y7_camp_done }
     }
     else_if = {
         limit = { global_var:oe_y7_camp ?= 3 NOT = { has_global_variable = oe_y7_camp_done } }
-        if = { limit = { location:kaifeng = { OR = { controller ?= c:CHI controller ?= { oe_y7_warlord = yes oe_y7_aligned = yes NOT = { is_at_war_with = c:CHI } } } } } set_global_variable = { name = oe_y7_camp_ok value = 1 } set_global_variable = oe_y7_camp_done debug_log = "oe_y7: Bianliang campaign won" }
-        else_if = { limit = { global_var:oe_y7_m >= global_var:oe_y7_campend } set_global_variable = { name = oe_y7_camp_ok value = 0 } set_global_variable = oe_y7_camp_done debug_log = "oe_y7: Bianliang campaign failed" }
+        if = { limit = { location:kaifeng = { OR = { controller ?= c:CHI controller ?= { oe_y7_warlord = yes oe_y7_aligned = yes NOT = { is_at_war_with = c:CHI } } } } } set_global_variable = { name = oe_y7_camp_ok value = 1 } set_global_variable = oe_y7_camp_done }
+        else_if = { limit = { global_var:oe_y7_m >= global_var:oe_y7_campend } set_global_variable = { name = oe_y7_camp_ok value = 0 } set_global_variable = oe_y7_camp_done }
     }
     # third batch: campaign 4 "守大都" (after .31 b): lost when the city fell; at its deadline won if the Yuan holds Dadu and
     # the capital is no longer pressed, else 3 months more (design 3.8).
     else_if = {
         limit = { global_var:oe_y7_camp ?= 4 NOT = { has_global_variable = oe_y7_camp_done } }
-        if = { limit = { oe_y7_dadu_fallen = yes } set_global_variable = { name = oe_y7_camp_ok value = 0 } set_global_variable = oe_y7_camp_done debug_log = "oe_y7: the defence of Dadu failed (the city fell)" }
+        if = { limit = { oe_y7_dadu_fallen = yes } set_global_variable = { name = oe_y7_camp_ok value = 0 } set_global_variable = oe_y7_camp_done }
         else_if = {
             limit = { global_var:oe_y7_m >= global_var:oe_y7_campend }
-            if = { limit = { oe_y7_dadu_capital = yes oe_y7_dadu_pressed = no } set_global_variable = { name = oe_y7_camp_ok value = 1 } set_global_variable = oe_y7_camp_done debug_log = "oe_y7: Dadu held (campaign 4 won)" }
-            else = { change_global_variable = { name = oe_y7_campend add = 3 } debug_log = "oe_y7: Dadu still pressed; campaign 4 goes on" }
+            if = { limit = { oe_y7_dadu_capital = yes oe_y7_dadu_pressed = no } set_global_variable = { name = oe_y7_camp_ok value = 1 } set_global_variable = oe_y7_camp_done }
+            else = { change_global_variable = { name = oe_y7_campend add = 3 } }
         }
     }
 }
@@ -379,7 +371,6 @@ oe_y7_start_camp = {
     if = { limit = { has_global_variable = oe_y7_camp_done } remove_global_variable = oe_y7_camp_done }
     set_global_variable = { name = oe_y7_campend value = global_var:oe_y7_m }
     change_global_variable = { name = oe_y7_campend add = 6 }
-    debug_log = "oe_y7: a campaign begins (oe_y7_camp 1 Xuzhou, 2 Gaoyou, 3 Bianliang)"
 }
 
 # ---------------------------------------------------------------- the end (design 3.8)
@@ -392,7 +383,6 @@ oe_y7_finish = {
         set_global_variable = { name = oe_y7_phase value = 4 }
         oe_y7_strip = yes
         remove_global_variable = oe_y7_on
-        debug_log = "oe_y7: the line ends (code in oe_y7_end)"
     }
 }
 # Any scope (F6's COLLAPSE_HOOKS; also this line's own monthly check). The Yuan has fallen: the line ends with code 4.
@@ -421,16 +411,13 @@ oe_y7_setup = {
         set_global_variable = oe_y7_on
         set_global_variable = { name = oe_y7_phase value = 0 }
         set_global_variable = { name = oe_y7_toqto value = 0 }
-        debug_log = "oe_y7: the line waits for the Red Turbans (phase 0)"
     }
     else_if = {
         limit = { current_date >= 1358.1.1 }
         set_global_variable = { name = oe_y7_end value = 8 }
-        debug_log = "oe_y7: too late, the line stays off (code 8)"
     }
     else = {
         set_global_variable = { name = oe_y7_end value = 4 }
-        debug_log = "oe_y7: no Mongol Yuan, the line stays off (code 4)"
     }
 }
 # Any scope, phase 0. The situation seen running: S is next month; from 1358.1.1 the line never opens (code 8).
@@ -441,7 +428,6 @@ oe_y7_standby = {
         else = {
             set_global_variable = { name = oe_y7_s value = global_var:oe_y7_m }
             change_global_variable = { name = oe_y7_s add = 1 }
-            debug_log = "oe_y7: the Red Turban situation is running; phase 1 next month"
         }
     }
     else_if = { limit = { NOT = { has_global_variable = oe_y7_s } current_date >= 1358.1.1 } oe_y7_finish = { code = 8 } }
@@ -458,7 +444,6 @@ oe_y7_setup_p1 = {
                 limit = { is_alive = yes has_character_modifier = imprisoned }
                 remove_character_modifier = imprisoned
                 set_global_variable = { name = oe_y7_han_freed value = 1 }
-                debug_log = "oe_y7: Han Shantong let out of prison (the Song can rise)"
             }
         }
         if = {
@@ -472,7 +457,7 @@ oe_y7_setup_p1 = {
             limit = { location:jiangdu = { owner ?= c:CHI controller ?= c:CHI } character:oe_y7_zhennan ?= { is_alive = yes owner ?= c:CHI } }
             set_global_variable = { name = oe_y7_ps_1 value = 1 }
             province_definition:yangzhou_province = { every_location_in_province_definition = { limit = { owner ?= c:CHI } add_location_modifier = { modifier = oe_y7_seat_guard years = -1 mode = replace size = oe_y7_seat_size } } }
-            location:jiangdu = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_zhennan } } debug_log = "oe_y7: 1 regiments (p1) raised for the Yuan" }
+            location:jiangdu = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_zhennan } } }
         }
         else = { set_global_variable = { name = oe_y7_ps_1 value = 2 } }
         set_global_variable = { name = oe_y7_pl_1 value = 0 }
@@ -488,7 +473,7 @@ oe_y7_setup_p1 = {
             limit = { location:jiangxia = { owner ?= c:CHI controller ?= c:CHI } character:oe_y7_weishun ?= { is_alive = yes owner ?= c:CHI } }
             set_global_variable = { name = oe_y7_ps_2 value = 1 }
             province_definition:wuchang_province = { every_location_in_province_definition = { limit = { owner ?= c:CHI } add_location_modifier = { modifier = oe_y7_seat_guard years = -1 mode = replace size = oe_y7_seat_size } } }
-            location:jiangxia = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_weishun } } debug_log = "oe_y7: 1 regiments (p2) raised for the Yuan" }
+            location:jiangxia = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_weishun } } }
         }
         else = { set_global_variable = { name = oe_y7_ps_2 value = 2 } }
         set_global_variable = { name = oe_y7_pl_2 value = 0 }
@@ -504,7 +489,7 @@ oe_y7_setup_p1 = {
             limit = { location:hefei = { owner ?= c:CHI controller ?= c:CHI } character:oe_y7_xuanrang ?= { is_alive = yes owner ?= c:CHI } }
             set_global_variable = { name = oe_y7_ps_3 value = 1 }
             province_definition:luzhou_province = { every_location_in_province_definition = { limit = { owner ?= c:CHI } add_location_modifier = { modifier = oe_y7_seat_guard years = -1 mode = replace size = oe_y7_seat_size } } }
-            location:hefei = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_xuanrang } } debug_log = "oe_y7: 1 regiments (p3) raised for the Yuan" }
+            location:hefei = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_xuanrang } } }
         }
         else = { set_global_variable = { name = oe_y7_ps_3 value = 2 } }
         set_global_variable = { name = oe_y7_pl_3 value = 0 }
@@ -528,7 +513,6 @@ oe_y7_fire_1 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.1 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.1 }
 }
 oe_y7_fire_2 = {
@@ -537,7 +521,6 @@ oe_y7_fire_2 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.2 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.2 }
 }
 oe_y7_fire_3 = {
@@ -546,7 +529,6 @@ oe_y7_fire_3 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.3 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.3 }
 }
 oe_y7_fire_4 = {
@@ -555,7 +537,6 @@ oe_y7_fire_4 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.4 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.4 }
 }
 oe_y7_fire_5 = {
@@ -567,7 +548,6 @@ oe_y7_fire_5 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.5 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.5 }
 }
 oe_y7_fire_6 = {
@@ -576,7 +556,6 @@ oe_y7_fire_6 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.6 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.6 }
 }
 oe_y7_fire_7 = {
@@ -585,7 +564,6 @@ oe_y7_fire_7 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.7 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.7 }
 }
 oe_y7_fire_8 = {
@@ -594,7 +572,6 @@ oe_y7_fire_8 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.8 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.8 }
 }
 oe_y7_fire_9 = {
@@ -609,7 +586,6 @@ oe_y7_fire_9 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.9 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.9 }
 }
 oe_y7_fire_10 = {
@@ -618,7 +594,6 @@ oe_y7_fire_10 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.10 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.10 }
 }
 oe_y7_fire_11 = {
@@ -631,7 +606,6 @@ oe_y7_fire_11 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.11 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.11 }
 }
 oe_y7_fire_12 = {
@@ -641,7 +615,6 @@ oe_y7_fire_12 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.12 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.12 }
 }
 oe_y7_fire_13 = {
@@ -652,7 +625,6 @@ oe_y7_fire_13 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.13 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.13 }
 }
 oe_y7_fire_14 = {
@@ -661,7 +633,6 @@ oe_y7_fire_14 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.14 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.14 }
 }
 oe_y7_fire_15 = {
@@ -670,7 +641,6 @@ oe_y7_fire_15 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.15 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.15 }
 }
 oe_y7_fire_16 = {
@@ -683,7 +653,6 @@ oe_y7_fire_16 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.16 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.16 }
 }
 oe_y7_fire_17 = {
@@ -692,7 +661,6 @@ oe_y7_fire_17 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.17 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.17 }
 }
 oe_y7_fire_18 = {
@@ -701,7 +669,6 @@ oe_y7_fire_18 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.18 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.18 }
 }
 oe_y7_fire_25 = {
@@ -710,7 +677,6 @@ oe_y7_fire_25 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.25 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.25 }
 }
 oe_y7_fire_26 = {
@@ -720,7 +686,6 @@ oe_y7_fire_26 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.26 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.26 }
 }
 oe_y7_fire_27 = {
@@ -729,7 +694,6 @@ oe_y7_fire_27 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.27 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.27 }
 }
 oe_y7_fire_19 = {
@@ -738,7 +702,6 @@ oe_y7_fire_19 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.19 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.19 }
 }
 oe_y7_fire_28 = {
@@ -747,7 +710,6 @@ oe_y7_fire_28 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.28 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.28 }
 }
 oe_y7_fire_29 = {
@@ -756,7 +718,6 @@ oe_y7_fire_29 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.29 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.29 }
 }
 oe_y7_fire_30 = {
@@ -765,17 +726,15 @@ oe_y7_fire_30 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.30 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.30 }
 }
 oe_y7_fire_31 = {
     set_global_variable = { name = oe_y7_st_31 value = 1 }
-    if = { limit = { global_var:oe_y7_koke ?= 3 oe_y7_koke_any = yes } set_global_variable = { name = oe_y7_koke value = 4 } if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = 30 } } } debug_log = "oe_y7: Köke Temür restored to office (oe_y7_koke 4)" }
+    if = { limit = { global_var:oe_y7_koke ?= 3 oe_y7_koke_any = yes } set_global_variable = { name = oe_y7_koke value = 4 } if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = 30 } } } }
     set_global_variable = { name = oe_y7_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.31 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.31 }
 }
 oe_y7_fire_32 = {
@@ -785,7 +744,6 @@ oe_y7_fire_32 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.32 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.32 }
 }
 oe_y7_fire_33 = {
@@ -794,7 +752,6 @@ oe_y7_fire_33 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.33 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.33 }
 }
 oe_y7_fire_34 = {
@@ -803,7 +760,6 @@ oe_y7_fire_34 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.34 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.34 }
 }
 oe_y7_fire_35 = {
@@ -812,32 +768,31 @@ oe_y7_fire_35 = {
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_y7_m }
     set_global_variable = { name = oe_y7_wait value = 0 }
     oe_y7_count = yes
-    debug_log = "oe_y7: event oe_y7.35 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_y7.35 }
 }
 
 # Any scope. Drops events that can no longer fire.
 oe_y7_ev_lapse = {
-    if = { limit = { oe_y7_lapse_2 = yes } set_global_variable = { name = oe_y7_st_2 value = 2 } debug_log = "oe_y7: event oe_y7.2 dropped" }
-    if = { limit = { oe_y7_lapse_3 = yes } set_global_variable = { name = oe_y7_st_3 value = 2 } debug_log = "oe_y7: event oe_y7.3 dropped" }
-    if = { limit = { oe_y7_lapse_4 = yes } set_global_variable = { name = oe_y7_st_4 value = 2 } debug_log = "oe_y7: event oe_y7.4 dropped" }
-    if = { limit = { oe_y7_lapse_5 = yes } set_global_variable = { name = oe_y7_st_5 value = 2 } debug_log = "oe_y7: event oe_y7.5 dropped" }
-    if = { limit = { oe_y7_lapse_10 = yes } set_global_variable = { name = oe_y7_st_10 value = 2 } debug_log = "oe_y7: event oe_y7.10 dropped" }
-    if = { limit = { oe_y7_lapse_11 = yes } set_global_variable = { name = oe_y7_st_11 value = 2 } debug_log = "oe_y7: event oe_y7.11 dropped" }
+    if = { limit = { oe_y7_lapse_2 = yes } set_global_variable = { name = oe_y7_st_2 value = 2 } }
+    if = { limit = { oe_y7_lapse_3 = yes } set_global_variable = { name = oe_y7_st_3 value = 2 } }
+    if = { limit = { oe_y7_lapse_4 = yes } set_global_variable = { name = oe_y7_st_4 value = 2 } }
+    if = { limit = { oe_y7_lapse_5 = yes } set_global_variable = { name = oe_y7_st_5 value = 2 } }
+    if = { limit = { oe_y7_lapse_10 = yes } set_global_variable = { name = oe_y7_st_10 value = 2 } }
+    if = { limit = { oe_y7_lapse_11 = yes } set_global_variable = { name = oe_y7_st_11 value = 2 } }
     # .12 never comes once Toqto'a is out of office: the Gaoyou campaign then ends without an edict (phase 2 after it).
-    if = { limit = { NOT = { has_global_variable = oe_y7_st_12 } has_global_variable = oe_y7_d_12 oe_y7_toqto_in_charge = no } set_global_variable = { name = oe_y7_st_12 value = 2 } set_global_variable = { name = oe_y7_noq value = 1 } debug_log = "oe_y7: event oe_y7.12 dropped (Toqto'a no longer in charge)" }
+    if = { limit = { NOT = { has_global_variable = oe_y7_st_12 } has_global_variable = oe_y7_d_12 oe_y7_toqto_in_charge = no } set_global_variable = { name = oe_y7_st_12 value = 2 } set_global_variable = { name = oe_y7_noq value = 1 } }
     if = { limit = { NOT = { has_global_variable = oe_y7_st_15 } global_var:oe_y7_toqto ?= 2 character:yua_toqto ?= { is_alive = no } } set_global_variable = { name = oe_y7_st_15 value = 2 } set_global_variable = { name = oe_y7_toqto value = 4 } }
     # phase 2 (.16, .18): no Chaghan Temür at the Yuan court, or the window is over.
-    if = { limit = { oe_y7_lapse_16 = yes } set_global_variable = { name = oe_y7_st_16 value = 2 } debug_log = "oe_y7: event oe_y7.16 dropped" }
-    if = { limit = { oe_y7_lapse_18 = yes } set_global_variable = { name = oe_y7_st_18 value = 2 } debug_log = "oe_y7: event oe_y7.18 dropped" }
+    if = { limit = { oe_y7_lapse_16 = yes } set_global_variable = { name = oe_y7_st_16 value = 2 } }
+    if = { limit = { oe_y7_lapse_18 = yes } set_global_variable = { name = oe_y7_st_18 value = 2 } }
     # phase 3, first batch (.25): Bolod Temür no longer at Datong, or the window is over.
-    if = { limit = { oe_y7_lapse_25 = yes } set_global_variable = { name = oe_y7_st_25 value = 2 } debug_log = "oe_y7: event oe_y7.25 dropped" }
+    if = { limit = { oe_y7_lapse_25 = yes } set_global_variable = { name = oe_y7_st_25 value = 2 } }
     # phase 3, second batch (.19): it cannot fire at the end of its window, or the window and its grace are over.
-    if = { limit = { oe_y7_lapse_19 = yes } set_global_variable = { name = oe_y7_st_19 value = 2 } debug_log = "oe_y7: event oe_y7.19 dropped" }
+    if = { limit = { oe_y7_lapse_19 = yes } set_global_variable = { name = oe_y7_st_19 value = 2 } }
     # v14.5 inland garrison prince offices (.33-.35).
-    if = { limit = { oe_y7_lapse_33 = yes } set_global_variable = { name = oe_y7_st_33 value = 2 } debug_log = "oe_y7: event oe_y7.33 dropped" }
-    if = { limit = { oe_y7_lapse_34 = yes } set_global_variable = { name = oe_y7_st_34 value = 2 } debug_log = "oe_y7: event oe_y7.34 dropped" }
-    if = { limit = { oe_y7_lapse_35 = yes } set_global_variable = { name = oe_y7_st_35 value = 2 } debug_log = "oe_y7: event oe_y7.35 dropped" }
+    if = { limit = { oe_y7_lapse_33 = yes } set_global_variable = { name = oe_y7_st_33 value = 2 } }
+    if = { limit = { oe_y7_lapse_34 = yes } set_global_variable = { name = oe_y7_st_34 value = 2 } }
+    if = { limit = { oe_y7_lapse_35 = yes } set_global_variable = { name = oe_y7_st_35 value = 2 } }
 }
 # Any scope. At most one event a month: a due event first (in the design's order), else one roll per open event. Nothing in a
 # month in which another Yuan line already sent the Yuan an event, but a due event waits at most two such months.
@@ -939,7 +894,6 @@ oe_y7_monthly = {
     else_if = {
         limit = { has_global_variable = oe_y7_mng_seen }
         remove_global_variable = oe_y7_mng_seen
-        debug_log = "OE_Y7_MNG_DEATH: vanished_detected_monthly"
     }
     if = { limit = { NOT = { has_global_variable = oe_y7_init } } oe_y7_setup = yes }
     if = {
@@ -976,14 +930,14 @@ oe_y7_job_seat2 = {
 oe_y7_job_tammachi = {
     create_character = { culture = culture:mongolian_culture religion = religion:tibetan_buddhism estate = estate_type:nobles_estate female = no age = { 35 50 } mil = { 50 65 } save_scope_as = oe_y7_wanhu }
     if = { limit = { exists = scope:oe_y7_wanhu } set_global_variable = { name = oe_y7_c_5 value = scope:oe_y7_wanhu } }
-    location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = scope:oe_y7_wanhu } } debug_log = "oe_y7: 2 regiments (tam) raised for the Yuan" }
+    location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = scope:oe_y7_wanhu } } }
 }
 # .2 c: the Five Touxia (raised as men of the Prince of Lu's land).
 oe_y7_job_touxia = {
     if = { limit = { exists = scope:oe_y7_origin } clear_saved_scope = oe_y7_origin }
     if = { limit = { country_exists = c:YLU } c:YLU = { capital ?= { save_scope_as = oe_y7_origin } } }
-    if = { limit = { exists = scope:oe_y7_origin } location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc_o = yes oe_y7_u_hc_o = yes } debug_log = "oe_y7: 2 regiments (tou) raised for the Yuan" } }
-    else = { location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc = yes oe_y7_u_hc = yes } debug_log = "oe_y7: 2 regiments (tou) raised for the Yuan" } }
+    if = { limit = { exists = scope:oe_y7_origin } location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc_o = yes oe_y7_u_hc_o = yes } } }
+    else = { location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hc = yes oe_y7_u_hc = yes } } }
 }
 # .4 a: Chaghan Temür (created if missing) and the militia near Shenqiu.
 oe_y7_job_militia = {
@@ -994,16 +948,16 @@ oe_y7_job_militia = {
         character:oe_y7_chaghan ?= { add_character_modifier = { modifier = oe_y7_title_chaghan years = -1 mode = replace } set_variable = { name = oe_y7_who value = 4 } }
     }
     if = { limit = { exists = character:oe_y7_chaghan } set_global_variable = { name = oe_y7_c_4 value = character:oe_y7_chaghan } }
-    location:shenqiu = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_lc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_chaghan } } debug_log = "oe_y7: 2 regiments (mil) raised for the Yuan" }
+    location:shenqiu = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_lc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_chaghan } } }
 }
 # .5: the Xuzhou campaign (a: the chancellor in person, b: generals).
 oe_y7_job_xuzhou_a = {
     oe_y7_start_camp = { n = 1 }
-    location:xuzhou = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_hi = yes oe_y7_u_lc = yes } debug_log = "oe_y7: 3 regiments (xa) raised for the Yuan" }
+    location:xuzhou = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_hi = yes oe_y7_u_lc = yes } }
 }
 oe_y7_job_xuzhou_b = {
     oe_y7_start_camp = { n = 1 }
-    location:xuzhou = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_lc = yes } debug_log = "oe_y7: 2 regiments (xb) raised for the Yuan" }
+    location:xuzhou = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_lc = yes } }
 }
 # .6 a / b (Xuzhou taken): war score against the city's defender, Henan Jiangbei's loyalty; a: the massacre.
 oe_y7_job_xuzhou_won = {
@@ -1014,7 +968,6 @@ oe_y7_job_xuzhou_won = {
 oe_y7_job_massacre = {
     location:xuzhou = { every_pop = { add_pop_size = { value = pop_size multiply = -0.2 } } }
     every_country = { limit = { oe_y7_warlord = yes } add_opinion = { modifier = oe_y7_bias_terror target = c:CHI } }
-    debug_log = "oe_y7: Xuzhou put to the sword"
 }
 # .9 a: amnesty for the warlord in global var oe_y7_amn_c: allegiance +60, opinion, white peace.
 oe_y7_job_amnesty = {
@@ -1038,8 +991,8 @@ oe_y7_job_gaoyou = {
     global_var:oe_y7_tgt ?= { save_scope_as = oe_y7_gy }
     if = {
         limit = { exists = scope:oe_y7_gy }
-        scope:oe_y7_gy = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_hi = yes oe_y7_u_lc = yes oe_y7_u_hc = yes } debug_log = "oe_y7: 4 regiments (ga) raised for the Yuan" }
-        if = { limit = { oe_y1_zd_active = yes country_exists = c:KOR } if = { limit = { exists = scope:oe_y7_origin } clear_saved_scope = oe_y7_origin } c:KOR = { capital ?= { save_scope_as = oe_y7_origin } } scope:oe_y7_gy = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc_o = yes } debug_log = "oe_y7: 1 regiments (kor) raised for the Yuan" } set_global_variable = { name = oe_y7_kor_gaoyou value = 1 } }
+        scope:oe_y7_gy = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_hi = yes oe_y7_u_lc = yes oe_y7_u_hc = yes } }
+        if = { limit = { oe_y1_zd_active = yes country_exists = c:KOR } if = { limit = { exists = scope:oe_y7_origin } clear_saved_scope = oe_y7_origin } c:KOR = { capital ?= { save_scope_as = oe_y7_origin } } scope:oe_y7_gy = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc_o = yes } } set_global_variable = { name = oe_y7_kor_gaoyou value = 1 } }
     }
     if = { limit = { oe_y7_toqto_in_charge = yes } oe_yw_ask_aid = { kind = 2 } }
 }
@@ -1073,7 +1026,6 @@ oe_y7_job_dismiss = {
             if = { limit = { has_country_modifier = oe_y7_strife_levy_floor } remove_country_modifier = oe_y7_strife_levy_floor }
             add_country_modifier = { modifier = oe_y7_ai_gaoyou_collapse years = 15 mode = replace }
         }
-        debug_log = "OE_Y7_AI_FORK: gaoyou_dismissed_collapse"
     }
     oe_y7_unit_loyalty = { unit = 2 amount = -5 }
     oe_y7_unit_loyalty = { unit = 3 amount = -5 }
@@ -1081,7 +1033,6 @@ oe_y7_job_dismiss = {
     oe_y7_rtr_sync_sit_vars = yes
     set_global_variable = { name = oe_y7_d_14 value = global_var:oe_y7_m }
     change_global_variable = { name = oe_y7_d_14 add = 1 }
-    debug_log = "oe_y7: Toqto'a dismissed; the army scatters"
 }
 # .12 b: Toqto'a kept against the court; the campaign gets 4 more months (no campaign: phase 3 at once).
 oe_y7_job_keep = {
@@ -1102,7 +1053,6 @@ oe_y7_job_gaoyou_take = {
     if = {
         limit = { exists = scope:oe_y7_o scope:oe_y7_o = { num_locations <= 15 } }
         annex_country = { country = scope:oe_y7_o }
-        debug_log = "oe_y7: the Gaoyou enemy annexed"
     }
     else_if = {
         limit = { exists = scope:oe_y7_o }
@@ -1174,8 +1124,8 @@ oe_y7_job_return = {
 oe_y7_job_bianliang = {
     oe_y7_start_camp = { n = 3 }
     change_global_variable = { name = oe_y7_campend add = 2 }
-    if = { limit = { character:oe_y7_chaghan ?= { is_alive = yes owner ?= c:CHI } } location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_lc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_chaghan } } debug_log = "oe_y7: 2 regiments (bl) raised for the Yuan" } }
-    else = { location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_lc = yes } debug_log = "oe_y7: 2 regiments (bl) raised for the Yuan" } }
+    if = { limit = { character:oe_y7_chaghan ?= { is_alive = yes owner ?= c:CHI } } location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_lc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_chaghan } } } }
+    else = { location:kaifeng = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_li = yes oe_y7_u_lc = yes } } }
 }
 
 # ---------------------------------------------------------------- test helpers (dev page buttons; any scope)
@@ -1324,7 +1274,6 @@ oe_y7_test_start = {
         set_global_variable = { name = oe_y7_m value = oe_y7_m_now }
         if = { limit = { oe_y7_rtr_active = yes } set_global_variable = { name = oe_y7_s value = global_var:oe_y7_m } oe_y7_begin_p1 = yes }
     }
-    debug_log = "oe_y7 TEST: line restarted"
 }
 # One month of the line now (sets it up first in a game where it never started).
 oe_y7_test_month = {
@@ -1343,7 +1292,6 @@ oe_y7_test_court = {
 oe_y7_test_beaten = {
     if = {
         limit = { oe_y7_amn_any = yes }
-        debug_log = "oe_y7 TEST: a Red Turban member already counts as beaten (press y7fire9)"
     }
     else_if = {
         limit = { country_exists = c:CHI international_organization:red_turban_rebels ?= { any_international_organization_member = { is_at_war_with = c:CHI } } }
@@ -1354,9 +1302,8 @@ oe_y7_test_beaten = {
                 if = { limit = { NOT = { oe_y7_amn_ok = yes } } every_owned_location = { change_location_controller = c:CHI } }
             }
         }
-        debug_log = "oe_y7 TEST: the Yuan now controls a Red Turban member's land (press y7fire9)"
     }
-    else = { debug_log = "oe_y7 TEST: no Red Turban member is at war with the Yuan (y7rtr, y7start, y7month first)" }
+    else = { }
 }
 # Sends one event now (its own trigger still applies; the console 'event oe_y7.N' ignores it).
 oe_y7_test_fire_1 = { if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } oe_y7_fire_1 = yes }
@@ -1404,7 +1351,6 @@ oe_y7_test_bl = {
 oe_y7_test_reset = {
     oe_y7_test_clear = yes
     set_global_variable = oe_y7_init
-    debug_log = "oe_y7 TEST: line reset and off"
 }
 # Dev test bypass flag setters (consumed automatically by red_turban_rebellions.12 / oe_y7.12 immediate).
 oe_y7_test_force_ming = {
@@ -1440,13 +1386,11 @@ oe_y7_w1_fx = {
     if = {
         limit = { oe_y7_bolod_ok = yes }
         set_global_variable = { name = oe_y7_bolod value = 1 }
-        location:datong_datong = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_bolod } } debug_log = "oe_y7: 2 regiments (bolod) raised for the Yuan" }
-        debug_log = "oe_y7: W-1 Bolod Temür at Datong (oe_y7_bolod 1)"
+        location:datong_datong = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_bolod } } }
     }
     else = {
         set_global_variable = { name = oe_y7_bolod value = 9 }
         oe_y7_void_b1 = yes
-        debug_log = "oe_y7: W-1 could not make or read back Bolod Temür (oe_y7_bolod 9); the first batch is void"
     }
 }
 # Any scope, monthly until W-1 has happened. Its window opens the first month its conditions hold; it is rolled
@@ -1457,7 +1401,6 @@ oe_y7_w1_step = {
         if = {
             limit = { NOT = { has_global_variable = oe_y7_w1_open } }
             set_global_variable = { name = oe_y7_w1_open value = global_var:oe_y7_m }
-            debug_log = "oe_y7: W-1 window open"
         }
         if = { limit = { global_var:oe_y7_m >= oe_y7_w1_hi } set_global_variable = { name = oe_y7_tmp value = 1 } }
         else = { random = { chance = oe_y7_w1_ch set_global_variable = { name = oe_y7_tmp value = 1 } } }
@@ -1467,7 +1410,6 @@ oe_y7_w1_step = {
     else_if = {
         limit = { global_var:oe_y7_m >= 345 }
         oe_y7_void_b1 = yes
-        debug_log = "oe_y7: W-1 never came; the first batch is void"
     }
 }
 # Any scope. Bolod Temür has died or is no longer at the Yuan court, or no longer heads the cabinet while in power (3, 7):
@@ -1483,11 +1425,9 @@ oe_y7_bolod_gone = {
     if = {
         limit = { character:oe_y7_bolod ?= { is_alive = yes } }
         set_global_variable = { name = oe_y7_bolod value = 5 }
-        debug_log = "oe_y7: Bolod Temür has left the court or the cabinet (oe_y7_bolod 5)"
     }
     else = {
         set_global_variable = { name = oe_y7_bolod value = 4 }
-        debug_log = "oe_y7: Bolod Temür is dead (oe_y7_bolod 4)"
     }
     if = { limit = { has_global_variable = oe_y7_bolod_nohead } remove_global_variable = oe_y7_bolod_nohead }
 }
@@ -1496,7 +1436,6 @@ oe_y7_bolod_stays = {
     set_global_variable = { name = oe_y7_bolod value = 5 }
     oe_y7_void_b1 = yes
     set_global_variable = { name = oe_y7_d_28 value = global_var:oe_y7_m }
-    debug_log = "oe_y7: Bolod Temür stays at Datong (oe_y7_bolod 5)"
 }
 # Any scope, monthly in phases 1-3 after the campaigns (design 3.9): the first month seen in phase 2; the one share of
 # oe_y7_general_sway that .17 a gave before this check existed; W-1; Bolod Temür dead or gone; .25 b's 24 months.
@@ -1504,7 +1443,6 @@ oe_y7_c3_step = {
     if = {
         limit = { global_var:oe_y7_phase = 2 NOT = { has_global_variable = oe_y7_c3_m0 } }
         set_global_variable = { name = oe_y7_c3_m0 value = global_var:oe_y7_m }
-        debug_log = "oe_y7: phase 3 checks begin (oe_y7_c3_m0)"
     }
     if = {
         limit = { NOT = { has_global_variable = oe_y7_sway } country_exists = c:CHI c:CHI = { has_country_modifier = oe_y7_general_sway } }
@@ -1575,7 +1513,6 @@ oe_y7_bolod_enter = {
     }
     else = {
         set_global_variable = oe_y7_bolod_nohead
-        debug_log = "oe_y7: Bolod Temür in the capital without the cabinet (Toqto'a in charge)"
     }
     add_country_modifier = { modifier = oe_y7_bolod_regime years = -1 mode = replace }
     add_stability = stability_mild_penalty
@@ -1586,7 +1523,6 @@ oe_y7_bolod_enter = {
     oe_yw_change_loyalty_all = { amount = -2 }
     set_global_variable = { name = oe_y7_bolod value = 3 }
     set_global_variable = { name = oe_y7_d_27 value = global_var:oe_y7_m } change_global_variable = { name = oe_y7_d_27 add = 12 }
-    debug_log = "oe_y7: Bolod Temür enters the capital (oe_y7_bolod 3)"
 }
 # ---- worker jobs 20-27 (hidden event oe_y7.20, CHI scope)
 # .25 a / b: Köke Temür's allegiance.
@@ -1611,13 +1547,11 @@ oe_y7_job_b26b = {
             set_global_variable = { name = oe_y7_d_27 value = global_var:oe_y7_m } change_global_variable = { name = oe_y7_d_27 add = 9 }
             oe_y7_add_bonus = { amount = 4 }
             if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = 15 } } }
-            debug_log = "oe_y7: the gates held; Bolod Temür beaten back to Datong (oe_y7_bolod 6)"
         }
         else = {
             oe_y7_bolod_enter = yes
             add_stability = stability_mild_penalty
             every_unit = { limit = { is_navy = no } damage_unit_morale_percent = 0.3 }
-            debug_log = "oe_y7: the gates did not hold"
         }
         if = { limit = { has_global_variable = oe_y7_tmp } remove_global_variable = oe_y7_tmp }
     }
@@ -1634,7 +1568,6 @@ oe_y7_job_b27a = {
     if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = 30 } add_opinion = { modifier = oe_y7_bias_trusted target = c:CHI } } }
     oe_yw_change_loyalty_all = { amount = 2 }
     set_global_variable = { name = oe_y7_d_28 value = global_var:oe_y7_m } change_global_variable = { name = oe_y7_d_28 add = 3 }
-    debug_log = "oe_y7: Bolod Temür killed (oe_y7_bolod 4)"
 }
 # .27 b: Bolod Temür kept in power, commanding all the armies; Köke Temür estranged, the second batch void.
 oe_y7_job_b27b = {
@@ -1647,7 +1580,6 @@ oe_y7_job_b27b = {
     if = { limit = { NOT = { has_global_variable = oe_y7_st_29 } } set_global_variable = { name = oe_y7_st_29 value = 2 } }
     if = { limit = { NOT = { has_global_variable = oe_y7_st_30 } } set_global_variable = { name = oe_y7_st_30 value = 2 } }
     set_global_variable = { name = oe_y7_koke value = 5 }
-    debug_log = "oe_y7: Bolod Temür kept in power (oe_y7_bolod 7)"
 }
 # .27 c: spared, the command and the cabinet taken away for good.
 oe_y7_job_b27c = {
@@ -1661,7 +1593,6 @@ oe_y7_job_b27c = {
     set_global_variable = { name = oe_y7_bolod value = 5 }
     if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = 10 } } }
     set_global_variable = { name = oe_y7_d_28 value = global_var:oe_y7_m } change_global_variable = { name = oe_y7_d_28 add = 3 }
-    debug_log = "oe_y7: Bolod Temür spared and stripped (oe_y7_bolod 5)"
 }
 # .27 d: Bolod Temür put to death.
 oe_y7_job_b27d = {
@@ -1669,7 +1600,6 @@ oe_y7_job_b27d = {
     set_global_variable = { name = oe_y7_bolod value = 4 }
     if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = 20 } } }
     set_global_variable = { name = oe_y7_d_28 value = global_var:oe_y7_m } change_global_variable = { name = oe_y7_d_28 add = 3 }
-    debug_log = "oe_y7: Bolod Temür put to death (oe_y7_bolod 4)"
 }
 # ---- TEST ONLY (test page 24, buttons y73*; any scope)
 # W-1 now, whatever the date and phase (needs the Yuan holding Datong); .25-.27 pending again.
@@ -1682,7 +1612,7 @@ oe_y7_test_w1 = {
         if = { limit = { has_global_variable = oe_y7_st_27 } remove_global_variable = oe_y7_st_27 }
         c:CHI = { oe_y7_w1_fx = yes }
     }
-    else = { debug_log = "oe_y7 TEST: the Yuan does not hold Datong; no W-1" }
+    else = { }
 }
 # Bolod Temür enters the capital now (job 22; .25 and .26 count as sent; .27 can be fired at once with y73fire27).
 oe_y7_test_in = {
@@ -1694,7 +1624,7 @@ oe_y7_test_in = {
         if = { limit = { has_global_variable = oe_y7_st_27 } remove_global_variable = oe_y7_st_27 }
         c:CHI = { oe_y7_bolod_enter = yes }
     }
-    else = { debug_log = "oe_y7 TEST: Bolod Temür is not at the Yuan court (y73w1 first)" }
+    else = { }
 }
 # Bolod Temür beaten back to Datong now (state 6; .27 due at once).
 oe_y7_test_back = {
@@ -1706,9 +1636,8 @@ oe_y7_test_back = {
         if = { limit = { has_global_variable = oe_y7_st_27 } remove_global_variable = oe_y7_st_27 }
         set_global_variable = { name = oe_y7_bolod value = 6 }
         set_global_variable = { name = oe_y7_d_27 value = global_var:oe_y7_m }
-        debug_log = "oe_y7 TEST: Bolod Temür beaten back to Datong (oe_y7_bolod 6)"
     }
-    else = { debug_log = "oe_y7 TEST: Bolod Temür is not at the Yuan court (y73w1 first)" }
+    else = { }
 }
 
 # ---------------------------------------------------------------- phase 3, second batch "河南王与关中" (v6.6 y7-sup3b)
@@ -1721,7 +1650,6 @@ oe_y7_c3b_step = {
         set_global_variable = { name = oe_y7_koke value = 5 }
         if = { limit = { NOT = { has_global_variable = oe_y7_st_29 } } set_global_variable = { name = oe_y7_st_29 value = 2 } }
         if = { limit = { NOT = { has_global_variable = oe_y7_st_30 } } set_global_variable = { name = oe_y7_st_30 value = 2 } }
-        debug_log = "oe_y7: Köke Temür is dead, gone or at war with the Yuan (oe_y7_koke 5)"
     }
     if = {
         limit = { NOT = { has_global_variable = oe_y7_st_28 } oe_y7_28_ready = yes oe_y7_koke_any = no }
@@ -1729,7 +1657,6 @@ oe_y7_c3b_step = {
         if = { limit = { NOT = { has_global_variable = oe_y7_st_29 } } set_global_variable = { name = oe_y7_st_29 value = 2 } }
         if = { limit = { NOT = { has_global_variable = oe_y7_st_30 } } set_global_variable = { name = oe_y7_st_30 value = 2 } }
         if = { limit = { NOT = { has_global_variable = oe_y7_koke } } set_global_variable = { name = oe_y7_koke value = 5 } }
-        debug_log = "oe_y7: event oe_y7.28 dropped (no Köke Temür ruling CKO or at the Yuan court; .29 and .30 with it)"
     }
 }
 # Any scope. World step W-2 (design 3.7, after .29 a): Köke Temür's CKO and Li Siqi's CSI, both AI, nobody's subjects and
@@ -1741,11 +1668,9 @@ oe_y7_w2_fx = {
         c:CKO ?= { add_opinion = { modifier = oe_y7_bias_feud target = c:CSI } }
         c:CSI ?= { add_opinion = { modifier = oe_y7_bias_feud target = c:CKO } }
         set_global_variable = { name = oe_y7_w2 value = 1 }
-        debug_log = "oe_y7: W-2 CKO and CSI at feud (oe_y7_w2 1)"
     }
     else = {
         set_global_variable = { name = oe_y7_w2 value = 2 }
-        debug_log = "oe_y7: W-2 not possible (CKO or CSI gone, a player's, a subject, or at war with each other; oe_y7_w2 2)"
     }
 }
 # ---- worker jobs 28-35 (hidden event oe_y7.20, CHI scope)
@@ -1764,18 +1689,15 @@ oe_y7_job_c28a = {
             scope:oe_y7_at = { random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:cko_temur_koke } }
         }
     }
-    debug_log = "oe_y7: Köke Temür made Prince of Henan (oe_y7_koke 2)"
 }
 # .28 b: the crown prince takes the field; Köke Temür keeps the old office (case 甲 allegiance).
 oe_y7_job_c28b = {
     add_country_modifier = { modifier = oe_y7_heir_command years = -1 mode = replace }
     if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = -15 } } }
-    debug_log = "oe_y7: the crown prince takes the field; Köke Temür keeps the old office (oe_y7_koke 1)"
 }
 # .28 c: Köke Temür keeps the old office (case 甲 allegiance).
 oe_y7_job_c28c = {
     if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = -10 } } }
-    debug_log = "oe_y7: Köke Temür keeps the old office (oe_y7_koke 1)"
 }
 # .29 a: Köke Temür sent west against Guanzhong; Li Siqi's allegiance; Shaanxi's loyalty; world step W-2.
 oe_y7_job_c29a = {
@@ -1808,13 +1730,11 @@ oe_y7_job_c30a = {
         }
     }
     if = { limit = { oe_y7_koke_court = yes } character:cko_temur_koke ?= { remove_commander = this } }
-    debug_log = "oe_y7: Köke Temür dismissed, the Grand Regency Office set up (oe_y7_koke 3)"
 }
 # .30 b: Köke Temür kept in command.
 oe_y7_job_c30b = {
     oe_y7_sway_add = { n = 1 }
     if = { limit = { oe_y7_koke_lord = yes } c:CKO ?= { rtr_change_allegiance_points = { value = 15 } } }
-    debug_log = "oe_y7: Köke Temür kept in command"
 }
 # ---- TEST ONLY (test page 24, buttons y73*)
 # A test Köke Temür at the Yuan court (case 乙) when vanilla has made none: the parameters of vanilla red_turban_rebellions.16
@@ -1823,9 +1743,8 @@ oe_y7_test_koke = {
     if = {
         limit = { NOT = { exists = character:cko_temur_koke } country_exists = c:CHI }
         c:CHI = { create_character = { first_name = name_koke.name_timur culture = culture:mongolian_culture religion = religion:tibetan_buddhism estate = estate_type:nobles_estate female = no birth_date = 1330.1.1 adm = 60 dip = 60 mil = 60 script = cko_temur_koke } }
-        debug_log = "oe_y7 TEST: a test Köke Temür made at the Yuan court"
     }
-    else = { debug_log = "oe_y7 TEST: Köke Temür exists already, or no Yuan: nothing made" }
+    else = { }
 }
 
 # ---------------------------------------------------------------- phase 3, third batch "大都与尾声" (v6.7 y7-sup3c)
@@ -1837,7 +1756,6 @@ oe_y7_w3_fx = {
         add_character_modifier = { modifier = oe_y7_title_huai years = -1 mode = replace }
     }
     set_global_variable = { name = oe_y7_huai value = 1 }
-    debug_log = "oe_y7: W-3 the Prince of Xuanrang made Prince of Huai (oe_y7_huai 1)"
 }
 oe_y7_w3_step = {
     if = { limit = { oe_y7_w3_can = yes } oe_y7_w3_fx = yes }
@@ -1894,7 +1812,6 @@ oe_y7_dadu_step = {
                 set_global_variable = { name = oe_y7_dadu value = 5 }
                 set_global_variable = { name = oe_y7_st_32 value = 2 }
                 oe_y7_dadu_clear = yes
-                debug_log = "oe_y7: Dadu relieved after the emperor went north (oe_y7_dadu 5, no popup)"
                 oe_y7_epi_close = { code = 1 }
             }
         }
@@ -1923,7 +1840,6 @@ oe_y7_epi_open = {
             }
         }
         set_global_variable = { name = oe_y7_epi value = 1 }
-        debug_log = "oe_y7: the epilogue begins (Dadu is still the Yuan's capital)"
     }
 }
 # Any scope. Usage: oe_y7_epi_close = { code = N }: the epilogue ends (1 .32 answered or the city relieved, 2 the Yuan fell,
@@ -1935,7 +1851,6 @@ oe_y7_epi_close = {
         remove_global_variable = oe_y7_epi
         set_global_variable = { name = oe_y7_epi_end value = $code$ }
         oe_y7_strip = yes
-        debug_log = "oe_y7: the epilogue ends (code in oe_y7_epi_end)"
     }
 }
 # Any scope, the epilogue's monthly end checks.
@@ -1948,7 +1863,6 @@ oe_y7_epi_end_check = {
             NOT = { AND = { country_exists = c:CHI location:dadu = { owner ?= c:CHI } c:CHI = { capital ?= location:dadu } } }
         }
         set_global_variable = { name = oe_y7_dadu value = 6 }
-        debug_log = "oe_y7: Dadu lost before the debate on going north (oe_y7_dadu 6)"
         oe_y7_epi_close = { code = 4 }
     }
     else_if = { limit = { current_date >= 1400.1.1 } oe_y7_epi_close = { code = 5 } }
@@ -2000,20 +1914,17 @@ oe_y7_job_d31a = {
             location:dadu = { random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } set_as_commander = character:oe_y7_xuanrang } }
         }
     }
-    debug_log = "oe_y7: the emperor goes north; Dadu left to a regent (oe_y7_dadu 1)"
 }
 # .31 b: the capital held: oe_y7_dadu_stand (12 months), 2 regiments at Dadu, campaign 4 "守大都" (8 months).
 oe_y7_job_d31b = {
     location:dadu = { add_location_modifier = { modifier = oe_y7_dadu_stand months = 12 mode = replace } }
-    location:dadu = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hi = yes oe_y7_u_hc = yes } debug_log = "oe_y7: 2 regiments (dd) raised for the Yuan" }
+    location:dadu = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_hi = yes oe_y7_u_hc = yes } }
     oe_y7_start_camp = { n = 4 }
     change_global_variable = { name = oe_y7_campend add = 2 }
-    debug_log = "oe_y7: the emperor holds Dadu (oe_y7_dadu 2); campaign 4 begins"
 }
 # .32 (every option): Dadu's modifiers, the regent's title and campaign 4 off; the epilogue (if it runs) ends with code 1.
 oe_y7_job_d32 = {
     oe_y7_dadu_clear = yes
-    debug_log = "oe_y7: the fate of Dadu decided (oe_y7_dadu 3, 4 or 5)"
     oe_y7_epi_close = { code = 1 }
 }
 # .32 b: the city fell with the emperor in it: every Yuan army loses half of its morale.
@@ -2025,15 +1936,15 @@ oe_y7_job_d32b = {
 # For the CURRENT player's country when it is the Yuan (r21: an event sent to the AI Yuan cannot be read there): runs
 # the event's sender (so a number it stores, such as .26's chance, is computed) and sends the event to that country; the
 # event's own trigger still applies. The event counts as not yet sent before (it can be tried again).
-oe_y7_test_me_25 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_25 } remove_global_variable = oe_y7_st_25 } oe_y7_fire_25 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.25 not sent" } }
-oe_y7_test_me_26 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_26 } remove_global_variable = oe_y7_st_26 } oe_y7_fire_26 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.26 not sent" } }
-oe_y7_test_me_27 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_27 } remove_global_variable = oe_y7_st_27 } oe_y7_fire_27 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.27 not sent" } }
-oe_y7_test_me_19 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_19 } remove_global_variable = oe_y7_st_19 } oe_y7_fire_19 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.19 not sent" } }
-oe_y7_test_me_28 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_28 } remove_global_variable = oe_y7_st_28 } oe_y7_fire_28 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.28 not sent" } }
-oe_y7_test_me_29 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_29 } remove_global_variable = oe_y7_st_29 } oe_y7_fire_29 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.29 not sent" } }
-oe_y7_test_me_30 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_30 } remove_global_variable = oe_y7_st_30 } oe_y7_fire_30 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.30 not sent" } }
-oe_y7_test_me_31 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_31 } remove_global_variable = oe_y7_st_31 } oe_y7_fire_31 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.31 not sent" } }
-oe_y7_test_me_32 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_32 } remove_global_variable = oe_y7_st_32 } oe_y7_fire_32 = yes } else = { debug_log = "oe_y7 TEST: the current player is not the Yuan (switch with tag CHI first); event oe_y7.32 not sent" } }
+oe_y7_test_me_25 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_25 } remove_global_variable = oe_y7_st_25 } oe_y7_fire_25 = yes } else = { } }
+oe_y7_test_me_26 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_26 } remove_global_variable = oe_y7_st_26 } oe_y7_fire_26 = yes } else = { } }
+oe_y7_test_me_27 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_27 } remove_global_variable = oe_y7_st_27 } oe_y7_fire_27 = yes } else = { } }
+oe_y7_test_me_19 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_19 } remove_global_variable = oe_y7_st_19 } oe_y7_fire_19 = yes } else = { } }
+oe_y7_test_me_28 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_28 } remove_global_variable = oe_y7_st_28 } oe_y7_fire_28 = yes } else = { } }
+oe_y7_test_me_29 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_29 } remove_global_variable = oe_y7_st_29 } oe_y7_fire_29 = yes } else = { } }
+oe_y7_test_me_30 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_30 } remove_global_variable = oe_y7_st_30 } oe_y7_fire_30 = yes } else = { } }
+oe_y7_test_me_31 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_31 } remove_global_variable = oe_y7_st_31 } oe_y7_fire_31 = yes } else = { } }
+oe_y7_test_me_32 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } } if = { limit = { has_global_variable = oe_y7_st_32 } remove_global_variable = oe_y7_st_32 } oe_y7_fire_32 = yes } else = { } }
 
 # The line closes now as at 1385.1.1 (code 5) and the epilogue opens when the Yuan owns Dadu as its capital and .32 has not
 # come (button y73epi). The epilogue goes on monthly only with the scheduler hook A; y7month runs one month of it.
@@ -2044,25 +1955,23 @@ oe_y7_test_epi = {
     if = { limit = { has_global_variable = oe_y7_epi_end } remove_global_variable = oe_y7_epi_end }
     oe_y7_epi_open = yes
     oe_y7_finish = { code = 5 }
-    if = { limit = { has_global_variable = oe_y7_epi } debug_log = "oe_y7 TEST: the line closed (code 5); the epilogue runs" }
-    else = { debug_log = "oe_y7 TEST: no epilogue (the Yuan does not own Dadu as its capital, or .32 has come)" }
+    if = { limit = { has_global_variable = oe_y7_epi } }
+    else = { }
 }
 # W-3 now, whatever the date and phase (button y73huai; needs the Prince of Xuanrang at the Yuan court: .1 makes the princes).
 oe_y7_test_huai = {
     if = { limit = { character:oe_y7_xuanrang ?= { is_alive = yes owner ?= c:CHI } } oe_y7_w3_fx = yes }
-    else = { debug_log = "oe_y7 TEST: the Prince of Xuanrang is not at the Yuan court (y7rtr, y7start, y7month first: .1 makes the princes)" }
+    else = { }
 }
 # The capital counts as pressed (button y73press): the war part of oe_y7_dadu_pressed is taken as true, .31 is due.
 oe_y7_test_press = {
     if = { limit = { NOT = { has_global_variable = oe_y7_m } } set_global_variable = { name = oe_y7_m value = oe_y7_m_now } }
     set_global_variable = { name = oe_y7_t_press value = 1 }
     set_global_variable = { name = oe_y7_press value = 2 }
-    debug_log = "oe_y7 TEST: the capital counts as pressed (oe_y7_t_press)"
 }
 # The city counts as fallen (button y73fall; after .31 a or b).
 oe_y7_test_fall = {
     set_global_variable = { name = oe_y7_t_fall value = 1 }
-    debug_log = "oe_y7 TEST: Dadu counts as fallen (oe_y7_t_fall)"
 }
 # The city counts as held (button y73held; after .31 b): no longer pressed, campaign 4 won.
 oe_y7_test_held = {
@@ -2071,7 +1980,6 @@ oe_y7_test_held = {
     set_global_variable = { name = oe_y7_camp value = 4 }
     set_global_variable = { name = oe_y7_camp_ok value = 1 }
     set_global_variable = oe_y7_camp_done
-    debug_log = "oe_y7 TEST: Dadu counts as held (campaign 4 won)"
 }
 
 # ---------------------------------------------------------------- v14.5 Great Yuan 3.0 (RTR Unified Dashboard & Actions)
@@ -2335,7 +2243,7 @@ oe_y7_job_pr_office_1 = {
         }
     }
     if = { limit = { manpower >= 0.6 } add_manpower = -0.6 }
-    location:jiangdu = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } if = { limit = { exists = character:oe_y7_zhennan character:oe_y7_zhennan = { is_alive = yes owner ?= c:CHI } } set_as_commander = character:oe_y7_zhennan } } } debug_log = "oe_y7: 2 regiments (pr_office) raised for the Yuan" }
+    location:jiangdu = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } if = { limit = { exists = character:oe_y7_zhennan character:oe_y7_zhennan = { is_alive = yes owner ?= c:CHI } } set_as_commander = character:oe_y7_zhennan } } } }
     oe_y7_add_court = { amount = -3 }
     oe_y7_rtr_sync_sit_vars = yes
 }
@@ -2354,7 +2262,7 @@ oe_y7_job_pr_office_2 = {
         }
     }
     if = { limit = { manpower >= 0.6 } add_manpower = -0.6 }
-    location:jiangxia = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } if = { limit = { exists = character:oe_y7_weishun character:oe_y7_weishun = { is_alive = yes owner ?= c:CHI } } set_as_commander = character:oe_y7_weishun } } } debug_log = "oe_y7: 2 regiments (pr_office) raised for the Yuan" }
+    location:jiangxia = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } if = { limit = { exists = character:oe_y7_weishun character:oe_y7_weishun = { is_alive = yes owner ?= c:CHI } } set_as_commander = character:oe_y7_weishun } } } }
     oe_y7_add_court = { amount = -3 }
     oe_y7_rtr_sync_sit_vars = yes
 }
@@ -2373,7 +2281,7 @@ oe_y7_job_pr_office_3 = {
         }
     }
     if = { limit = { manpower >= 0.6 } add_manpower = -0.6 }
-    location:hefei = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } if = { limit = { exists = character:oe_y7_xuanrang character:oe_y7_xuanrang = { is_alive = yes owner ?= c:CHI } } set_as_commander = character:oe_y7_xuanrang } } } debug_log = "oe_y7: 2 regiments (pr_office) raised for the Yuan" }
+    location:hefei = { save_scope_as = oe_y7_aim } oe_y7_find_spot = yes if = { limit = { exists = scope:oe_y7_at } scope:oe_y7_at = { oe_y7_u_lc = yes oe_y7_u_hc = yes random_unit_in_location = { limit = { owner ?= c:CHI is_navy = no has_commander = no } if = { limit = { exists = character:oe_y7_xuanrang character:oe_y7_xuanrang = { is_alive = yes owner ?= c:CHI } } set_as_commander = character:oe_y7_xuanrang } } } }
     oe_y7_add_court = { amount = -3 }
     oe_y7_rtr_sync_sit_vars = yes
 }

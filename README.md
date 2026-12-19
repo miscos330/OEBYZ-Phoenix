@@ -1,4 +1,4 @@
-# 凤凰计划 Project Phoenix — v139.8（EU5 1.4.10）
+# 凤凰计划 Project Phoenix — v140.1（EU5 1.4.10）
 
 - 适配 / Built for: Europa Universalis V 1.4.10「Río Salado」（官方 DLC 全开 / official DLC enabled）
 - 不兼容旧存档，请新开一局。/ Not compatible with old saves; please start a new game.
@@ -8,6 +8,20 @@
   The naming, country description and Napoleonic France fixes of this update need Chronicles (3844848618); they take effect only with Chronicles enabled.
 
 ## 主模组本包的改动 / Changes in this package
+
+### v140.0–v140.1（未实机复测 / not re-tested in game）
+
+以下改动未实机复测（只做了离线检查，没有启动游戏）。
+The changes below have not been re-tested in game (offline checks only; the game was not started).
+
+- v140.0：开局专用的每月、每年检查改挂在各开局的上层检查之下，没有启用的开局不再逐国运行；737 个决议把便宜的条件放到显示条件最前，以减轻后期卡顿。
+  v140.0: start-specific monthly and yearly checks now hang under one parent check per start, so starts that are not in play no longer run them for every country; 737 decisions test their cheapest conditions first, to reduce late-game lag.
+- v140.0：国家简介按开局分段，每条时代简介只在本开局到下一开局之间显示；Descriptions Expanded 的国家简介限于 1337–1443 年。
+  v140.0: country descriptions are split by start, each era text showing only from its start to the next one; the Descriptions Expanded country texts are limited to 1337–1443.
+- v140.0：并入未发布的 v139.9（每月、每年检查的兜底触发并入统一调度，悬停国家简介改由一个选择器判断）；发布包去掉调试日志；部分插图无损转为 BC1，删除无引用的文件。
+  v140.0 also folds in the unpublished v139.9 (the monthly and yearly fallback triggers merged into one dispatcher, the hover country description chosen by one selector); debug logging is stripped from the release; some pictures are losslessly converted to BC1 and unreferenced files removed.
+- v140.1：532–631 年没有专属简介的国家所显示的通用时代简介改为写 532 年夏的局面（尼卡暴动已于 1 月平定，北魏孝武帝 6 月由高欢拥立）；其余内容与 v140.0 相同。
+  v140.1: the general era text shown in 532–631 for countries without a description of their own now describes summer 532 (the Nika riots crushed in January, Emperor Xiaowu of Northern Wei enthroned by Gao Huan in June); everything else is as in v140.0.
 
 ### v139.8
 
@@ -27,6 +41,26 @@
 ## 全时代编年史（3844848618）中的修正 / Fixes in Chronicles (3844848618)
 
 只在同时启用编年史时生效。/ Active only with Chronicles enabled.
+
+### v140.0–v140.1（未实机复测 / not re-tested in game）
+
+以下改动未实机复测（只做了离线检查，没有启动游戏）。
+The changes below have not been re-tested in game (offline checks only; the game was not started).
+
+- v140.1：1644 开局按 1644 年 4 月的局面调整君主、继承人与配偶，补写本年代国家简介与一组 1644 年后的事件；黑森-卡塞尔与曼托瓦由幼主的母亲摄政。
+  v140.1: the 1644 start's rulers, heirs and consorts follow the situation of April 1644, with new country descriptions and a set of events after 1644; Hesse-Kassel and Mantua start under the regency of the young rulers' mothers.
+- v140.1：867 开局补写 25 国简介与一组事件；1066 开局补写 25 国简介与一组事件，补齐多位继承人。
+  v140.1: 25 new country descriptions and a set of events for the 867 start; 25 new country descriptions and a set of events for the 1066 start, with several heirs added.
+- v140.1：1444 开局与“如果”1444、1460 开局修正君主、继承人、配偶与摄政，“如果”开局（768、1204、1444、1460）补写国家简介（1444 年卡斯蒂利亚王后为阿拉贡的玛丽亚，1460 年教宗以教名“庇护”显示）；532、632、768 开局补写简介与事件；1776、1821 开局修正继承与人物（1821 年加拿大的继承人为拉姆齐勋爵乔治）。
+  v140.1: the 1444, What-If 1444 and What-If 1460 starts get corrected rulers, heirs, consorts and regencies, and the What-If starts (768, 1204, 1444, 1460) get new country descriptions (Maria of Aragon is queen of Castile in 1444, the pope shows under his papal name, Pius, in 1460); new descriptions and events for 532, 632 and 768; corrected successions and characters for 1776 and 1821 (George, Lord Ramsay is the heir of Canada in 1821).
+- v140.1：事件文字不再把事件之后才发生的结局写成既成事实；新写的开局简介（532 除外）只在开局当年和次年显示。
+  v140.1: event texts no longer state outcomes that came after the event as settled fact; the new start descriptions (except 532) show only in the start year and the year after.
+- v140.1：532 开局改为 532 年 6 月 16 日，即北魏孝武帝元修即位之后；当年 1 月的尼卡暴动作为已平定的背景，东罗马在这个开局里不再经历它（更早的开局玩到 532 年仍会发生）。
+  v140.1: the 532 start moves to 16 June 532, just after Emperor Xiaowu (Yuan Xiu) of Northern Wei took the throne; the Nika riots of that January are background already put down, so the Eastern Romans no longer go through them in this start (earlier starts that reach 532 still have them).
+- v140.1：14 个专为 1204 开局（含“如果”1204）或 1776 开局编写的每月、每年检查（蒙古与中亚剧情、开局人物的继位与族谱、国力与国库保护）改为只在本开局运行，从更早的开局玩到这些年代时不再运行。
+  v140.1: 14 monthly and yearly checks written for the 1204 start (What-If 1204 included) or the 1776 start (the Mongol and Central Asian storylines, successions and family trees of the start characters, strength and treasury safeguards) now run only in that start, no longer in games that reach those years from an earlier start.
+- v140.0：开局剧本国名由开局效果赋予并按各自时限到期；修正等级与头衔、重复的中文姓氏；1648 失效内容迁移或删除；768 时代范围不再延伸到 867。
+  v140.0: start-screen country names are applied by the start effect and expire on their own dates; ranks and titles and doubled Chinese surnames fixed; dead 1648 content moved or removed; the 768 era range no longer reaches 867.
 
 ### v139.8
 
@@ -76,6 +110,8 @@
   Checked: the 1776 Kingdom of Ireland; in 867 大唐帝国, Li Xuan's name and the 867 descriptions of Tang, the Abbasids and Ethiopia; in 1066 a single rank word on 西州回鹘王国, 皮亚斯特波兰公国 and others, the Western Xia and Tibet descriptions and the Salian Roman Empire; Zheng Zhilong's name and culture in 1644; the 1821 Viet Nam start texts and Tokugawa Ienari. With National Destinies after Chronicles, the 1066 names also kept a single rank word.
 - 同一轮发现 1821 越南国名仍是“大越”、1644 大明显示 1648 年简介，已在 v139.8 修正，尚未复测。
   Found in the same test and fixed in v139.8, not yet re-tested: Viet Nam still named Dai Viet in 1821, and Ming showing its 1648 description in 1644.
+- 未实机复测：v140.0 与 v140.1 的全部改动（只做了离线检查）。
+  Not yet re-tested in game: all v140.0 and v140.1 changes (offline checks only).
 - 未实机复测：v139.8 的两项修正；867 与 1066 两个改名决议的提示框；361 拓跋寔的英文名；1644 甲申局势文字；532、632 及其他开局；新单位插画与新事件图在游戏里的显示；地图包、国家命运兼容桥（3845632818）与官方交响原声子模组（3846593343）的搭配。
   Not yet re-tested in game: the two v139.8 fixes; the tooltips of the two 867 and 1066 renaming decisions; Tuoba Shi's English name in 361; the 1644 Jiashen situation text; the 532, 632 and other starts; the new unit illustrations and event pictures in game; the map styles, the ND Compat Bridge (3845632818) and the Soundtrack submod (3846593343) with this version.
 

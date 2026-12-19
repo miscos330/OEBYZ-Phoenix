@@ -75,7 +75,6 @@ oe_lat_book = {
     else_if = {
         limit = { OR = { has_variable = oe_lat_cru_t has_variable = oe_lat_cru_seen has_variable = oe_lat_cru_side } }
         if = { limit = { var:oe_lat_cru_side ?= 1 } set_variable = { name = oe_lat_handback years = 10 } }
-        debug_log = "oe_lat crusade over: side [GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_cru')|0], places kept [GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_held')|0]"
         remove_variable = oe_lat_cru_t
         remove_variable = oe_lat_cru_l
         remove_variable = oe_lat_cru_seen
@@ -102,7 +101,6 @@ oe_lat_book = {
         }
         set_global_variable = { name = oe_lat_smyrna_fell value = 2 }
         set_global_variable = { name = oe_lat_smyrna_at value = var:oe_lat_m }
-        debug_log = "oe_lat: Smyrna lost by the Latins (2)"
     }
     # The Morea in the Knights' keeping: months counted; closed silently in 1410 or when the Knights are gone, and five
     # years after .7 c.
@@ -129,7 +127,6 @@ oe_lat_book = {
     if = {
         limit = { NOT = { has_variable = oe_lat_fired_9 } NOT = { has_variable = oe_lat_varna_void } var:oe_lat_m > 1320 NOT = { oe_lat_varna_pre = yes } }
         set_variable = oe_lat_varna_void
-        debug_log = "oe_lat: the Varna events are void (the Ottomans are not strong enough, or the City is lost)"
     }
     # Windows that passed without their event.
     if = { limit = { NOT = { has_variable = oe_lat_fired_1 } var:oe_lat_m > 192 } set_variable = { name = oe_lat_fired_1 value = 2 } }
@@ -188,7 +185,6 @@ oe_lat_morea_end = {
     set_variable = { name = oe_lat_morea value = 2 }
     remove_variable = oe_lat_morea_m
     remove_variable = oe_lat_morea_ext
-    debug_log = "oe_lat morea: back from the Knights"
 }
 
 # BYZ scope. The hidden worker oe_lat.90 (var:oe_lat_do): 1 mark the crusaders (.2 a), 2 join the crusade (.2 d),
@@ -336,12 +332,11 @@ oe_lat_morea_entrust = {
     set_variable = { name = oe_lat_morea value = 1 }
     set_variable = { name = oe_lat_morea_m value = 0 }
     trigger_event_non_silently = { id = oe_lat.6 days = { 120 360 } }
-    debug_log = "oe_lat morea: entrusted to the Knights"
 }
 
 # BYZ scope. One debug_log line with the readouts (test page, observer logs); phase 2 adds a second line.
-oe_lat_log = { debug_log = "oe_lat will=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_west_will')|0] league=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_league')|0] cru=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_cru')|0] held=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_held')|0] morea=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_morea')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_morea_m')|0] f1=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_f1')|0] f5=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_f5')|0] st=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_st')|0] flags=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_flags')|0]" oe_lat_log2 = yes }
-oe_lat_log2 = { debug_log = "oe_lat2 varna=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_varna')|0] vres=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_vres')|0] vm=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_v_m')|0] hex=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_hex')|0] ev2=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_ev2')|0] world=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_world_flags')|0] straits%=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_straits_chance')|0] varna%=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_varna_chance')|0]" }
+oe_lat_log = { oe_lat_log2 = yes }
+oe_lat_log2 = { }
 
 # ---- test buttons only (DEV_LINES)
 # BYZ scope. The pope calls a crusade against the Ottomans with vanilla crusade_effect (the pope is also its temporal
@@ -515,13 +510,11 @@ oe_lat_w1_run = {
     if = { limit = { exists = scope:oe_lat_smy_to } location:smyrna = { change_location_owner = scope:oe_lat_smy_to } }
     location:smyrna = { add_location_modifier = { modifier = looted years = 5 mode = replace } }
     oe_lat_smyrna_falls = { v = 1 }
-    debug_log = "oe_lat world step W-1: Smyrna has fallen (1) in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 # BYZ scope. W-1, the story version: only the Latins' harbour castle falls; the town is looted 3 years.
 oe_lat_w1n_run = {
     location:smyrna = { add_location_modifier = { modifier = looted years = 3 mode = replace } }
     oe_lat_smyrna_falls = { v = 3 }
-    debug_log = "oe_lat world step W-1: Smyrna has fallen (3) in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 oe_lat_smyrna_falls = {
     set_global_variable = { name = oe_lat_smyrna_fell value = $v$ }
@@ -550,7 +543,6 @@ oe_lat_w2_run = {
         if = { limit = { country_exists = c:FRA c:FRA = { is_ai = yes } } c:FRA = { add_prestige = -5 } }
         set_global_variable = { name = oe_lat_nic_ransom value = 1 }
     }
-    debug_log = "oe_lat world step W-2 after Nicopolis ([GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_world_flags')|0])"
 }
 # BYZ scope. W-3 Alexandria, the fallback (design 3.6): looted 3 years, the Mamluks' anger at Cyprus, Cyprus +10 prestige.
 # The month goes into the global oe_lat_alex_sacked (.4 waits up to 24 months; W5 reads the flag, its hook G).
@@ -559,7 +551,6 @@ oe_lat_w3_run = {
     c:MAM = { add_opinion = { modifier = oe_lat_bw_alexandria target = c:CYP } }
     c:CYP = { add_prestige = 10 }
     set_global_variable = { name = oe_lat_alex_sacked value = var:oe_lat_m }
-    debug_log = "oe_lat world step W-3: Alexandria sacked in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 
 # BYZ scope. .11 on entry: the battle is rolled (global oe_lat_varna_res: 1 defeat, 2 victory) and the world takes note.
@@ -580,7 +571,6 @@ oe_lat_varna_battle = {
         if = { limit = { country_exists = c:POL c:POL = { is_ai = yes } } c:POL = { add_prestige = -10 } }
         if = { limit = { var:oe_lat_varna ?= 2 } set_variable = { name = oe_lat_hex_m value = 0 } }
     }
-    debug_log = "oe_lat Varna: result [GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_vres')|0], chance [GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_varna_chance')|0]"
 }
 # BYZ scope. .9 a: a casus belli on the holder of Athens (not the empire's side, not the Ottomans), 10 years; kept in
 # oe_lat_athens_cb so that .12 a can give it up again.
@@ -608,7 +598,6 @@ oe_lat_hexamilion_fall = {
     if = { limit = { has_global_variable = oe_mo_hexamilion } remove_global_variable = oe_mo_hexamilion }
     oe_lat_morea_mod = { mod = oe_mo_ravaged years = 5 }
     oe_mo_theme_loy = { amount = -10 }
-    debug_log = "oe_lat: the Hexamilion has fallen"
 }
 # BYZ scope. .12 c: tribute to the sultan (B3's buying-peace agreement), unless one is already in force.
 oe_lat_tribute = {
@@ -655,20 +644,20 @@ oe_lat_test_12 = {
 # every country involved must still be AI.
 oe_lat_test_w1 = {
     set_variable = { name = oe_lat_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lat_smyrna_fell } debug_log = "oe_lat test: W-1 is already recorded; reset first" }
+    if = { limit = { has_global_variable = oe_lat_smyrna_fell } }
     else_if = { limit = { oe_lat_w1_ok = yes } oe_lat_w1_run = yes }
     else_if = { limit = { oe_lat_w1n_ok = yes } oe_lat_w1n_run = yes }
-    else = { debug_log = "oe_lat test: W-1 cannot run now (Smyrna is not held by an AI Catholic country, and .1 was not answered)" }
+    else = { }
 }
 oe_lat_test_w2 = {
-    if = { limit = { has_global_variable = oe_lat_nic_ransom } debug_log = "oe_lat test: W-2 is already recorded; reset first" }
+    if = { limit = { has_global_variable = oe_lat_nic_ransom } }
     else = { oe_lat_w2_run = yes }
 }
 oe_lat_test_w3 = {
     set_variable = { name = oe_lat_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lat_alex_sacked } debug_log = "oe_lat test: W-3 is already recorded; reset first" }
+    if = { limit = { has_global_variable = oe_lat_alex_sacked } }
     else_if = { limit = { oe_lat_w3_ok = yes } oe_lat_w3_run = yes }
-    else = { debug_log = "oe_lat test: W-3 cannot run now (a player, a war, or Alexandria not Mamluk)" }
+    else = { }
 }
 
 # ---- phase 3 (design 3.9)
@@ -797,7 +786,7 @@ oe_lat_crusade_failed = {
 }
 
 # BYZ scope. The phase-3 debug_log line (test button lw3log only, with the two earlier lines).
-oe_lat_log3 = { oe_lat_log = yes debug_log = "oe_lat3 schism=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_schism')|0] sres=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_sres')|0] ev3=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_ev3')|0] appeal=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_appeal')|0] flags3=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_flags3')|0] papal=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_papal_auth')|0] ai23a=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_ai_23a')|0] will=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_west_will')|0]" }
+oe_lat_log3 = { oe_lat_log = yes }
 
 # ---- phase 3 test buttons only (DEV_LINES)
 # BYZ scope. .21 without the schism (seen recorded if missing); the bet made at .20 decides the text, as in play.
@@ -835,7 +824,6 @@ oe_lat_test_22 = {
 oe_lat_p1_run = {
     c:PAP = { set_capital = location:rome }
     set_global_variable = { name = oe_lat_pap_in_rome value = 1 }
-    debug_log = "oe_lat world step P-1: the papacy is back in Rome in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 # Any scope (L4's .10 calls it in the empire's scope). The empire's side between the pope's council at Ferrara and the
 # Council of Basel, $side$ = pope or basel. L4 (gen_union.py, branch switch D4_SIDE) looks for the literal name of this
@@ -858,16 +846,16 @@ oe_lat_council_side_basel = {
 }
 
 # BYZ scope. The phase-4 debug_log line (test buttons lw4* only, with the three earlier lines).
-oe_lat_log4 = { oe_lat_log3 = yes debug_log = "oe_lat4 ev4=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_ev4')|0] prome=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_prome')|0] papop=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_papop')|0] savop=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_rd_savop')|0] papal=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_papal_auth')|0] world=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lat_world_flags')|0]" }
+oe_lat_log4 = { oe_lat_log3 = yes }
 
 # ---- phase 4 test buttons only (DEV_LINES)
 # BYZ scope. P-1 now, without its dates (the other conditions hold: an AI Papal States outside the bloc, owning Rome,
 # Rome not a capital, no schism); then the readouts.
 oe_lat_test_p1 = {
     set_variable = { name = oe_lat_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lat_pap_in_rome } debug_log = "oe_lat test: P-1 is already recorded; reset first" }
+    if = { limit = { has_global_variable = oe_lat_pap_in_rome } }
     else_if = { limit = { oe_lat_p1_ok = yes } oe_lat_p1_run = yes }
-    else = { debug_log = "oe_lat test: P-1 cannot run now (the Papal States a player or in the bloc, Rome not theirs or already a capital, or the schism running)" }
+    else = { }
     oe_lat_log4 = yes
 }
 # BYZ scope. The council effect with $side$, then the readouts.
@@ -936,7 +924,6 @@ oe_latn_n1_run = {
             c:LIT = { add_opinion = { modifier = oe_latn_b_east_kin target = c:MOS } }
         }
     }
-    debug_log = "oe_lat world step N-1: baptism from the East [GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_flags')|0] (chance [GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_east_chance')|0]) in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 # BYZ scope. N-2: the roll (oe_latn_n2_chance). The Order beaten: the Peace of Thorn. Stalemate: Poland and Lithuania
 # -15 to the Order (10 years), nothing else.
@@ -949,7 +936,6 @@ oe_latn_n2_run = {
         if = { limit = { country_exists = c:POL c:POL = { is_ai = yes } } c:POL = { add_opinion = { modifier = oe_latn_b_thorn_unsettled target = c:TEU } } }
         if = { limit = { country_exists = c:LIT c:LIT = { is_ai = yes } } c:LIT = { add_opinion = { modifier = oe_latn_b_thorn_unsettled target = c:TEU } } }
     }
-    debug_log = "oe_lat world step N-2: Thorn [GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_flags')|0] (chance [GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_n2_chance')|0]), places moved [GetCountry('BYZ').MakeScope.GetVariable('oe_latn_moved').GetValue|0], fail [GetCountry('BYZ').MakeScope.GetVariable('oe_latn_fail').GetValue|0] in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 # BYZ scope. The Peace of Thorn (1411): the Order's places in Samogitia to Lithuania, in Dobrzyn to Poland; half of
 # min(treasury, twelve months' income) to each; the indemnity modifier 10 years; prestige +10 each; truces 10 years.
@@ -994,7 +980,6 @@ oe_latn_n3_run = {
     set_global_variable = { name = oe_latn_ws_3 value = 1 }
     c:LIT = { add_country_modifier = { modifier = oe_latn_samogitia years = 10 mode = replace } }
     if = { limit = { country_exists = c:POL c:POL = { is_ai = yes } } c:POL = { add_opinion = { modifier = oe_latn_b_samogitia target = c:LIT } } }
-    debug_log = "oe_lat world step N-3: the Samogitians baptised in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 # BYZ scope. N-4 Melno (1422): what the Order still holds in Samogitia goes to Lithuania; truce 10 years.
 oe_latn_n4_run = {
@@ -1003,13 +988,11 @@ oe_latn_n4_run = {
     set_variable = { name = oe_latn_moved value = 0 }
     oe_latn_cede_samogitia = yes
     c:TEU = { if = { limit = { NOT = { is_at_war_with = c:LIT } } add_truce_with = { target = c:LIT years = 10 mutual = yes } } }
-    debug_log = "oe_lat world step N-4: Melno, places moved [GetCountry('BYZ').MakeScope.GetVariable('oe_latn_moved').GetValue|0], fail [GetCountry('BYZ').MakeScope.GetVariable('oe_latn_fail').GetValue|0] in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 # BYZ scope. N-4 with nothing left in the Order's hands (Thorn or the AI's own wars settled it): recorded as done.
 oe_latn_n4_nothing = {
     set_global_variable = { name = oe_latn_ws_4 value = 1 }
     set_global_variable = { name = oe_latn_melno value = 2 }
-    debug_log = "oe_lat world step N-4: Melno, nothing left to hand over in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lat_m').GetValue|0]"
 }
 
 # BYZ scope. Counts for the readout: Samogitia's places held by the Order / Lithuania, Dobrzyn's by the Order / Poland.
@@ -1028,7 +1011,7 @@ oe_latn_count = {
     } }
 }
 # BYZ scope. The phase-5 debug_log line (test buttons lw5* only, with the four earlier lines).
-oe_lat_log5 = { oe_lat_log4 = yes oe_latn_count = yes debug_log = "oe_lat5 ev5=[GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_rd_ev5')|0] ws=[GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_rd_ws')|0] flags=[GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_flags')|0] east%=[GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_east_chance')|0] thorn%=[GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_n2_chance')|0] litrel=[GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_rd_litrel')|0] see=[GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_rd_see')|0] samo_teu=[GetCountry('BYZ').MakeScope.GetVariable('oe_latn_n_st').GetValue|0] samo_lit=[GetCountry('BYZ').MakeScope.GetVariable('oe_latn_n_sl').GetValue|0] dob_teu=[GetCountry('BYZ').MakeScope.GetVariable('oe_latn_n_dt').GetValue|0] dob_pol=[GetCountry('BYZ').MakeScope.GetVariable('oe_latn_n_dp').GetValue|0] teug=[GetCountry('BYZ').MakeScope.ScriptValue('oe_latn_rd_teug')|0] moved=[GetCountry('BYZ').MakeScope.GetVariable('oe_latn_moved').GetValue|0] fail=[GetCountry('BYZ').MakeScope.GetVariable('oe_latn_fail').GetValue|0]" }
+oe_lat_log5 = { oe_lat_log4 = yes oe_latn_count = yes }
 
 # ---- phase 5 test buttons only (DEV_LINES)
 # BYZ scope. N-1 now with the roll forced ($r$: 1 sure, 2 never), without its window; .30 a counts as chosen. The other
@@ -1038,9 +1021,9 @@ oe_latn_test_n1 = {
     set_variable = { name = oe_latn_east_try value = 1 }
     if = { limit = { NOT = { has_variable = oe_latn_east_m } } set_variable = { name = oe_latn_east_m value = oe_ml_month_now } }
     set_variable = { name = oe_latn_force value = $r$ }
-    if = { limit = { has_global_variable = oe_latn_ws_1 } debug_log = "oe_lat test: N-1 is already recorded; reset first" }
+    if = { limit = { has_global_variable = oe_latn_ws_1 } }
     else_if = { limit = { oe_latn_n1_ok = yes } oe_latn_n1_run = yes }
-    else = { debug_log = "oe_lat test: N-1 cannot run now (Lithuania gone, a player, in the bloc or Christian; Poland's marriage chain begun; or at war with Moscow)" }
+    else = { }
     remove_variable = oe_latn_force
     oe_lat_log5 = yes
 }
@@ -1049,9 +1032,9 @@ oe_latn_test_n1 = {
 oe_latn_test_n2 = {
     set_variable = { name = oe_lat_m value = oe_ml_month_now }
     set_variable = { name = oe_latn_force value = $r$ }
-    if = { limit = { has_global_variable = oe_latn_ws_2 } debug_log = "oe_lat test: N-2 is already recorded; reset first" }
+    if = { limit = { has_global_variable = oe_latn_ws_2 } }
     else_if = { limit = { oe_latn_n2_ai = yes } oe_latn_n2_run = yes }
-    else = { debug_log = "oe_lat test: N-2 cannot run now (the Teutons, Poland or Lithuania gone, a player or in the bloc)" }
+    else = { }
     remove_variable = oe_latn_force
     oe_lat_log5 = yes
 }
@@ -1059,12 +1042,12 @@ oe_latn_test_n2 = {
 # war); the countries must still be AI and outside the bloc.
 oe_latn_test_n34 = {
     set_variable = { name = oe_lat_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_latn_ws_3 } debug_log = "oe_lat test: N-3 is already recorded; reset first" }
+    if = { limit = { has_global_variable = oe_latn_ws_3 } }
     else_if = { limit = { oe_latn_n3_ai = yes } oe_latn_n3_run = yes }
-    else = { debug_log = "oe_lat test: N-3 cannot run now (Lithuania gone, a player or in the bloc)" }
-    if = { limit = { has_global_variable = oe_latn_ws_4 } debug_log = "oe_lat test: N-4 is already recorded; reset first" }
+    else = { }
+    if = { limit = { has_global_variable = oe_latn_ws_4 } }
     else_if = { limit = { oe_latn_n4_none = yes } oe_latn_n4_nothing = yes }
     else_if = { limit = { oe_latn_n4_ai = yes } oe_latn_n4_run = yes }
-    else = { debug_log = "oe_lat test: N-4 cannot run now (the Teutons or Lithuania gone, a player or in the bloc)" }
+    else = { }
     oe_lat_log5 = yes
 }

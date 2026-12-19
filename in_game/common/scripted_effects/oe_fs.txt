@@ -98,7 +98,6 @@ oe_fs_monthly = {
         if = {
             limit = { NOT = { oe_fs_king_ok = yes } }
             set_variable = { name = oe_fs_kerr value = 1 }
-            debug_log = "oe_fs: the former ruler is gone before oe_fs.2 (engine probe P2: kerr 1)"
             remove_variable = oe_fs_k2
             remove_variable = oe_fs_k2_wait
             remove_variable = oe_fs_king
@@ -120,11 +119,9 @@ oe_fs_check_step = {
         limit = { var:oe_fs_open_n >= 4 var:oe_fs_old_cap ?= { owner ?= c:BYZ } }
         set_variable = oe_fs_pending
         set_variable = { name = oe_fs_wait value = 0 }
-        debug_log = "oe_fs: a batch of [GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_open_n')|0] open locations waits for oe_fs.1"
     }
     else = {
         if = { limit = { NOT = { var:oe_fs_old_cap ?= { owner ?= c:BYZ } } } set_variable = { name = oe_fs_err value = 7 } }
-        debug_log = "oe_fs: the batch is dropped (too little open land, or the old capital is not ours)"
         oe_fs_clear_batch = yes
         remove_variable = oe_fs_king
     }
@@ -549,7 +546,7 @@ oe_fs_king_strategos = {
 
 # ======================================================================== readout and test helpers (test page 30)
 # BYZ scope. One debug_log line with the readouts.
-oe_fs_log = { debug_log = "oe_fs serial=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_serial')|0] cur=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_cur')|0] via=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_via')|0] check=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_check')|0] pending=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_pending')|0] src=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_src_n')|0] open=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_open_n')|0] crown=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_crown_cnt')|0] rest=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_rest_n')|0] nth=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_nth')|0] err=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_err')|0] king=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_king')|0] k2=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_k2')|0] kerr=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_kerr')|0] last=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_last')|0] n=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_n')|0] crown_n=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_crown_n')|0] theme_n=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_theme_n')|0] dsp_in=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_dsp_in_n')|0] dsp_out=[GetCountry('BYZ').MakeScope.ScriptValue('oe_fs_v_dsp_out_n')|0]" }
+oe_fs_log = { }
 # BYZ scope. fsmark: a fake batch from the empire's own land that no theme holds (design 4.5): the most populous such
 # location and up to 9 more of its area, then up to 10 in all from anywhere; old capital = the first; rank 3.
 oe_fs_test_mark = {
@@ -586,7 +583,7 @@ oe_fs_test_mark = {
         }
         set_variable = { name = oe_fs_check value = 1 months = 3 }
     }
-    else = { debug_log = "oe_fs test: the empire holds no land outside the themes (fsmark needs some; use fsp1 instead)" }
+    else = { }
 }
 # Location scope (fsmark). Into the fake batch.
 oe_fs_test_take = {
@@ -601,7 +598,7 @@ oe_fs_test_take = {
 oe_fs_test_e1 = {
     if = { limit = { has_variable = oe_fs_check } oe_fs_check_step = yes }
     if = { limit = { has_variable = oe_fs_pending } oe_fs_send_1 = yes }
-    else = { debug_log = "oe_fs test: no batch waits for oe_fs.1 (press fsmark first)" }
+    else = { }
 }
 # BYZ scope. fse2: oe_fs.2 now.
 oe_fs_test_e2 = {
@@ -610,7 +607,7 @@ oe_fs_test_e2 = {
         set_variable = oe_fs_k2
         oe_fs_send_2 = yes
     }
-    else = { debug_log = "oe_fs test: no former ruler is stored, or he is dead or a child (fskingx makes one)" }
+    else = { }
 }
 # BYZ scope. fsp1 (probe P1): annex by script a neighbouring AI country the registration accepts; the readout tells
 # whether the hook registered it (via 1 or 11) and whether the 'after' hook came (11).
@@ -626,23 +623,22 @@ oe_fs_test_p1 = {
             annex_country = { country = scope:oe_fs_p1 reason = MilitaryConquest transfer = yes }
             oe_fs_log = yes
         }
-        else = { debug_log = "oe_fs probe P1: no neighbouring AI country of rank duchy or above with 6+ locations and its capital in an old Roman region" }
+        else = { }
     }
-    else = { debug_log = "oe_fs probe P1: a batch or a former ruler is pending, or a civil war or campaign runs (press fsclr first)" }
+    else = { }
 }
 # BYZ scope. fsp2 (probe P2): bring the stored former ruler to court now, without the event, and log the result.
 oe_fs_test_p2 = {
     if = {
         limit = { oe_fs_king_ok = yes }
         oe_fs_king_take = yes
-        if = { limit = { oe_fs_king_here = yes } debug_log = "oe_fs probe P2: the former ruler lives and is at the empire's court" }
-        else = { debug_log = "oe_fs probe P2: the former ruler lives but could not be brought to court (kerr 2)" }
+        if = { limit = { oe_fs_king_here = yes } }
+        else = { }
     }
     else_if = {
         limit = { has_variable = oe_fs_king }
-        debug_log = "oe_fs probe P2: the stored former ruler is gone or not adult (kerr 1 in a real run)"
     }
-    else = { debug_log = "oe_fs probe P2: no former ruler was stored (none, a child, or the hook did not run)" }
+    else = { }
 }
 # BYZ scope. fsp3 (probe P3): option c at once, without the event: step 1 and the split when needed, then the worker's
 # job 13 (build, self-check, roll-back); the readout gives oe_fs_err (0 fine, 3 rolled back, 4 repaired by step two).
@@ -657,9 +653,9 @@ oe_fs_test_p3 = {
             oe_fs_work = yes
             oe_fs_log = yes
         }
-        else = { debug_log = "oe_fs probe P3: option c is not open for this batch (too little rest land, or the seat is not Christian)" }
+        else = { }
     }
-    else = { debug_log = "oe_fs probe P3: no batch (press fsmark first)" }
+    else = { }
 }
 # BYZ scope. fsclr: forget every mark of this line (themes and countries already made stay).
 oe_fs_test_reset = {

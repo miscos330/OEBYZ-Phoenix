@@ -192,7 +192,6 @@ oe_yw_setup = {
         c:LNG ?= { if = { limit = { has_variable = oe_yw_prince } oe_yw_name_yunnan = yes } }
         oe_yw_sync_overlord_host = yes
     }
-    debug_log = "oe_yw: the line starts (the Yuan princes)"
 }
 
 # Any scope, January. The annual grant (Yuan shi 95): unit x weight to each member (Shen none); the Yuan pays when it holds
@@ -222,7 +221,6 @@ oe_yw_grant = {
                 if = { limit = { global_var:oe_yw_grant_mult = 2 } set_variable = { name = oe_yw_boost_y value = oe_yw_year } set_variable = { name = oe_yw_grant_level value = 1 } }
             }
             set_global_variable = { name = oe_yw_grant_ok value = 1 }
-            debug_log = "oe_yw: annual grant paid"
         }
         else_if = {
             limit = { global_var:oe_yw_grant_total > 0 }
@@ -237,7 +235,6 @@ oe_yw_grant = {
             c:YZW ?= { if = { limit = { oe_yw_prince_active = yes var:oe_yw_w > 0 oe_yw_fy_stopped = no } set_variable = { name = oe_yw_lapse_y value = oe_yw_year } } }
             c:YBN ?= { if = { limit = { oe_yw_prince_active = yes var:oe_yw_w > 0 oe_yw_fy_stopped = no } set_variable = { name = oe_yw_lapse_y value = oe_yw_year } } }
             set_global_variable = { name = oe_yw_grant_ok value = -1 }
-            debug_log = "oe_yw: annual grant not paid (stopped, or not enough gold)"
         }
         else = { set_global_variable = { name = oe_yw_grant_ok value = 0 } }
     }
@@ -269,7 +266,6 @@ oe_yw_assembly = {
             set_global_variable = { name = oe_yw_kurultai_pending value = 1 }
         }
     }
-    debug_log = "oe_yw: the assembly (place in oe_yw_meet_place, princes in oe_yw_meet_n)"
 }
 
 # Any scope, January. The modifiers of the members' tiers get 13 more months, and CHI's overlord host refreshes.
@@ -298,14 +294,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: QAS is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: QAS is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:HCN } c:HCN = {
@@ -316,14 +310,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: HCN is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: HCN is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:OTC } c:OTC = {
@@ -334,14 +326,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: OTC is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: OTC is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:BGT } c:BGT = {
@@ -352,14 +342,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: BGT is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: BGT is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:OGE } c:OGE = {
@@ -370,14 +358,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: OGE is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: OGE is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:LNG } c:LNG = {
@@ -388,14 +374,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: LNG is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: LNG is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:SYG } c:SYG = {
@@ -406,14 +390,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: SYG is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: SYG is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:YLU } c:YLU = {
@@ -424,14 +406,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: YLU is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: YLU is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:YZW } c:YZW = {
@@ -442,14 +422,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: YZW is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: YZW is the Yuan's subject again"
         }
     } }
     if = { limit = { country_exists = c:YBN } c:YBN = {
@@ -460,14 +438,12 @@ oe_yw_members = {
             else_if = { limit = { is_subject = no } set_variable = { name = oe_yw_out value = 2 } }
             else = { set_variable = { name = oe_yw_out value = 3 } }
             if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal }
-            debug_log = "oe_yw: YBN is no longer the Yuan's subject (oe_yw_out 2 independent, 3 another's subject, 4 released by vanilla .42)"
         }
         else_if = {
             limit = { has_variable = oe_yw_prince has_variable = oe_yw_out NOT = { var:oe_yw_out ?= 5 } oe_yw_sub = yes oe_yw_yuan_fallen = no }
             remove_variable = oe_yw_out
             if = { limit = { has_variable = oe_yw_tier } remove_variable = oe_yw_tier }
             if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia }
-            debug_log = "oe_yw: YBN is the Yuan's subject again"
         }
     } }
 }
@@ -477,17 +453,14 @@ oe_yw_upkeep = {
     if = {
         limit = { NOT = { has_global_variable = oe_yw_d_bayan } oe_yw_bayan_in_power = no }
         set_global_variable = { name = oe_yw_d_bayan value = global_var:oe_yw_m }
-        debug_log = "oe_yw: Bayan no longer holds power"
     }
     if = {
         limit = { NOT = { has_global_variable = oe_yw_d_yv6 } country_exists = c:CHI c:CHI = { var:oe_yv_st_6 ?= 1 } }
         set_global_variable = { name = oe_yw_d_yv6 value = global_var:oe_yw_m }
-        debug_log = "oe_yw: Y4's oe_yv.6 (Bayan grand chancellor) seen sent"
     }
     if = {
         limit = { NOT = { has_global_variable = oe_yw_d_kor } country_exists = c:KOR c:KOR = { NOT = { ruler ?= character:kor_chungsuk } } }
         set_global_variable = { name = oe_yw_d_kor value = global_var:oe_yw_m }
-        debug_log = "oe_yw: Goryeo's king is no longer Chungsuk"
     }
     oe_yw_members = yes
 }
@@ -516,14 +489,13 @@ oe_yw_fief_update = {
             limit = { oe_yw_prince_active = yes }
             if = {
                 limit = { oe_yw_fief_held = no }
-                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } debug_log = "oe_yw: QAS's appanage is lost (loyalty -12)" }
+                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } }
             }
             else_if = {
                 limit = { has_variable = oe_yw_fy_lost }
                 remove_variable = oe_yw_fy_lost
                 if = { limit = { has_variable = oe_yw_fy } remove_variable = oe_yw_fy }
                 if = { limit = { global_var:oe_yw_fy_QAS ?= 1 } remove_global_variable = oe_yw_fy_QAS }
-                debug_log = "oe_yw: QAS's appanage is held again"
             }
         }
     }
@@ -532,14 +504,13 @@ oe_yw_fief_update = {
             limit = { oe_yw_prince_active = yes }
             if = {
                 limit = { oe_yw_fief_held = no }
-                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } debug_log = "oe_yw: HCN's appanage is lost (loyalty -12)" }
+                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } }
             }
             else_if = {
                 limit = { has_variable = oe_yw_fy_lost }
                 remove_variable = oe_yw_fy_lost
                 if = { limit = { has_variable = oe_yw_fy } remove_variable = oe_yw_fy }
                 if = { limit = { global_var:oe_yw_fy_HCN ?= 1 } remove_global_variable = oe_yw_fy_HCN }
-                debug_log = "oe_yw: HCN's appanage is held again"
             }
         }
     }
@@ -548,14 +519,13 @@ oe_yw_fief_update = {
             limit = { oe_yw_prince_active = yes }
             if = {
                 limit = { oe_yw_fief_held = no }
-                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } debug_log = "oe_yw: OTC's appanage is lost (loyalty -12)" }
+                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } }
             }
             else_if = {
                 limit = { has_variable = oe_yw_fy_lost }
                 remove_variable = oe_yw_fy_lost
                 if = { limit = { has_variable = oe_yw_fy } remove_variable = oe_yw_fy }
                 if = { limit = { global_var:oe_yw_fy_OTC ?= 1 } remove_global_variable = oe_yw_fy_OTC }
-                debug_log = "oe_yw: OTC's appanage is held again"
             }
         }
     }
@@ -564,14 +534,13 @@ oe_yw_fief_update = {
             limit = { oe_yw_prince_active = yes }
             if = {
                 limit = { oe_yw_fief_held = no }
-                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } debug_log = "oe_yw: BGT's appanage is lost (loyalty -12)" }
+                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } }
             }
             else_if = {
                 limit = { has_variable = oe_yw_fy_lost }
                 remove_variable = oe_yw_fy_lost
                 if = { limit = { has_variable = oe_yw_fy } remove_variable = oe_yw_fy }
                 if = { limit = { global_var:oe_yw_fy_BGT ?= 1 } remove_global_variable = oe_yw_fy_BGT }
-                debug_log = "oe_yw: BGT's appanage is held again"
             }
         }
     }
@@ -580,14 +549,13 @@ oe_yw_fief_update = {
             limit = { oe_yw_prince_active = yes }
             if = {
                 limit = { oe_yw_fief_held = no }
-                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } debug_log = "oe_yw: OGE's appanage is lost (loyalty -12)" }
+                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } }
             }
             else_if = {
                 limit = { has_variable = oe_yw_fy_lost }
                 remove_variable = oe_yw_fy_lost
                 if = { limit = { has_variable = oe_yw_fy } remove_variable = oe_yw_fy }
                 if = { limit = { global_var:oe_yw_fy_OGE ?= 1 } remove_global_variable = oe_yw_fy_OGE }
-                debug_log = "oe_yw: OGE's appanage is held again"
             }
         }
     }
@@ -596,14 +564,13 @@ oe_yw_fief_update = {
             limit = { oe_yw_prince_active = yes }
             if = {
                 limit = { oe_yw_fief_held = no }
-                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } debug_log = "oe_yw: LNG's appanage is lost (loyalty -12)" }
+                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } }
             }
             else_if = {
                 limit = { has_variable = oe_yw_fy_lost }
                 remove_variable = oe_yw_fy_lost
                 if = { limit = { has_variable = oe_yw_fy } remove_variable = oe_yw_fy }
                 if = { limit = { global_var:oe_yw_fy_LNG ?= 1 } remove_global_variable = oe_yw_fy_LNG }
-                debug_log = "oe_yw: LNG's appanage is held again"
             }
         }
     }
@@ -612,14 +579,13 @@ oe_yw_fief_update = {
             limit = { oe_yw_prince_active = yes }
             if = {
                 limit = { oe_yw_fief_held = no }
-                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } debug_log = "oe_yw: YLU's appanage is lost (loyalty -12)" }
+                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } }
             }
             else_if = {
                 limit = { has_variable = oe_yw_fy_lost }
                 remove_variable = oe_yw_fy_lost
                 if = { limit = { has_variable = oe_yw_fy } remove_variable = oe_yw_fy }
                 if = { limit = { global_var:oe_yw_fy_YLU ?= 1 } remove_global_variable = oe_yw_fy_YLU }
-                debug_log = "oe_yw: YLU's appanage is held again"
             }
         }
     }
@@ -628,14 +594,13 @@ oe_yw_fief_update = {
             limit = { oe_yw_prince_active = yes }
             if = {
                 limit = { oe_yw_fief_held = no }
-                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } debug_log = "oe_yw: YZW's appanage is lost (loyalty -12)" }
+                if = { limit = { NOT = { has_variable = oe_yw_fy_lost } } set_variable = oe_yw_fy_lost oe_yw_change_loyalty = { amount = -12 } }
             }
             else_if = {
                 limit = { has_variable = oe_yw_fy_lost }
                 remove_variable = oe_yw_fy_lost
                 if = { limit = { has_variable = oe_yw_fy } remove_variable = oe_yw_fy }
                 if = { limit = { global_var:oe_yw_fy_YZW ?= 1 } remove_global_variable = oe_yw_fy_YZW }
-                debug_log = "oe_yw: YZW's appanage is held again"
             }
         }
     }
@@ -643,14 +608,14 @@ oe_yw_fief_update = {
 # Any scope, January (before the grant). A member whose appanage is lost and whose event never came is queued for .8
 # (global oe_yw_fy_<TAG> = 1).
 oe_yw_fief_year = {
-    if = { limit = { NOT = { has_global_variable = oe_yw_fy_QAS } country_exists = c:QAS c:QAS = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_QAS value = 1 } debug_log = "oe_yw: QAS's appanage lost, event oe_yw.8 queued" }
-    if = { limit = { NOT = { has_global_variable = oe_yw_fy_HCN } country_exists = c:HCN c:HCN = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_HCN value = 1 } debug_log = "oe_yw: HCN's appanage lost, event oe_yw.8 queued" }
-    if = { limit = { NOT = { has_global_variable = oe_yw_fy_OTC } country_exists = c:OTC c:OTC = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_OTC value = 1 } debug_log = "oe_yw: OTC's appanage lost, event oe_yw.8 queued" }
-    if = { limit = { NOT = { has_global_variable = oe_yw_fy_BGT } country_exists = c:BGT c:BGT = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_BGT value = 1 } debug_log = "oe_yw: BGT's appanage lost, event oe_yw.8 queued" }
-    if = { limit = { NOT = { has_global_variable = oe_yw_fy_OGE } country_exists = c:OGE c:OGE = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_OGE value = 1 } debug_log = "oe_yw: OGE's appanage lost, event oe_yw.8 queued" }
-    if = { limit = { NOT = { has_global_variable = oe_yw_fy_LNG } country_exists = c:LNG c:LNG = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_LNG value = 1 } debug_log = "oe_yw: LNG's appanage lost, event oe_yw.8 queued" }
-    if = { limit = { NOT = { has_global_variable = oe_yw_fy_YLU } country_exists = c:YLU c:YLU = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_YLU value = 1 } debug_log = "oe_yw: YLU's appanage lost, event oe_yw.8 queued" }
-    if = { limit = { NOT = { has_global_variable = oe_yw_fy_YZW } country_exists = c:YZW c:YZW = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_YZW value = 1 } debug_log = "oe_yw: YZW's appanage lost, event oe_yw.8 queued" }
+    if = { limit = { NOT = { has_global_variable = oe_yw_fy_QAS } country_exists = c:QAS c:QAS = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_QAS value = 1 } }
+    if = { limit = { NOT = { has_global_variable = oe_yw_fy_HCN } country_exists = c:HCN c:HCN = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_HCN value = 1 } }
+    if = { limit = { NOT = { has_global_variable = oe_yw_fy_OTC } country_exists = c:OTC c:OTC = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_OTC value = 1 } }
+    if = { limit = { NOT = { has_global_variable = oe_yw_fy_BGT } country_exists = c:BGT c:BGT = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_BGT value = 1 } }
+    if = { limit = { NOT = { has_global_variable = oe_yw_fy_OGE } country_exists = c:OGE c:OGE = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_OGE value = 1 } }
+    if = { limit = { NOT = { has_global_variable = oe_yw_fy_LNG } country_exists = c:LNG c:LNG = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_LNG value = 1 } }
+    if = { limit = { NOT = { has_global_variable = oe_yw_fy_YLU } country_exists = c:YLU c:YLU = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_YLU value = 1 } }
+    if = { limit = { NOT = { has_global_variable = oe_yw_fy_YZW } country_exists = c:YZW c:YZW = { oe_yw_prince_active = yes has_variable = oe_yw_fy_lost } } set_global_variable = { name = oe_yw_fy_YZW value = 1 } }
 }
 # Any scope, monthly after the schedule. Sends .8 for the first queued member: at most one event a month, none in a month in
 # which a Yuan line (this one included) already sent the Yuan an event, none while an earlier .8 is unanswered (global
@@ -659,7 +624,6 @@ oe_yw_fy_send = {
     if = {
         limit = { has_global_variable = oe_yw_fy_p has_global_variable = oe_yw_fy_pm global_var:oe_yw_m > oe_yw_fy_stale }
         remove_global_variable = oe_yw_fy_p
-        debug_log = "oe_yw: event oe_yw.8 left unanswered, given up"
     }
     if = {
         limit = { NOT = { has_global_variable = oe_yw_fy_p } oe_yw_yuan_busy = no country_exists = c:CHI }
@@ -681,7 +645,6 @@ oe_yw_fy_fire_QAS = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.8 (QAS's appanage lost) sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.8 }
 }
 # Event .8 for HCN (prince 2).
@@ -692,7 +655,6 @@ oe_yw_fy_fire_HCN = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.8 (HCN's appanage lost) sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.8 }
 }
 # Event .8 for OTC (prince 3).
@@ -703,7 +665,6 @@ oe_yw_fy_fire_OTC = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.8 (OTC's appanage lost) sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.8 }
 }
 # Event .8 for BGT (prince 4).
@@ -714,7 +675,6 @@ oe_yw_fy_fire_BGT = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.8 (BGT's appanage lost) sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.8 }
 }
 # Event .8 for OGE (prince 5).
@@ -725,7 +685,6 @@ oe_yw_fy_fire_OGE = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.8 (OGE's appanage lost) sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.8 }
 }
 # Event .8 for LNG (prince 6).
@@ -736,7 +695,6 @@ oe_yw_fy_fire_LNG = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.8 (LNG's appanage lost) sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.8 }
 }
 # Event .8 for YLU (prince 8).
@@ -747,7 +705,6 @@ oe_yw_fy_fire_YLU = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.8 (YLU's appanage lost) sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.8 }
 }
 # Event .8 for YZW (prince 9).
@@ -758,7 +715,6 @@ oe_yw_fy_fire_YZW = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.8 (YZW's appanage lost) sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.8 }
 }
 
@@ -784,7 +740,6 @@ oe_yw_fy_set = {
 oe_yw_do_w1 = {
     set_global_variable = { name = oe_yw_w1 value = 1 }
     c:SYG = { add_prestige = prestige_weak_penalty add_opinion = { modifier = oe_yw_bw_shen_fail target = c:KOR } }
-    debug_log = "oe_yw: W1 the Shen faction's rising failed (Shen prestige -5, opinion of Goryeo)"
 }
 # W2 (1341, the Prince of Xuanrang's seal given back): the grievance ends; members +5 for 24 months.
 oe_yw_do_w2 = {
@@ -792,13 +747,11 @@ oe_yw_do_w2 = {
     set_global_variable = { name = oe_yw_grief value = 0 }
     set_global_variable = { name = oe_yw_restore_until value = global_var:oe_yw_m }
     change_global_variable = { name = oe_yw_restore_until add = 24 }
-    debug_log = "oe_yw: W2 the princes are reassured"
 }
 # W4 (1361): the Prince of Yangdi's rising is put down. Liberty desire -20, the event item cleared. Nobody is killed.
 oe_yw_do_w4 = {
     set_global_variable = { name = oe_yw_w4 value = 1 }
     c:OGE = { add_liberty_desire = liberty_desire_severe_minus oe_yw_clear_ev = yes }
-    debug_log = "oe_yw: W4 the Prince of Yangdi's rising is put down"
 }
 # W5 (Xia in Yunnan, 1362-1364): Liang's stability -7, Liang and Dali like each other.
 oe_yw_do_w5 = {
@@ -806,7 +759,6 @@ oe_yw_do_w5 = {
     set_global_variable = { name = oe_yw_w5_m value = global_var:oe_yw_m }
     c:LNG = { add_stability = stability_mild_penalty add_opinion = { modifier = oe_yw_bw_duan_aid target = c:CDL } }
     c:CDL = { add_opinion = { modifier = oe_yw_bw_duan_aid target = c:LNG } }
-    debug_log = "oe_yw: W5 Dali came to Liang's aid against Xia"
 }
 # W6 (some years later; phase 3: one account only, KBM 37 [14:56-18:04]): Liang and Dali fall out, by one account Liang
 # has Duan Gong killed. The goodwill ends; Dali's opinion of Liang -30 for 60 months, liberty desire +10. W9 follows.
@@ -819,7 +771,6 @@ oe_yw_do_w6 = {
         add_opinion = { modifier = oe_yw_bw_duan_slain target = c:LNG }
         add_liberty_desire = liberty_desire_mild_plus
     }
-    debug_log = "oe_yw: W6 Liang and Dali fall out (one account: Duan Gong murdered)"
 }
 # W9 (phase 3; KBM 37 [18:04], [21:51]): reconciled through an official's mediation. The falling-out ends: Dali's ill
 # opinion off, both like each other (15, 120 months), Dali's liberty desire -10.
@@ -831,7 +782,6 @@ oe_yw_do_w9 = {
         add_liberty_desire = liberty_desire_mild_minus
     }
     c:LNG = { add_opinion = { modifier = oe_yw_bw_duan_peace target = c:CDL } }
-    debug_log = "oe_yw: W9 Liang and Dali reconciled"
 }
 # W8 (phase 3; KBM 20 [17:38], 30 [14:11]; Yuan shi 95 术赤大王位): the Golden Horde's envoy receives the revenue of the
 # Jochid appanages (Pingyang, Jinzhou, Yongzhou). The Yuan pays oe_yw_glh_gold to the Golden Horde, whose opinion of the
@@ -846,7 +796,6 @@ oe_yw_do_w8 = {
     }
     c:GLH = { add_opinion = { modifier = oe_yw_bw_glh_grant target = c:CHI } }
     if = { limit = { has_global_variable = oe_yw_tmp } remove_global_variable = oe_yw_tmp }
-    debug_log = "oe_yw: W8 the Golden Horde's envoy received the Jochid appanage revenue"
 }
 # W7 (phase 2 + phase 4 M8 flavor; 1352, Yuan shi 42: the Prince of Bin rewarded for killing the leader of the Xifan rebels;
 # house of Chübei four seats: Bin at Suzhou, Xining at Shazhou, Su at Guazhou, Weiwu Xining at Hami; Idiqut of Gaochang
@@ -854,7 +803,6 @@ oe_yw_do_w8 = {
 oe_yw_do_w7 = {
     set_global_variable = { name = oe_yw_w7 value = 1 }
     c:YBN = { add_prestige = prestige_weak_bonus oe_yw_change_loyalty = { amount = 5 } }
-    debug_log = "oe_yw: W7 the Prince of Bin (Suzhou/Shazhou/Hami house of Chubei) put down the Xifan rising (prestige +5, loyalty +5)"
 }
 # W10 (phase 4, M3 Yunnan remainder; 1345-1385, cooldown 60m, max 3 times): a random tusi subject of LNG turns
 # restive (oe_yw_tusi_unrest 60m + liberty desire), and LNG takes a minor stability hit. Runs both before and after Yuan falls.
@@ -871,13 +819,11 @@ oe_yw_do_w10 = {
             add_liberty_desire = liberty_desire_weak_plus
         }
     }
-    debug_log = "oe_yw: W10 Yunnan tusi unrest (random tusi oe_yw_tusi_unrest 60m + liberty desire, Liang stability hit)"
 }
 oe_yw_w10_step = {
     if = {
         limit = { global_var:oe_yw_m > 584 NOT = { has_global_variable = oe_yw_w10 } }
         set_global_variable = { name = oe_yw_w10 value = 2 }
-        debug_log = "oe_yw: W10 (Yunnan tusi unrest) dropped"
     }
     else_if = {
         limit = {
@@ -899,7 +845,7 @@ oe_yw_world = {
         limit = { NOT = { has_global_variable = oe_yw_w1 } }
         if = {
             limit = { OR = { global_var:oe_yw_m > 80 global_var:oe_yw_m > oe_yw_hi_w1 } }
-            set_global_variable = { name = oe_yw_w1 value = 2 } debug_log = "oe_yw: W1 (the Shen faction) dropped"
+            set_global_variable = { name = oe_yw_w1 value = 2 } 
         }
         else_if = {
             limit = { global_var:oe_yw_m >= oe_yw_lo_w1 oe_yw_ok_w1 = yes }
@@ -910,7 +856,7 @@ oe_yw_world = {
         limit = { NOT = { has_global_variable = oe_yw_w2 } }
         if = {
             limit = { global_var:oe_yw_st_2 ?= 2 }
-            set_global_variable = { name = oe_yw_w2 value = 2 } debug_log = "oe_yw: W2 (the princes reassured) dropped"
+            set_global_variable = { name = oe_yw_w2 value = 2 } 
         }
         else_if = {
             limit = { global_var:oe_yw_st_2 ?= 1 global_var:oe_yw_m >= oe_yw_lo_w2 }
@@ -927,7 +873,7 @@ oe_yw_world = {
                     AND = { has_global_variable = oe_yw_yangdi NOT = { global_var:oe_yw_yangdi = 1 } }
                 }
             }
-            set_global_variable = { name = oe_yw_w4 value = 2 } debug_log = "oe_yw: W4 (Yangdi put down) dropped"
+            set_global_variable = { name = oe_yw_w4 value = 2 } 
         }
         else_if = {
             limit = { global_var:oe_yw_m >= 290 oe_yw_ok_w4 = yes }
@@ -938,7 +884,7 @@ oe_yw_world = {
         limit = { NOT = { has_global_variable = oe_yw_w5 } }
         if = {
             limit = { global_var:oe_yw_m > 332 }
-            set_global_variable = { name = oe_yw_w5 value = 2 } debug_log = "oe_yw: W5 (Dali's aid) dropped"
+            set_global_variable = { name = oe_yw_w5 value = 2 } 
         }
         else_if = {
             limit = { global_var:oe_yw_m >= 299 oe_yw_ok_w5 = yes }
@@ -949,7 +895,7 @@ oe_yw_world = {
         limit = { NOT = { has_global_variable = oe_yw_w6 } }
         if = {
             limit = { OR = { global_var:oe_yw_w5 ?= 2 global_var:oe_yw_m > oe_yw_hi_w6 } }
-            set_global_variable = { name = oe_yw_w6 value = 2 } debug_log = "oe_yw: W6 (the governor's death) dropped"
+            set_global_variable = { name = oe_yw_w6 value = 2 } 
         }
         else_if = {
             limit = { global_var:oe_yw_w5 ?= 1 global_var:oe_yw_m >= oe_yw_lo_w6 oe_yw_ok_w6 = yes }
@@ -960,7 +906,7 @@ oe_yw_world = {
         limit = { NOT = { has_global_variable = oe_yw_w7 } }
         if = {
             limit = { global_var:oe_yw_m > 189 }
-            set_global_variable = { name = oe_yw_w7 value = 2 } debug_log = "oe_yw: W7 (the Prince of Bin against the Xifan) dropped"
+            set_global_variable = { name = oe_yw_w7 value = 2 } 
         }
         else_if = {
             limit = { global_var:oe_yw_m >= 183 oe_yw_ok_w7 = yes }
@@ -971,7 +917,7 @@ oe_yw_world = {
         limit = { NOT = { has_global_variable = oe_yw_w8 } }
         if = {
             limit = { global_var:oe_yw_m > 32 }
-            set_global_variable = { name = oe_yw_w8 value = 2 } debug_log = "oe_yw: W8 (the Golden Horde's appanage revenue) dropped"
+            set_global_variable = { name = oe_yw_w8 value = 2 } 
         }
         else_if = {
             limit = { global_var:oe_yw_m >= 21 oe_yw_ok_w8 = yes }
@@ -982,7 +928,7 @@ oe_yw_world = {
         limit = { NOT = { has_global_variable = oe_yw_w9 } }
         if = {
             limit = { OR = { global_var:oe_yw_w6 ?= 2 global_var:oe_yw_m > oe_yw_hi_w9 } }
-            set_global_variable = { name = oe_yw_w9 value = 2 } debug_log = "oe_yw: W9 (Liang and Dali reconciled) dropped"
+            set_global_variable = { name = oe_yw_w9 value = 2 } 
         }
         else_if = {
             limit = { global_var:oe_yw_w6 ?= 1 global_var:oe_yw_m >= oe_yw_lo_w9 oe_yw_ok_w9 = yes }
@@ -1034,7 +980,7 @@ oe_yw_do_liang_fall = {
                 oe_yw_count = yes
                 global_var:oe_yp_yuan = { trigger_event_non_silently = oe_yw.9 }
             }
-            else = { debug_log = "oe_yw: M3 Liang keeps the Northern Yuan calendar (AI, silent)" }
+            else = { }
         }
     }
 }
@@ -1074,14 +1020,12 @@ oe_yw_do_duan_ai = {
                 add_country_modifier = { modifier = oe_yw_duan_petition months = 60 mode = replace }
             }
             oe_yw_duan_op_a = yes
-            debug_log = "oe_yw: M3 AI Dali petitions by Tang and Song precedent"
         }
         25 = {
             c:CDL ?= {
                 add_country_modifier = { modifier = oe_yw_duan_defiant months = 60 mode = replace }
             }
             oe_yw_duan_op_b = yes
-            debug_log = "oe_yw: M3 AI Dali holds Erhai defiantly"
         }
     }
 }
@@ -1092,7 +1036,6 @@ oe_yw_duan_step = {
         if = {
             limit = { global_var:oe_yw_m > 644 }
             set_global_variable = { name = oe_yw_st_10 value = 2 }
-            debug_log = "oe_yw: M3 Dali petition event dropped (past 1390)"
         }
         else_if = {
             limit = { global_var:oe_yw_m >= 453 oe_yw_can_10 = yes }
@@ -1102,7 +1045,6 @@ oe_yw_duan_step = {
                     limit = { c:CDL = { is_ai = no } }
                     set_global_variable = { name = oe_yw_st_10 value = 1 }
                     oe_yw_count = yes
-                    debug_log = "oe_yw: event oe_yw.10 sent to player CDL"
                     c:CDL = { trigger_event_non_silently = oe_yw.10 }
                 }
                 else = { oe_yw_do_duan_ai = yes }
@@ -1137,7 +1079,7 @@ oe_yw_do_bin_west = {
                 oe_yw_count = yes
                 global_var:oe_yp_yuan = { trigger_event_non_silently = oe_yw.11 }
             }
-            else = { debug_log = "oe_yw: M8 Prince of Bin shifts westward to Guasha and Hami (AI, silent)" }
+            else = { }
         }
     }
 }
@@ -1166,7 +1108,6 @@ oe_yw_post_monthly = {
     if = {
         limit = { oe_yw_post_needed = no }
         remove_global_variable = oe_yw_post_on
-        debug_log = "oe_yw: post-fall Yunnan/NW tail closed"
     }
 }
 
@@ -1305,7 +1246,6 @@ oe_yw_on_yuan_fall = {
         oe_yw_do_liang_fall = yes
         oe_yw_do_bin_west = yes
         if = { limit = { oe_yw_post_needed = yes } set_global_variable = oe_yw_post_on }
-        debug_log = "oe_yw: the Yuan fell; the princes' markers are off and their fates recorded (oe_yw_fate_<TAG>)"
     }
 }
 
@@ -1315,7 +1255,6 @@ oe_yw_fire_1 = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.1 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.1 }
 }
 oe_yw_fire_2 = {
@@ -1323,7 +1262,6 @@ oe_yw_fire_2 = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.2 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.2 }
 }
 oe_yw_fire_3 = {
@@ -1331,7 +1269,6 @@ oe_yw_fire_3 = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.3 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.3 }
 }
 oe_yw_fire_4 = {
@@ -1339,7 +1276,6 @@ oe_yw_fire_4 = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.4 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.4 }
 }
 oe_yw_fire_5 = {
@@ -1347,7 +1283,6 @@ oe_yw_fire_5 = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.5 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.5 }
 }
 oe_yw_fire_6 = {
@@ -1355,7 +1290,6 @@ oe_yw_fire_6 = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.6 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.6 }
 }
 oe_yw_fire_7 = {
@@ -1363,19 +1297,18 @@ oe_yw_fire_7 = {
     set_global_variable = { name = oe_yw_ev_m value = global_var:oe_yw_m }
     set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
     oe_yw_count = yes
-    debug_log = "oe_yw: event oe_yw.7 sent to CHI"
     c:CHI ?= { trigger_event_non_silently = oe_yw.7 }
 }
 
 # Any scope. Drops events that can no longer fire.
 oe_yw_ev_lapse = {
-    if = { limit = { oe_yw_lapse_1 = yes } set_global_variable = { name = oe_yw_st_1 value = 2 } debug_log = "oe_yw: event oe_yw.1 dropped" }
-    if = { limit = { oe_yw_lapse_2 = yes } set_global_variable = { name = oe_yw_st_2 value = 2 } debug_log = "oe_yw: event oe_yw.2 dropped" }
-    if = { limit = { oe_yw_lapse_3 = yes } set_global_variable = { name = oe_yw_st_3 value = 2 } debug_log = "oe_yw: event oe_yw.3 dropped" }
-    if = { limit = { oe_yw_lapse_4 = yes } set_global_variable = { name = oe_yw_st_4 value = 2 } debug_log = "oe_yw: event oe_yw.4 dropped" }
-    if = { limit = { oe_yw_lapse_5 = yes } set_global_variable = { name = oe_yw_st_5 value = 2 } debug_log = "oe_yw: event oe_yw.5 dropped" }
-    if = { limit = { oe_yw_lapse_6 = yes } set_global_variable = { name = oe_yw_st_6 value = 2 } debug_log = "oe_yw: event oe_yw.6 dropped" }
-    if = { limit = { oe_yw_lapse_7 = yes } set_global_variable = { name = oe_yw_st_7 value = 2 } debug_log = "oe_yw: event oe_yw.7 dropped" }
+    if = { limit = { oe_yw_lapse_1 = yes } set_global_variable = { name = oe_yw_st_1 value = 2 } }
+    if = { limit = { oe_yw_lapse_2 = yes } set_global_variable = { name = oe_yw_st_2 value = 2 } }
+    if = { limit = { oe_yw_lapse_3 = yes } set_global_variable = { name = oe_yw_st_3 value = 2 } }
+    if = { limit = { oe_yw_lapse_4 = yes } set_global_variable = { name = oe_yw_st_4 value = 2 } }
+    if = { limit = { oe_yw_lapse_5 = yes } set_global_variable = { name = oe_yw_st_5 value = 2 } }
+    if = { limit = { oe_yw_lapse_6 = yes } set_global_variable = { name = oe_yw_st_6 value = 2 } }
+    if = { limit = { oe_yw_lapse_7 = yes } set_global_variable = { name = oe_yw_st_7 value = 2 } }
 }
 # Any scope. Picks at most one event this month (none while another Yuan line has sent CHI an event this month): an event
 # at its window end first, else one roll per open event.
@@ -1417,7 +1350,7 @@ oe_yw_monthly = {
         limit = { NOT = { has_global_variable = oe_yw_init } }
         set_global_variable = oe_yw_init
         if = { limit = { current_date >= 1337.1.1 current_date < 1337.6.1 } oe_yw_setup = yes }
-        else = { debug_log = "oe_yw: not a new 1337 game, the line stays off" }
+        else = { }
     }
     if = {
         limit = { has_global_variable = oe_yw_on }
@@ -1450,7 +1383,6 @@ oe_yw_monthly = {
                     ruler ?= { set_variable = oe_yw_kurultai_done }
                     trigger_event_non_silently = oe_yw.20
                 }
-                debug_log = "oe_yw: unified Shangdu Kurultai oe_yw.20 sent to CHI"
             }
             # v14.5 Princes 2.0: low-shi crisis event oe_yw.21 when oe_y7_shi < 35 and any prince is estranged (<40)
             else_if = {
@@ -1470,7 +1402,6 @@ oe_yw_monthly = {
                 set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yw_m }
                 oe_yw_count = yes
                 c:CHI = { trigger_event_non_silently = oe_yw.21 }
-                debug_log = "oe_yw: low-shi crisis oe_yw.21 sent to CHI"
             }
         }
         if = { limit = { has_global_variable = oe_dbg_n_y1 } set_global_variable = { name = oe_yw_y1n value = global_var:oe_dbg_n_y1 } }
@@ -1657,7 +1588,6 @@ oe_yw_job_liang = {
         oe_yw_name_liang = yes
         if = { limit = { is_ai = yes } add_prestige = prestige_weak_bonus }
     }
-    debug_log = "oe_yw: the Prince of Yunnan is raised to Prince of Liang"
 }
 # Event .7 option a (phase 2): the sum the Yuan paid goes to the Prince of Bin (the gift of notes of 1353); an AI prince still in
 # the line sends a tenth of its manpower to the Yuan (written as oe_yw_ask_aid's manpower).
@@ -1677,7 +1607,6 @@ oe_yw_job_shazhou = {
         }
     }
     if = { limit = { has_global_variable = oe_yw_pot } remove_global_variable = oe_yw_pot }
-    debug_log = "oe_yw: the Shazhou troops go to Sichuan (the sum to the Prince of Bin; a tenth of an AI prince's manpower to the Yuan)"
 }
 
 # ---------------------------------------------------------------- test helpers (dev page buttons; any scope)
@@ -1812,14 +1741,13 @@ oe_yw_test_fire_7 = { if = { limit = { NOT = { has_global_variable = oe_yw_m } }
 # World step W7 now (phase 2; the Prince of Bin must be a member; ignores the window and the AI condition).
 oe_yw_test_w7 = {
     if = { limit = { country_exists = c:YBN c:YBN = { oe_yw_prince_active = yes } } oe_yw_do_w7 = yes }
-    else = { debug_log = "oe_yw TEST: W7 not run, the Prince of Bin is not a member" }
+    else = { }
 }
 
 # Switches the line off and clears it (the next scheduler round finds it initialised and leaves it off).
 oe_yw_test_reset = {
     oe_yw_test_clear = yes
     set_global_variable = oe_yw_init
-    debug_log = "oe_yw TEST: line reset and off"
 }
 # ---- phase 3 tests (page 48)
 # Probe: every member that is the Yuan's vassal becomes a 投下宗王 now; and back.
@@ -1834,7 +1762,6 @@ oe_yw_test_touxia = {
     c:YLU ?= { if = { limit = { oe_yw_prince_active = yes } if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia } } }
     c:YZW ?= { if = { limit = { oe_yw_prince_active = yes } if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia } } }
     c:YBN ?= { if = { limit = { oe_yw_prince_active = yes } if = { limit = { is_subject_type = vassal country_exists = c:CHI is_subject_of = c:CHI } change_subject_type = subject_type:oe_yw_touxia } } }
-    debug_log = "oe_yw TEST: members switched to the 投下宗王 type (see ty<N> in oe_yw.90)"
 }
 oe_yw_test_vassal = {
     c:QAS ?= { if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal } }
@@ -1847,7 +1774,6 @@ oe_yw_test_vassal = {
     c:YLU ?= { if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal } }
     c:YZW ?= { if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal } }
     c:YBN ?= { if = { limit = { is_subject = yes is_subject_type = oe_yw_touxia } change_subject_type = subject_type:vassal } }
-    debug_log = "oe_yw TEST: the princes switched back to vassals"
 }
 # The Prince of Qi's appanage counts as lost (no land moves), then the January check queues event .8; and back.
 oe_yw_test_fief_lose = {
@@ -1871,21 +1797,21 @@ oe_yw_test_fire_8 = {
 oe_yw_test_w6 = {
     if = { limit = { NOT = { has_global_variable = oe_yw_m } } set_global_variable = { name = oe_yw_m value = oe_yw_m_now } }
     if = { limit = { country_exists = c:LNG country_exists = c:CDL c:CDL = { is_subject_of = c:LNG } } oe_yw_do_w6 = yes }
-    else = { debug_log = "oe_yw TEST: W6 not run (Liang or Dali gone, or Dali not Liang's subject)" }
+    else = { }
 }
 oe_yw_test_w9 = {
     if = { limit = { country_exists = c:LNG country_exists = c:CDL c:CDL = { is_subject_of = c:LNG } } oe_yw_do_w9 = yes }
-    else = { debug_log = "oe_yw TEST: W9 not run (Liang or Dali gone, or Dali not Liang's subject)" }
+    else = { }
 }
 oe_yw_test_w8 = {
     if = { limit = { country_exists = c:CHI country_exists = c:GLH } oe_yw_do_w8 = yes }
-    else = { debug_log = "oe_yw TEST: W8 not run (the Yuan or the Golden Horde gone)" }
+    else = { }
 }
 # ---- phase 4 tests (page 48: ywmw10, ywm9, ywm10, ywmbin)
 oe_yw_test_w10 = {
     if = { limit = { NOT = { has_global_variable = oe_yw_m } } set_global_variable = { name = oe_yw_m value = oe_yw_m_now } }
     if = { limit = { country_exists = c:LNG c:LNG = { any_subject = { is_subject_type = tusi } } } oe_yw_do_w10 = yes }
-    else = { debug_log = "oe_yw TEST: W10 not run (Liang gone or has no tusi subject)" }
+    else = { }
 }
 oe_yw_test_m9 = {
     if = { limit = { NOT = { has_global_variable = oe_yw_m } } set_global_variable = { name = oe_yw_m value = oe_yw_m_now } }
@@ -1897,7 +1823,7 @@ oe_yw_test_m9 = {
         set_global_variable = { name = oe_yw_st_9 value = 1 }
         trigger_event_non_silently = oe_yw.9
     }
-    else = { debug_log = "oe_yw TEST: M3 .9 not run (Liang gone)" }
+    else = { }
 }
 oe_yw_test_m10 = {
     if = { limit = { NOT = { has_global_variable = oe_yw_m } } set_global_variable = { name = oe_yw_m value = oe_yw_m_now } }
@@ -1907,7 +1833,7 @@ oe_yw_test_m10 = {
         trigger_event_non_silently = oe_yw.10
     }
     else_if = { limit = { country_exists = c:CDL } oe_yw_do_duan_ai = yes }
-    else = { debug_log = "oe_yw TEST: M3 .10 not run (Dali gone)" }
+    else = { }
 }
 oe_yw_test_bin = {
     if = { limit = { NOT = { has_global_variable = oe_yw_m } } set_global_variable = { name = oe_yw_m value = oe_yw_m_now } }
@@ -1918,7 +1844,7 @@ oe_yw_test_bin = {
         set_global_variable = { name = oe_yw_st_11 value = 1 }
         trigger_event_non_silently = oe_yw.11
     }
-    else = { debug_log = "oe_yw TEST: M8 .11 not run (Prince of Bin gone)" }
+    else = { }
 }
 
 # ---- TEST ONLY: copies every reading of the report event oe_yw.90 onto the current scope ----

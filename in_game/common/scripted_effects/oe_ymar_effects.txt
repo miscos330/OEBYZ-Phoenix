@@ -23,11 +23,9 @@ oe_ymar_setup = {
         limit = { current_date < 1415.1.1 oe_ymar_yuan_ok = yes }
         set_global_variable = oe_ymar_on
         set_global_variable = { name = oe_ymar_done value = 0 } set_global_variable = { name = oe_ymar_ispah value = 0 } set_global_variable = { name = oe_ymar_policy value = 0 } set_global_variable = { name = oe_ymar_wokou value = 0 } set_global_variable = { name = oe_ymar_chen value = 0 } set_global_variable = { name = oe_ymar_tally value = 0 } set_global_variable = { name = oe_ymar_treasure value = 0 } set_global_variable = { name = oe_ymar_wait value = 0 } set_global_variable = { name = oe_ymar_last value = 0 }
-        debug_log = "oe_ymar: the maritime line is armed (active from 1350.1.1 to 1415.1.1)"
     }
     else = {
         set_global_variable = { name = oe_ymar_done value = 8 }
-        debug_log = "oe_ymar: too late or no Mongol Yuan: line stays off (code 8)"
     }
 }
 # Any scope (F6 COLLAPSE_HOOKS interface, also checked monthly). Yuan fell: strip all modifiers and close with code 2.
@@ -41,7 +39,6 @@ oe_ymar_end_check = {
     else_if = {
         limit = { global_var:oe_ymar_done ?= 1 }
         remove_global_variable = oe_ymar_on
-        debug_log = "oe_ymar: maritime arc completed (done = 1; lasting modifiers stay until Yuan falls)"
     }
     else_if = { limit = { current_date >= 1415.1.1 } oe_ymar_close_timeout = yes }
 }
@@ -50,13 +47,11 @@ oe_ymar_finish = {
     oe_ymar_strip = yes
     if = { limit = { has_global_variable = oe_ymar_on } remove_global_variable = oe_ymar_on }
     set_global_variable = { name = oe_ymar_done value = $code$ }
-    debug_log = "oe_ymar: the line ends (code in oe_ymar_done)"
 }
 # Any scope. Reached 1415.1.1 without finishing .8: close schedule cleanly (keep any policy modifiers while Yuan stands).
 oe_ymar_close_timeout = {
     if = { limit = { has_global_variable = oe_ymar_on } remove_global_variable = oe_ymar_on }
     set_global_variable = { name = oe_ymar_done value = 3 }
-    debug_log = "oe_ymar: reached 1415.1.1, line closed (code 3)"
 }
 # Any scope. Removes all country and coastal location modifiers owned by this line.
 oe_ymar_strip = {
@@ -88,7 +83,6 @@ oe_ymar_fire_1 = {
     set_global_variable = { name = oe_ymar_wait value = 0 }
     set_global_variable = { name = oe_ymar_last value = 1 }
     oe_ymar_count = yes
-    debug_log = "oe_ymar: event oe_ymar.1 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ymar.1 } }
 }
 oe_ymar_fire_2 = {
@@ -97,7 +91,6 @@ oe_ymar_fire_2 = {
     set_global_variable = { name = oe_ymar_wait value = 0 }
     set_global_variable = { name = oe_ymar_last value = 2 }
     oe_ymar_count = yes
-    debug_log = "oe_ymar: event oe_ymar.2 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ymar.2 } }
 }
 oe_ymar_fire_3 = {
@@ -106,7 +99,6 @@ oe_ymar_fire_3 = {
     set_global_variable = { name = oe_ymar_wait value = 0 }
     set_global_variable = { name = oe_ymar_last value = 3 }
     oe_ymar_count = yes
-    debug_log = "oe_ymar: event oe_ymar.3 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ymar.3 } }
 }
 oe_ymar_fire_4 = {
@@ -115,7 +107,6 @@ oe_ymar_fire_4 = {
     set_global_variable = { name = oe_ymar_wait value = 0 }
     set_global_variable = { name = oe_ymar_last value = 4 }
     oe_ymar_count = yes
-    debug_log = "oe_ymar: event oe_ymar.4 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ymar.4 } }
 }
 oe_ymar_fire_5 = {
@@ -124,7 +115,6 @@ oe_ymar_fire_5 = {
     set_global_variable = { name = oe_ymar_wait value = 0 }
     set_global_variable = { name = oe_ymar_last value = 5 }
     oe_ymar_count = yes
-    debug_log = "oe_ymar: event oe_ymar.5 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ymar.5 } }
 }
 oe_ymar_fire_6 = {
@@ -133,7 +123,6 @@ oe_ymar_fire_6 = {
     set_global_variable = { name = oe_ymar_wait value = 0 }
     set_global_variable = { name = oe_ymar_last value = 6 }
     oe_ymar_count = yes
-    debug_log = "oe_ymar: event oe_ymar.6 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ymar.6 } }
 }
 oe_ymar_fire_7 = {
@@ -142,7 +131,6 @@ oe_ymar_fire_7 = {
     set_global_variable = { name = oe_ymar_wait value = 0 }
     set_global_variable = { name = oe_ymar_last value = 7 }
     oe_ymar_count = yes
-    debug_log = "oe_ymar: event oe_ymar.7 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ymar.7 } }
 }
 oe_ymar_fire_8 = {
@@ -151,7 +139,6 @@ oe_ymar_fire_8 = {
     set_global_variable = { name = oe_ymar_wait value = 0 }
     set_global_variable = { name = oe_ymar_last value = 8 }
     oe_ymar_count = yes
-    debug_log = "oe_ymar: event oe_ymar.8 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ymar.8 } }
 }
 
@@ -201,7 +188,7 @@ oe_ymar_ev_step = {
     remove_global_variable = oe_ymar_pick
 }
 # Any scope. One debug_log line with readouts.
-oe_ymar_log = { debug_log = "oe_ymar m=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_m')|0] on=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_on')|0] done=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_done')|0] ispah=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_ispah')|0] pol=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_policy')|0] wokou=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_wokou')|0] chen=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_chen')|0] tally=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_tally')|0] treas=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_treas')|0] st=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_st1')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_st2')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_st3')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_st4')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_st5')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_st6')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_st7')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_st8')|0] wait=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_wait')|0] evm=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_evm')|0] last=[GetCountry('CHI').MakeScope.ScriptValue('oe_ymar_rd_last')|0]" }
+oe_ymar_log = { }
 
 # ---- worker jobs (hidden event oe_ymar.20, CHI scope; country var oe_ymar_job). Zero debug_log here (CMDLOG).
 oe_ymar_job_11 = {
@@ -271,14 +258,14 @@ oe_ymar_test_ensure = {
     if = { limit = { NOT = { has_global_variable = oe_ymar_on } } set_global_variable = oe_ymar_on set_global_variable = { name = oe_ymar_done value = 0 } set_global_variable = { name = oe_ymar_ispah value = 0 } set_global_variable = { name = oe_ymar_policy value = 0 } set_global_variable = { name = oe_ymar_wokou value = 0 } set_global_variable = { name = oe_ymar_chen value = 0 } set_global_variable = { name = oe_ymar_tally value = 0 } set_global_variable = { name = oe_ymar_treasure value = 0 } set_global_variable = { name = oe_ymar_wait value = 0 } set_global_variable = { name = oe_ymar_last value = 0 } }
     set_global_variable = { name = oe_ymar_m value = oe_ymar_m_now }
 }
-oe_ymar_test_me_1 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_1 } remove_global_variable = oe_ymar_st_1 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_1 = yes } else = { debug_log = "oe_ymar TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ymar.1 not sent" } }
-oe_ymar_test_me_2 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_2 } remove_global_variable = oe_ymar_st_2 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_2 = yes } else = { debug_log = "oe_ymar TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ymar.2 not sent" } }
-oe_ymar_test_me_3 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_3 } remove_global_variable = oe_ymar_st_3 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_3 = yes } else = { debug_log = "oe_ymar TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ymar.3 not sent" } }
-oe_ymar_test_me_4 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_4 } remove_global_variable = oe_ymar_st_4 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_4 = yes } else = { debug_log = "oe_ymar TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ymar.4 not sent" } }
-oe_ymar_test_me_5 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_5 } remove_global_variable = oe_ymar_st_5 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_5 = yes } else = { debug_log = "oe_ymar TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ymar.5 not sent" } }
-oe_ymar_test_me_6 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_6 } remove_global_variable = oe_ymar_st_6 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_6 = yes } else = { debug_log = "oe_ymar TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ymar.6 not sent" } }
-oe_ymar_test_me_7 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_7 } remove_global_variable = oe_ymar_st_7 } set_global_variable = { name = oe_ymar_t_ev value = 1 } set_global_variable = { name = oe_ymar_policy value = 2 } oe_ymar_fire_7 = yes } else = { debug_log = "oe_ymar TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ymar.7 not sent" } }
-oe_ymar_test_me_8 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_8 } remove_global_variable = oe_ymar_st_8 } set_global_variable = { name = oe_ymar_t_ev value = 1 } set_global_variable = { name = oe_ymar_policy value = 2 } oe_ymar_fire_8 = yes } else = { debug_log = "oe_ymar TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ymar.8 not sent" } }
+oe_ymar_test_me_1 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_1 } remove_global_variable = oe_ymar_st_1 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_1 = yes } else = { } }
+oe_ymar_test_me_2 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_2 } remove_global_variable = oe_ymar_st_2 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_2 = yes } else = { } }
+oe_ymar_test_me_3 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_3 } remove_global_variable = oe_ymar_st_3 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_3 = yes } else = { } }
+oe_ymar_test_me_4 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_4 } remove_global_variable = oe_ymar_st_4 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_4 = yes } else = { } }
+oe_ymar_test_me_5 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_5 } remove_global_variable = oe_ymar_st_5 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_5 = yes } else = { } }
+oe_ymar_test_me_6 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_6 } remove_global_variable = oe_ymar_st_6 } set_global_variable = { name = oe_ymar_t_ev value = 1 } oe_ymar_fire_6 = yes } else = { } }
+oe_ymar_test_me_7 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_7 } remove_global_variable = oe_ymar_st_7 } set_global_variable = { name = oe_ymar_t_ev value = 1 } set_global_variable = { name = oe_ymar_policy value = 2 } oe_ymar_fire_7 = yes } else = { } }
+oe_ymar_test_me_8 = { if = { limit = { tag = CHI is_ai = no } oe_ymar_test_ensure = yes if = { limit = { has_global_variable = oe_ymar_st_8 } remove_global_variable = oe_ymar_st_8 } set_global_variable = { name = oe_ymar_t_ev value = 1 } set_global_variable = { name = oe_ymar_policy value = 2 } oe_ymar_fire_8 = yes } else = { } }
 oe_ymar_test_start = {
     oe_ymar_test_clear = yes
     oe_ymar_setup = yes
@@ -286,7 +273,7 @@ oe_ymar_test_start = {
 }
 oe_ymar_test_month = {
     if = { limit = { has_global_variable = oe_ymar_on } oe_ymar_monthly = yes oe_ymar_log = yes }
-    else = { debug_log = "oe_ymar TEST: the line is not running (press ymarstart first)" }
+    else = { }
 }
 oe_ymar_test_pol = {
     oe_ymar_test_ensure = yes
@@ -332,5 +319,4 @@ oe_ymar_test_clear = {
 }
 oe_ymar_test_clear_log = {
     oe_ymar_test_clear = yes
-    debug_log = "oe_ymar TEST: cleared; the line starts again next month"
 }

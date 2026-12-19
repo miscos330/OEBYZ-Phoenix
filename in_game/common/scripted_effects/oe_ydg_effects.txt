@@ -34,11 +34,9 @@ oe_ydg_setup = {
         set_global_variable = oe_ydg_on
         set_global_variable = { name = oe_ydg_power value = 0 } set_global_variable = { name = oe_ydg_guard value = 1 } set_global_variable = { name = oe_ydg_guard_lock value = 0 } set_global_variable = { name = oe_ydg_c1 value = 0 } set_global_variable = { name = oe_ydg_c2 value = 0 } set_global_variable = { name = oe_ydg_c3 value = 0 } set_global_variable = { name = oe_ydg_c4 value = 0 } set_global_variable = { name = oe_ydg_c4_ok value = -1 } set_global_variable = { name = oe_ydg_resent value = 0 } set_global_variable = { name = oe_ydg_wait value = 0 } set_global_variable = { name = oe_ydg_last value = 0 }
         oe_ydg_guard_sync = yes
-        debug_log = "oe_ydg: the line runs (guard tracking active; donggong opens from 1353.6.1)"
     }
     else = {
         set_global_variable = { name = oe_ydg_end value = 8 }
-        debug_log = "oe_ydg: too late or no Mongol Yuan under Toghon Temur: line stays off (code 8)"
     }
 }
 # Any scope (F6 COLLAPSE_HOOKS interface, also monthly check). Yuan fell: line closes with code 2.
@@ -57,7 +55,6 @@ oe_ydg_finish = {
     oe_ydg_strip = yes
     remove_global_variable = oe_ydg_on
     set_global_variable = { name = oe_ydg_end value = $code$ }
-    debug_log = "oe_ydg: the line ends (code in oe_ydg_end)"
 }
 # Any scope. Removes all modifiers owned by this line from CHI.
 oe_ydg_strip = {
@@ -108,7 +105,6 @@ oe_ydg_do_open = {
     set_global_variable = oe_ydg_opened
     set_global_variable = { name = oe_ydg_open_m value = global_var:oe_ydg_m }
     set_global_variable = { name = oe_ydg_power value = 25 }
-    debug_log = "oe_ydg: Eastern Palace opened (power 25)"
 }
 # Any scope, monthly while M1 is active. Natural drift of oe_ydg_power (0-100).
 oe_ydg_power_step = {
@@ -125,7 +121,6 @@ oe_ydg_w3 = {
     if = { limit = { country_exists = c:CHI } c:CHI = { add_country_modifier = { modifier = oe_ydg_chosgem months = 60 mode = replace } } }
     oe_ydg_add_power = { amount = 10 }
     oe_ydg_y7_court = { amount = -8 }
-    debug_log = "oe_ydg: AI world step W3 (Taiping ousted, Chosgem in power)"
 }
 oe_ydg_fire_1 = {
     set_global_variable = { name = oe_ydg_st_1 value = 1 }
@@ -133,7 +128,6 @@ oe_ydg_fire_1 = {
     set_global_variable = { name = oe_ydg_wait value = 0 }
     set_global_variable = { name = oe_ydg_last value = 1 }
     oe_ydg_count = yes
-    debug_log = "oe_ydg: event oe_ydg.1 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ydg.1 } }
 }
 oe_ydg_fire_2 = {
@@ -142,7 +136,6 @@ oe_ydg_fire_2 = {
     set_global_variable = { name = oe_ydg_wait value = 0 }
     set_global_variable = { name = oe_ydg_last value = 2 }
     oe_ydg_count = yes
-    debug_log = "oe_ydg: event oe_ydg.2 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ydg.2 } }
 }
 oe_ydg_fire_3 = {
@@ -151,7 +144,6 @@ oe_ydg_fire_3 = {
     set_global_variable = { name = oe_ydg_wait value = 0 }
     set_global_variable = { name = oe_ydg_last value = 3 }
     oe_ydg_count = yes
-    debug_log = "oe_ydg: event oe_ydg.3 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ydg.3 } }
 }
 oe_ydg_fire_4 = {
@@ -160,7 +152,6 @@ oe_ydg_fire_4 = {
     set_global_variable = { name = oe_ydg_wait value = 0 }
     set_global_variable = { name = oe_ydg_last value = 4 }
     oe_ydg_count = yes
-    debug_log = "oe_ydg: event oe_ydg.4 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_ydg.4 } }
 }
 
@@ -199,7 +190,7 @@ oe_ydg_ev_step = {
     remove_global_variable = oe_ydg_pick
 }
 # Any scope. One debug_log line with readouts.
-oe_ydg_log = { debug_log = "oe_ydg m=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_m')|0] end=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_end')|0] open=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_opened')|0] pow=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_power')|0] guard=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_guard')|0] glock=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_glock')|0] togon=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_togon')|0] cp=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_cp')|0] gi29=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_gi29')|0] min=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_ministers')|0] shilo=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_shilo')|0] yr2=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_yr2')|0] st=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_st1')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_st2')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_st3')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_st4')|0] c=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_c1')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_c2')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_c3')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_c4')|0] c4ok=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_c4ok')|0] resent=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_resent')|0] mods=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_mods')|0] wait=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_wait')|0] evm=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_evm')|0] last=[GetCountry('CHI').MakeScope.ScriptValue('oe_ydg_rd_last')|0]" }
+oe_ydg_log = { }
 
 # ---- worker jobs (hidden event oe_ydg.20, CHI scope; country var oe_ydg_job). Zero debug_log here (CMDLOG).
 oe_ydg_job_1 = {
@@ -255,10 +246,10 @@ oe_ydg_test_open = {
     set_global_variable = { name = oe_ydg_m value = oe_ydg_m_now }
     if = { limit = { NOT = { has_global_variable = oe_ydg_opened } } oe_ydg_do_open = yes }
 }
-oe_ydg_test_me_1 = { if = { limit = { tag = CHI is_ai = no } oe_ydg_test_open = yes if = { limit = { has_global_variable = oe_ydg_st_1 } remove_global_variable = oe_ydg_st_1 } set_global_variable = { name = oe_ydg_t_ev value = 1 } oe_ydg_fire_1 = yes } else = { debug_log = "oe_ydg TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ydg.1 not sent" } }
-oe_ydg_test_me_2 = { if = { limit = { tag = CHI is_ai = no } oe_ydg_test_open = yes if = { limit = { has_global_variable = oe_ydg_st_2 } remove_global_variable = oe_ydg_st_2 } set_global_variable = { name = oe_ydg_t_ev value = 1 } oe_ydg_fire_2 = yes } else = { debug_log = "oe_ydg TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ydg.2 not sent" } }
-oe_ydg_test_me_3 = { if = { limit = { tag = CHI is_ai = no } oe_ydg_test_open = yes if = { limit = { has_global_variable = oe_ydg_st_3 } remove_global_variable = oe_ydg_st_3 } set_global_variable = { name = oe_ydg_t_ev value = 1 } oe_ydg_fire_3 = yes } else = { debug_log = "oe_ydg TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ydg.3 not sent" } }
-oe_ydg_test_me_4 = { if = { limit = { tag = CHI is_ai = no } oe_ydg_test_open = yes if = { limit = { has_global_variable = oe_ydg_st_4 } remove_global_variable = oe_ydg_st_4 } set_global_variable = { name = oe_ydg_t_ev value = 1 } oe_ydg_fire_4 = yes } else = { debug_log = "oe_ydg TEST: the current player is not the Yuan (switch with tag CHI first); event oe_ydg.4 not sent" } }
+oe_ydg_test_me_1 = { if = { limit = { tag = CHI is_ai = no } oe_ydg_test_open = yes if = { limit = { has_global_variable = oe_ydg_st_1 } remove_global_variable = oe_ydg_st_1 } set_global_variable = { name = oe_ydg_t_ev value = 1 } oe_ydg_fire_1 = yes } else = { } }
+oe_ydg_test_me_2 = { if = { limit = { tag = CHI is_ai = no } oe_ydg_test_open = yes if = { limit = { has_global_variable = oe_ydg_st_2 } remove_global_variable = oe_ydg_st_2 } set_global_variable = { name = oe_ydg_t_ev value = 1 } oe_ydg_fire_2 = yes } else = { } }
+oe_ydg_test_me_3 = { if = { limit = { tag = CHI is_ai = no } oe_ydg_test_open = yes if = { limit = { has_global_variable = oe_ydg_st_3 } remove_global_variable = oe_ydg_st_3 } set_global_variable = { name = oe_ydg_t_ev value = 1 } oe_ydg_fire_3 = yes } else = { } }
+oe_ydg_test_me_4 = { if = { limit = { tag = CHI is_ai = no } oe_ydg_test_open = yes if = { limit = { has_global_variable = oe_ydg_st_4 } remove_global_variable = oe_ydg_st_4 } set_global_variable = { name = oe_ydg_t_ev value = 1 } oe_ydg_fire_4 = yes } else = { } }
 oe_ydg_test_start = {
     oe_ydg_test_clear = yes
     oe_ydg_setup = yes
@@ -266,7 +257,7 @@ oe_ydg_test_start = {
 }
 oe_ydg_test_month = {
     if = { limit = { has_global_variable = oe_ydg_on } oe_ydg_monthly = yes oe_ydg_log = yes }
-    else = { debug_log = "oe_ydg TEST: the line is not running (press ydgstart first)" }
+    else = { }
 }
 oe_ydg_test_pow60 = {
     oe_ydg_test_open = yes
@@ -313,5 +304,4 @@ oe_ydg_test_clear = {
 }
 oe_ydg_test_clear_log = {
     oe_ydg_test_clear = yes
-    debug_log = "oe_ydg TEST: cleared; the line starts again next month"
 }

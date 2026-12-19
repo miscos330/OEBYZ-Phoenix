@@ -11,7 +11,6 @@ oe_lgr_monthly = {
         if = {
             limit = { current_date >= 1450.1.1 }
             set_variable = oe_lgr_off
-            debug_log = "oe_lgr: the line is closed"
         }
         else = {
             # phase 2: the first month the line runs with phase 2 (a new game, or a save from before it) is marked, so
@@ -41,7 +40,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_la1 } var:oe_lgr_m >= 516 }
             if = { limit = { oe_lgr_la1_skip = yes } set_global_variable = { name = oe_lgr_ws_la1 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_la1 value = 2 } }
-            debug_log = "oe_lgr world step la1 missed (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0])"
         }
     }
     # la2 The Company in Achaea (months 529-600, 5% a month, sure in the last)
@@ -52,7 +50,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_la2 } var:oe_lgr_m >= 600 }
             if = { limit = { oe_lgr_la2_skip = yes } set_global_variable = { name = oe_lgr_ws_la2 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_la2 value = 2 } }
-            debug_log = "oe_lgr world step la2 missed (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0])"
         }
     }
     # la3 The Acciaioli in Athens (months 577-617, 4% a month, sure in the last)
@@ -63,7 +60,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_la3 } var:oe_lgr_m >= 617 }
             if = { limit = { oe_lgr_la3_skip = yes } set_global_variable = { name = oe_lgr_ws_la3 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_la3 value = 2 } }
-            debug_log = "oe_lgr world step la3 missed (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0])"
         }
     }
     # la4 Nerio's will (after la3: at once when Nerio no longer rules, else months 693-714, 15% a month, sure from the last)
@@ -72,7 +68,6 @@ oe_lgr_world = {
         if = {
             limit = { oe_lgr_missed_la3 = yes }
             set_global_variable = { name = oe_lgr_ws_la4 value = 2 }
-            debug_log = "oe_lgr world step la4 missed (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0])"
         }
         else_if = { limit = { oe_lgr_la4_ok = yes oe_lgr_nerio_rules = no } oe_lgr_la4_run = yes }
         else_if = { limit = { oe_lgr_la4_ok = yes var:oe_lgr_m >= 693 } random = { chance = oe_lgr_ch_la4 oe_lgr_la4_run = yes } }
@@ -85,7 +80,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep0 } var:oe_lgr_m >= 144 }
             if = { limit = { oe_lgr_ep0_skip = yes } set_global_variable = { name = oe_lgr_ws_ep0 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep0 value = 2 } }
-            debug_log = "oe_lgr world step ep0 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
         }
     }
     # ep1 The Tocco in the isles (months 241-312, 3% a month, sure in the last; caught up once)
@@ -95,8 +89,8 @@ oe_lgr_world = {
         if = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep1 } var:oe_lgr_m >= 312 }
             if = { limit = { has_variable = oe_lgr_p2_new var:oe_lgr_m > 312 oe_lgr_ep1_ok = yes } oe_lgr_ep1_run = yes }
-            else_if = { limit = { oe_lgr_ep1_skip = yes } set_global_variable = { name = oe_lgr_ws_ep1 value = 3 } debug_log = "oe_lgr world step ep1 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])" }
-            else = { set_global_variable = { name = oe_lgr_ws_ep1 value = 2 } debug_log = "oe_lgr world step ep1 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])" }
+            else_if = { limit = { oe_lgr_ep1_skip = yes } set_global_variable = { name = oe_lgr_ws_ep1 value = 3 } }
+            else = { set_global_variable = { name = oe_lgr_ws_ep1 value = 2 } }
         }
     }
     # ep2 Thessaly's emperor (months 229-276, 10% a month, sure in the last)
@@ -107,7 +101,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep2 } var:oe_lgr_m >= 276 }
             if = { limit = { oe_lgr_ep2_skip = yes } set_global_variable = { name = oe_lgr_ws_ep2 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep2 value = 2 } }
-            debug_log = "oe_lgr world step ep2 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
         }
     }
     # ep3 Nikephoros restored (months 231-252, 15% a month, sure from the last; waits for .11 while Nikephoros is at our court)
@@ -118,7 +111,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep3 } var:oe_lgr_m >= 252 }
             if = { limit = { oe_lgr_ep3_skip = yes } set_global_variable = { name = oe_lgr_ws_ep3 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep3 value = 2 } }
-            debug_log = "oe_lgr world step ep3 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
         }
     }
     # ep4 The Achelous (months 257-276, 15% a month, sure in the last)
@@ -129,7 +121,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep4 } var:oe_lgr_m >= 276 }
             if = { limit = { oe_lgr_ep4_skip = yes } set_global_variable = { name = oe_lgr_ws_ep4 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep4 value = 2 } }
-            debug_log = "oe_lgr world step ep4 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
         }
     }
     # ep5 The despot of Ioannina (months 354-372, 10% a month, sure in the last)
@@ -140,7 +131,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep5 } var:oe_lgr_m >= 372 }
             if = { limit = { oe_lgr_ep5_skip = yes } set_global_variable = { name = oe_lgr_ws_ep5 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep5 value = 2 } }
-            debug_log = "oe_lgr world step ep5 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
         }
     }
     # ep6 Thessaly's caesar (months 426-450, 10% a month, sure in the last; caught up once)
@@ -150,8 +140,8 @@ oe_lgr_world = {
         if = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep6 } var:oe_lgr_m >= 450 }
             if = { limit = { has_variable = oe_lgr_p2_new var:oe_lgr_m > 450 oe_lgr_ep6_ok = yes } oe_lgr_ep6_run = yes }
-            else_if = { limit = { oe_lgr_ep6_skip = yes } set_global_variable = { name = oe_lgr_ws_ep6 value = 3 } debug_log = "oe_lgr world step ep6 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])" }
-            else = { set_global_variable = { name = oe_lgr_ws_ep6 value = 2 } debug_log = "oe_lgr world step ep6 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])" }
+            else_if = { limit = { oe_lgr_ep6_skip = yes } set_global_variable = { name = oe_lgr_ws_ep6 value = 3 } }
+            else = { set_global_variable = { name = oe_lgr_ws_ep6 value = 2 } }
         }
     }
     # ep7 Arta changes masters (months 445-462, 15% a month, sure in the last; caught up once)
@@ -161,8 +151,8 @@ oe_lgr_world = {
         if = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep7 } var:oe_lgr_m >= 462 }
             if = { limit = { has_variable = oe_lgr_p2_new var:oe_lgr_m > 462 oe_lgr_ep7_ok = yes } oe_lgr_ep7_run = yes }
-            else_if = { limit = { oe_lgr_ep7_skip = yes } set_global_variable = { name = oe_lgr_ws_ep7 value = 3 } debug_log = "oe_lgr world step ep7 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])" }
-            else = { set_global_variable = { name = oe_lgr_ws_ep7 value = 2 } debug_log = "oe_lgr world step ep7 missed (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])" }
+            else_if = { limit = { oe_lgr_ep7_skip = yes } set_global_variable = { name = oe_lgr_ws_ep7 value = 3 } }
+            else = { set_global_variable = { name = oe_lgr_ws_ep7 value = 2 } }
         }
     }
     # ep8 Ioannina's Florentine (months 578-594, 20% a month, sure in the last; caught up once)
@@ -172,8 +162,8 @@ oe_lgr_world = {
         if = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep8 } var:oe_lgr_m >= 594 }
             if = { limit = { has_variable = oe_lgr_p3_new var:oe_lgr_m > 594 oe_lgr_ep8_ok = yes } oe_lgr_ep8_run = yes }
-            else_if = { limit = { oe_lgr_ep8_skip = yes } set_global_variable = { name = oe_lgr_ws_ep8 value = 3 } debug_log = "oe_lgr world step ep8 missed (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])" }
-            else = { set_global_variable = { name = oe_lgr_ws_ep8 value = 2 } debug_log = "oe_lgr world step ep8 missed (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])" }
+            else_if = { limit = { oe_lgr_ep8_skip = yes } set_global_variable = { name = oe_lgr_ws_ep8 value = 3 } }
+            else = { set_global_variable = { name = oe_lgr_ws_ep8 value = 2 } }
         }
     }
     # ep9 Thessaly falls (months 678-696, 20% a month, sure in the last; result looked at again)
@@ -185,7 +175,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep9 } var:oe_lgr_m >= 696 }
             if = { limit = { oe_lgr_ep9_skip = yes } set_global_variable = { name = oe_lgr_ws_ep9 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep9 value = 2 } }
-            debug_log = "oe_lgr world step ep9 missed (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
         }
     }
     # ep10 Salona opens its gates (months 678-696, 30% a month, sure in the last; from ep9 or month 682; waits for .13; result looked at again)
@@ -197,7 +186,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep10 } var:oe_lgr_m >= 696 }
             if = { limit = { oe_lgr_ep10_skip = yes } set_global_variable = { name = oe_lgr_ws_ep10 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep10 value = 2 } }
-            debug_log = "oe_lgr world step ep10 missed (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
         }
     }
     # ep11 The Tocco in Ioannina (months 890-900, 30% a month, sure in the last; result looked at again)
@@ -209,7 +197,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep11 } var:oe_lgr_m >= 900 }
             if = { limit = { oe_lgr_ep11_skip = yes } set_global_variable = { name = oe_lgr_ws_ep11 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep11 value = 2 } }
-            debug_log = "oe_lgr world step ep11 missed (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
         }
     }
     # ep12 Arta opens its gates (months 954-960, 30% a month, sure in the last; result looked at again)
@@ -221,7 +208,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep12 } var:oe_lgr_m >= 960 }
             if = { limit = { oe_lgr_ep12_skip = yes } set_global_variable = { name = oe_lgr_ws_ep12 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep12 value = 2 } }
-            debug_log = "oe_lgr world step ep12 missed (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
         }
     }
     # ep13 Ioannina opens its gates (months 1122-1128, 30% a month, sure in the last; result looked at again)
@@ -233,7 +219,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep13 } var:oe_lgr_m >= 1128 }
             if = { limit = { oe_lgr_ep13_skip = yes } set_global_variable = { name = oe_lgr_ws_ep13 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep13 value = 2 } }
-            debug_log = "oe_lgr world step ep13 missed (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
         }
     }
     # ep14 Arta falls (months 1347-1356, 30% a month, sure in the last; result looked at again)
@@ -245,7 +230,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_ep14 } var:oe_lgr_m >= 1356 }
             if = { limit = { oe_lgr_ep14_skip = yes } set_global_variable = { name = oe_lgr_ws_ep14 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_ep14 value = 2 } }
-            debug_log = "oe_lgr world step ep14 missed (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
         }
     }
     # la5 The Crispo in Naxos (months 555-564, 20% a month, sure in the last; caught up once)
@@ -255,8 +239,8 @@ oe_lgr_world = {
         if = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_la5 } var:oe_lgr_m >= 564 }
             if = { limit = { has_variable = oe_lgr_p4_new var:oe_lgr_m > 564 oe_lgr_la5_ok = yes } oe_lgr_la5_run = yes }
-            else_if = { limit = { oe_lgr_la5_skip = yes } set_global_variable = { name = oe_lgr_ws_la5 value = 3 } debug_log = "oe_lgr world step la5 missed (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])" }
-            else = { set_global_variable = { name = oe_lgr_ws_la5 value = 2 } debug_log = "oe_lgr world step la5 missed (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])" }
+            else_if = { limit = { oe_lgr_la5_skip = yes } set_global_variable = { name = oe_lgr_ws_la5 value = 3 } }
+            else = { set_global_variable = { name = oe_lgr_ws_la5 value = 2 } }
         }
     }
     # la6 Negroponte to Venice (months 637-648, 20% a month, sure in the last; result looked at again)
@@ -268,7 +252,6 @@ oe_lgr_world = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_la6 } var:oe_lgr_m >= 648 }
             if = { limit = { oe_lgr_la6_skip = yes } set_global_variable = { name = oe_lgr_ws_la6 value = 3 } }
             else = { set_global_variable = { name = oe_lgr_ws_la6 value = 2 } }
-            debug_log = "oe_lgr world step la6 missed (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])"
         }
     }
     # la7 Achaea's new prince (months 709-720, 20% a month, sure in the last; caught up once)
@@ -278,8 +261,8 @@ oe_lgr_world = {
         if = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_la7 } var:oe_lgr_m >= 720 }
             if = { limit = { has_variable = oe_lgr_p4_new var:oe_lgr_m > 720 oe_lgr_la7_ok = yes } oe_lgr_la7_run = yes }
-            else_if = { limit = { oe_lgr_la7_skip = yes } set_global_variable = { name = oe_lgr_ws_la7 value = 3 } debug_log = "oe_lgr world step la7 missed (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])" }
-            else = { set_global_variable = { name = oe_lgr_ws_la7 value = 2 } debug_log = "oe_lgr world step la7 missed (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])" }
+            else_if = { limit = { oe_lgr_la7_skip = yes } set_global_variable = { name = oe_lgr_ws_la7 value = 3 } }
+            else = { set_global_variable = { name = oe_lgr_ws_la7 value = 2 } }
         }
     }
     # la8 Zaccaria buys the title (months 805-816, 20% a month, sure in the last; caught up once)
@@ -289,8 +272,8 @@ oe_lgr_world = {
         if = {
             limit = { NOT = { has_global_variable = oe_lgr_ws_la8 } var:oe_lgr_m >= 816 }
             if = { limit = { has_variable = oe_lgr_p4_new var:oe_lgr_m > 816 oe_lgr_la8_ok = yes } oe_lgr_la8_run = yes }
-            else_if = { limit = { oe_lgr_la8_skip = yes } set_global_variable = { name = oe_lgr_ws_la8 value = 3 } debug_log = "oe_lgr world step la8 missed (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])" }
-            else = { set_global_variable = { name = oe_lgr_ws_la8 value = 2 } debug_log = "oe_lgr world step la8 missed (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])" }
+            else_if = { limit = { oe_lgr_la8_skip = yes } set_global_variable = { name = oe_lgr_ws_la8 value = 3 } }
+            else = { set_global_variable = { name = oe_lgr_ws_la8 value = 2 } }
         }
     }
     # phase 4: .20 a (Athens our client) and D4's oe_lat.12 (read only)
@@ -302,7 +285,6 @@ oe_lgr_world = {
             limit = { oe_lgr_since_hex >= 1 }
             if = { limit = { var:oe_lat_hex ?= 1 } set_global_variable = { name = oe_lgr_athens_client value = 3 } }
             else = { oe_lgr_release_ath = yes }
-            debug_log = "oe_lgr .20: the Hexamilion decided the tie with Athens (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])"
         }
     }
 }
@@ -349,25 +331,21 @@ oe_lgr_events = {
 oe_lgr_la1_run = {
     oe_lgr_la1_do = yes
     set_global_variable = { name = oe_lgr_ws_la1 value = 1 }
-    debug_log = "oe_lgr world step la1 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0])"
 }
 oe_lgr_la2_run = {
     oe_lgr_la2_do = yes
     set_global_variable = { name = oe_lgr_ws_la2 value = 1 }
     set_variable = { name = oe_lgr_nav_m value = var:oe_lgr_m }
-    debug_log = "oe_lgr world step la2 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0])"
 }
 oe_lgr_la3_run = {
     oe_lgr_la3_do = yes
     set_global_variable = { name = oe_lgr_ws_la3 value = 1 }
     set_variable = { name = oe_lgr_ath_m value = var:oe_lgr_m }
-    debug_log = "oe_lgr world step la3 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0])"
 }
 oe_lgr_la4_run = {
     oe_lgr_la4_do = yes
     set_global_variable = { name = oe_lgr_ws_la4 value = 1 }
     set_variable = { name = oe_lgr_will_m value = var:oe_lgr_m }
-    debug_log = "oe_lgr world step la4 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0])"
 }
 
 # BYZ scope. la1 Thebes sacked (1379: a band of the Navarrese Company storms Thebes): looted for 3 years, Livadeia
@@ -413,7 +391,7 @@ oe_lgr_la3_do = {
     }
     oe_lgr_cor_to_ath = yes
     set_global_variable = { name = oe_lgr_athens value = 1 }
-    if = { limit = { oe_lgr_nerio_rules = no } debug_log = "oe_lgr la3: Nerio could not be created or made ruler; the rest of the step ran without the character" }
+    if = { limit = { oe_lgr_nerio_rules = no } }
 }
 # ATH scope. Nerio I Acciaioli, created at runtime (design 3.9; no character is added to the 1337 setup). Engine
 # probe 4 (a character with a named dynasty) passed in game (r19, 2026-11-19). The guard stays: when the first
@@ -498,33 +476,33 @@ oe_lgr_do_job = {
 }
 
 # BYZ scope. One debug_log line with the readouts (test page, observer logs).
-oe_lgr_log = { debug_log = "oe_lgr m=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_m')|0] ws=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0] nav=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_nav')|0] ath=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_ath')|0] will=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_will')|0] thebes=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_thebes')|0] nerio=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_nerio')|0] corinth=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_corinth')|0] st=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st1')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st2')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st3')|0] side=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_side')|0] kin=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_kin')|0] cor=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_cor')|0] since=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_since_nav')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_since_ath')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_since_will')|0] last=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_last')|0]" }
+oe_lgr_log = { }
 
 # ---- test buttons only (DEV_LINES)
 # BYZ scope. Run a world step now: the date is ignored, the AI and the preconditions are still checked.
 oe_lgr_test_la1 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_la1 } debug_log = "oe_lgr test: la1 is already recorded (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_la1 } }
     else_if = { limit = { oe_lgr_la1_ok = yes } oe_lgr_la1_run = yes }
-    else = { debug_log = "oe_lgr test: la1 cannot run now (the owner of Thebes must be an AI Catholic country outside the imperial bloc)" }
+    else = { }
 }
 oe_lgr_test_la2 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_la2 } debug_log = "oe_lgr test: la2 is already recorded (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_la2 } }
     else_if = { limit = { oe_lgr_la2_ok = yes } oe_lgr_la2_run = yes }
-    else = { debug_log = "oe_lgr test: la2 cannot run now (Achaea must exist, AI, Catholic, outside the imperial bloc)" }
+    else = { }
 }
 oe_lgr_test_la3 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_la3 } debug_log = "oe_lgr test: la3 is already recorded (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_la3 } }
     else_if = { limit = { oe_lgr_la3_ok = yes } oe_lgr_la3_run = yes }
-    else = { debug_log = "oe_lgr test: la3 cannot run now (ATH must be AI, Catholic, own Athens, have a ruler who is no Acciaioli and no human overlord)" }
+    else = { }
 }
 oe_lgr_test_la4 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_la4 } debug_log = "oe_lgr test: la4 is already recorded (ws [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_la4 } }
     else_if = { limit = { oe_lgr_la4_ok = yes } oe_lgr_la4_run = yes }
-    else = { debug_log = "oe_lgr test: la4 cannot run now (la3 must have run)" }
+    else = { }
 }
 # BYZ scope. Show .1: the Company enters Achaea first if it can (date ignored); when it cannot, only its result is
 # recorded, for the text.
@@ -534,17 +512,16 @@ oe_lgr_test_1 = {
     if = {
         limit = { NOT = { has_global_variable = oe_lgr_navarrese } }
         set_global_variable = { name = oe_lgr_navarrese value = 1 }
-        debug_log = "oe_lgr test: la2 could not run as a world step; recorded for the text only"
     }
     if = { limit = { oe_lgr_ev_1 = yes } set_variable = { name = oe_lgr_st_1 value = 1 } trigger_event_non_silently = oe_lgr.1 }
-    else = { debug_log = "oe_lgr test: .1 cannot be shown (Achaea is gone)" }
+    else = { }
 }
 # BYZ scope. Show .2: Nerio takes Athens first if that can run (date ignored). The event needs Nerio on the throne.
 oe_lgr_test_2 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
     if = { limit = { NOT = { has_global_variable = oe_lgr_ws_la3 } oe_lgr_la3_ok = yes } oe_lgr_la3_run = yes }
     if = { limit = { oe_lgr_ev_2 = yes } set_variable = { name = oe_lgr_st_2 value = 1 } trigger_event_non_silently = oe_lgr.2 }
-    else = { debug_log = "oe_lgr test: .2 cannot be shown (Nerio must rule an AI Catholic ATH that owns Athens; run la3 first)" }
+    else = { }
 }
 # BYZ scope. Show .3: la3 and la4 run first if they can (dates ignored); when la4 cannot, the will is recorded for
 # the text only. The event needs Corinth in the hands of a Catholic country at peace with us.
@@ -555,15 +532,14 @@ oe_lgr_test_3 = {
     if = {
         limit = { NOT = { has_global_variable = oe_lgr_will } }
         set_global_variable = { name = oe_lgr_will value = 1 }
-        debug_log = "oe_lgr test: la4 could not run as a world step; the will was recorded for the text only"
     }
     if = { limit = { oe_lgr_ev_3 = yes } set_variable = { name = oe_lgr_st_3 value = 1 } trigger_event_non_silently = oe_lgr.3 }
-    else = { debug_log = "oe_lgr test: .3 cannot be shown (Corinth must be held by a Catholic country that is neither our subject nor at war with us)" }
+    else = { }
 }
 # BYZ scope. Only la3's third part: Corinth from Achaea to Athens.
 oe_lgr_test_cor = {
-    if = { limit = { oe_lgr_cor_movable = yes } oe_lgr_cor_to_ath = yes debug_log = "oe_lgr test: Corinth moved to Athens" }
-    else = { debug_log = "oe_lgr test: Corinth cannot move (Achaea must own and control it; Achaea and ATH both AI and not at war with each other)" }
+    if = { limit = { oe_lgr_cor_movable = yes } oe_lgr_cor_to_ath = yes }
+    else = { }
 }
 # BYZ scope. Forget this line's state and the world-step records (what the world steps changed in the world stays:
 # Nerio, the overlordship, Corinth, the modifiers).
@@ -604,42 +580,34 @@ oe_lgr_test_reset = {
 oe_lgr_ep0_run = {
     oe_lgr_ep0_do = yes
     set_global_variable = { name = oe_lgr_ws_ep0 value = 1 }
-    debug_log = "oe_lgr world step ep0 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
 }
 oe_lgr_ep1_run = {
     oe_lgr_ep1_do = yes
     set_global_variable = { name = oe_lgr_ws_ep1 value = 1 }
-    debug_log = "oe_lgr world step ep1 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
 }
 oe_lgr_ep2_run = {
     oe_lgr_ep2_do = yes
     set_global_variable = { name = oe_lgr_ws_ep2 value = 1 }
-    debug_log = "oe_lgr world step ep2 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
 }
 oe_lgr_ep3_run = {
     oe_lgr_ep3_do = yes
     set_global_variable = { name = oe_lgr_ws_ep3 value = 1 }
-    debug_log = "oe_lgr world step ep3 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
 }
 oe_lgr_ep4_run = {
     oe_lgr_ep4_do = yes
     set_global_variable = { name = oe_lgr_ws_ep4 value = 1 }
-    debug_log = "oe_lgr world step ep4 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
 }
 oe_lgr_ep5_run = {
     oe_lgr_ep5_do = yes
     set_global_variable = { name = oe_lgr_ws_ep5 value = 1 }
-    debug_log = "oe_lgr world step ep5 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
 }
 oe_lgr_ep6_run = {
     oe_lgr_ep6_do = yes
     set_global_variable = { name = oe_lgr_ws_ep6 value = 1 }
-    debug_log = "oe_lgr world step ep6 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
 }
 oe_lgr_ep7_run = {
     oe_lgr_ep7_do = yes
     set_global_variable = { name = oe_lgr_ws_ep7 value = 1 }
-    debug_log = "oe_lgr world step ep7 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0])"
 }
 
 # Country scope. A western state built or woken by this line gets, in this order and before its ruler (brief: the
@@ -1060,57 +1028,57 @@ oe_lgr_drop_dsp_t = {
 }
 
 # BYZ scope. One debug_log line with the readouts of phase 2.
-oe_lgr_log2 = { debug_log = "oe_lgr p2 m=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_m')|0] ws2=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0] arta=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_arta')|0] made=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_made')|0] st=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st11')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st12')|0] nik=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_nik')|0] kai=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_kai')|0] last=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_last')|0]" }
+oe_lgr_log2 = { }
 
 # ---- test buttons only (DEV_LINES, prefix lgr2)
 # BYZ scope. Run a world step of phase 2 now: the date is ignored, the AI and the preconditions are still checked.
 oe_lgr_test_ep0 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep0 } debug_log = "oe_lgr test: ep0 is already recorded (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep0 } }
     else_if = { limit = { oe_lgr_ep0_ok = yes } oe_lgr_ep0_run = yes }
-    else = { debug_log = "oe_lgr test: ep0 cannot run now (the empire must be AI; Dušan must rule an AI Serbia at peace with us; we must hold places in theme regions 11 or 12)" }
+    else = { }
 }
 oe_lgr_test_ep1 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep1 } debug_log = "oe_lgr test: ep1 is already recorded (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep1 } }
     else_if = { limit = { oe_lgr_ep1_ok = yes } oe_lgr_ep1_run = yes }
-    else = { debug_log = "oe_lgr test: ep1 cannot run now (Cephalonia must be AI with a ruler who is no Tocco)" }
+    else = { }
 }
 oe_lgr_test_ep2 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep2 } debug_log = "oe_lgr test: ep2 is already recorded (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep2 } }
     else_if = { limit = { oe_lgr_ep2_ok = yes } oe_lgr_ep2_run = yes }
-    else = { debug_log = "oe_lgr test: ep2 cannot run now (Dušan must no longer rule; Serbia AI; Simeon alive in Serbia and not ruler; Serbia holds Trikala or Larissa; Thessaly absent)" }
+    else = { }
 }
 oe_lgr_test_ep3 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep3 } debug_log = "oe_lgr test: ep3 is already recorded (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep3 } }
     else_if = { limit = { oe_lgr_ep3_ok = yes } oe_lgr_ep3_run = yes }
-    else = { debug_log = "oe_lgr test: ep3 cannot run now (Nikephoros alive; Epirus absent; Arta held by an AI Serbia or Thessaly; not waiting for .11; not at a human court)" }
+    else = { }
 }
 oe_lgr_test_ep4 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep4 } debug_log = "oe_lgr test: ep4 is already recorded (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep4 } }
     else_if = { limit = { oe_lgr_ep4_ok = yes } oe_lgr_ep4_run = yes }
-    else = { debug_log = "oe_lgr test: ep4 cannot run now (Nikephoros must rule an AI Epirus)" }
+    else = { }
 }
 oe_lgr_test_ep5 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep5 } debug_log = "oe_lgr test: ep5 is already recorded (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep5 } }
     else_if = { limit = { oe_lgr_ep5_ok = yes } oe_lgr_ep5_run = yes }
-    else = { debug_log = "oe_lgr test: ep5 cannot run now (Ioannina must be held by an AI outside the imperial bloc (not the Ottomans), not its capital; no Ioannina yet)" }
+    else = { }
 }
 oe_lgr_test_ep6 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep6 } debug_log = "oe_lgr test: ep6 is already recorded (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep6 } }
     else_if = { limit = { oe_lgr_ep6_ok = yes } oe_lgr_ep6_run = yes }
-    else = { debug_log = "oe_lgr test: ep6 cannot run now (an AI Thessaly with its emperor (ep2))" }
+    else = { }
 }
 oe_lgr_test_ep7 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep7 } debug_log = "oe_lgr test: ep7 is already recorded (ws2 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws2b')|0] west [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_west')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep7 } }
     else_if = { limit = { oe_lgr_ep7_ok = yes } oe_lgr_ep7_run = yes }
-    else = { debug_log = "oe_lgr test: ep7 cannot run now (an AI Epirus ruled by a Losha)" }
+    else = { }
 }
 # BYZ scope. ep0 for a test as the empire's player: Serbia takes our places in regions 11 and 12 although we are not AI
 # (Dušan need not rule; Serbia must exist, be AI and at peace with us).
@@ -1120,7 +1088,7 @@ oe_lgr_test_ep0f = {
         limit = { NOT = { has_global_variable = oe_lgr_ws_ep0 } country_exists = c:SER c:SER = { is_ai = yes NOT = { is_at_war_with = c:BYZ } } }
         oe_lgr_ep0_run = yes
     }
-    else = { debug_log = "oe_lgr test: ep0 (forced) cannot run (Serbia must be AI and at peace with us; ep0 not recorded yet)" }
+    else = { }
 }
 # BYZ scope. Show .11: Nikephoros is brought to our court first if alive elsewhere (test only). The event needs Arta in
 # the hands of an AI Serbia or Thessaly and no Epirus (run lgr2ep0f first in a 1337 game).
@@ -1128,7 +1096,7 @@ oe_lgr_test_11 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
     if = { limit = { oe_lgr_nik_alive = yes oe_lgr_nik_home = no } character:epi_nikephoros_ii_orsini = { move_country = c:BYZ } }
     if = { limit = { oe_lgr_ev_11 = yes } set_variable = { name = oe_lgr_st_11 value = 1 } trigger_event_non_silently = oe_lgr.11 }
-    else = { debug_log = "oe_lgr test: .11 cannot be shown (Nikephoros alive at our court; Arta held by an AI Serbia or Thessaly; no Epirus; ep3 not recorded)" }
+    else = { }
 }
 # BYZ scope. Show .12: ep2 and ep6 run first if they can (dates ignored). The event needs an independent AI Thessaly
 # with its caesar (oe_lgr_ths 2).
@@ -1137,7 +1105,7 @@ oe_lgr_test_12 = {
     if = { limit = { NOT = { has_global_variable = oe_lgr_ws_ep2 } oe_lgr_ep2_ok = yes } oe_lgr_ep2_run = yes }
     if = { limit = { NOT = { has_global_variable = oe_lgr_ws_ep6 } oe_lgr_ep6_ok = yes } oe_lgr_ep6_run = yes }
     if = { limit = { oe_lgr_ev_12 = yes } set_variable = { name = oe_lgr_st_12 value = 1 } trigger_event_non_silently = oe_lgr.12 }
-    else = { debug_log = "oe_lgr test: .12 cannot be shown (an independent AI Thessaly at peace with us whose caesar came with ep6)" }
+    else = { }
 }
 # BYZ scope. Forget phase 2's state and records (what the steps changed in the world stays).
 oe_lgr_test_reset2 = {
@@ -1182,38 +1150,31 @@ oe_lgr_test_reset2 = {
 oe_lgr_ep8_run = {
     oe_lgr_ep8_do = yes
     set_global_variable = { name = oe_lgr_ws_ep8 value = 1 }
-    debug_log = "oe_lgr world step ep8 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
 }
 oe_lgr_ep9_run = {
     oe_lgr_ep9_do = yes
     set_global_variable = { name = oe_lgr_ws_ep9 value = 1 }
-    debug_log = "oe_lgr world step ep9 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
 }
 oe_lgr_ep10_run = {
     oe_lgr_ep10_do = yes
     set_global_variable = { name = oe_lgr_ws_ep10 value = 1 }
-    debug_log = "oe_lgr world step ep10 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
 }
 oe_lgr_ep11_run = {
     oe_lgr_ep11_do = yes
     set_global_variable = { name = oe_lgr_ws_ep11 value = 1 }
-    debug_log = "oe_lgr world step ep11 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
 }
 oe_lgr_ep12_run = {
     oe_lgr_ep12_do = yes
     set_global_variable = { name = oe_lgr_ws_ep12 value = 1 }
-    debug_log = "oe_lgr world step ep12 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
 }
 oe_lgr_ep13_run = {
     oe_lgr_ep13_do = yes
     set_global_variable = { name = oe_lgr_ws_ep13 value = 1 }
     set_variable = { name = oe_lgr_ioa_m value = var:oe_lgr_m }
-    debug_log = "oe_lgr world step ep13 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
 }
 oe_lgr_ep14_run = {
     oe_lgr_ep14_do = yes
     set_global_variable = { name = oe_lgr_ws_ep14 value = 1 }
-    debug_log = "oe_lgr world step ep14 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0])"
 }
 
 # BYZ scope. ep8 Ioannina's Florentine (1385; the homage to the sultan 1386): Esau Buondelmonti rules Ioannina (the
@@ -1384,51 +1345,51 @@ oe_lgr_make_esau = {
 }
 
 # BYZ scope. One debug_log line with the readouts of phase 3.
-oe_lgr_log3 = { debug_log = "oe_lgr p3 m=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_m')|0] ws3=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0] esau=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_esau')|0] st=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st13')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st14')|0] sal=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_sal')|0] exl=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_exl')|0] tie=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_tie')|0] last=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_last')|0]" }
+oe_lgr_log3 = { }
 
 # ---- test buttons only (DEV_LINES, prefix lg3)
 # BYZ scope. Run a world step of phase 3 now: the date is ignored, the AI and the preconditions are still checked.
 oe_lgr_test_ep8 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep8 } debug_log = "oe_lgr test: ep8 is already recorded (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep8 } }
     else_if = { limit = { oe_lgr_ep8_ok = yes } oe_lgr_ep8_run = yes }
-    else = { debug_log = "oe_lgr test: ep8 cannot run now (Ioannina (ep5) must exist, AI, ruled by a Preljubović)" }
+    else = { }
 }
 oe_lgr_test_ep9 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep9 } debug_log = "oe_lgr test: ep9 is already recorded (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep9 } }
     else_if = { limit = { oe_lgr_ep9_ok = yes } oe_lgr_ep9_run = yes }
-    else = { debug_log = "oe_lgr test: ep9 cannot run now (the Ottomans AI, bordering an AI Thessaly outside the imperial bloc with no human overlord, at peace with it)" }
+    else = { }
 }
 oe_lgr_test_ep10 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep10 } debug_log = "oe_lgr test: ep10 is already recorded (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep10 } }
     else_if = { limit = { oe_lgr_ep10_ok = yes } oe_lgr_ep10_run = yes }
-    else = { debug_log = "oe_lgr test: ep10 cannot run now (the Ottomans AI, at peace with an AI Salona that holds Salona in hand; they border Salona, or Thessaly fell (ep9))" }
+    else = { }
 }
 oe_lgr_test_ep11 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep11 } debug_log = "oe_lgr test: ep11 is already recorded (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep11 } }
     else_if = { limit = { oe_lgr_ep11_ok = yes } oe_lgr_ep11_run = yes }
-    else = { debug_log = "oe_lgr test: ep11 cannot run now (an AI Ioannina that holds Ioannina in hand, no human overlord, at peace with an AI Cephalonia ruled by a Tocco)" }
+    else = { }
 }
 oe_lgr_test_ep12 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep12 } debug_log = "oe_lgr test: ep12 is already recorded (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep12 } }
     else_if = { limit = { oe_lgr_ep12_ok = yes } oe_lgr_ep12_run = yes }
-    else = { debug_log = "oe_lgr test: ep12 cannot run now (ep11 done; an AI Cephalonia ruled by a Tocco, at peace with an AI Epirus that holds Arta, outside the imperial bloc)" }
+    else = { }
 }
 oe_lgr_test_ep13 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep13 } debug_log = "oe_lgr test: ep13 is already recorded (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep13 } }
     else_if = { limit = { oe_lgr_ep13_ok = yes } oe_lgr_ep13_run = yes }
-    else = { debug_log = "oe_lgr test: ep13 cannot run now (the Ottomans AI; Ioannina held in hand by an AI bordering them, at peace, outside the imperial bloc; not its capital unless it holds nothing else)" }
+    else = { }
 }
 oe_lgr_test_ep14 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_ep14 } debug_log = "oe_lgr test: ep14 is already recorded (ws3 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws3b')|0] chk [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk3b')|0] fall [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_fall')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_ep14 } }
     else_if = { limit = { oe_lgr_ep14_ok = yes } oe_lgr_ep14_run = yes }
-    else = { debug_log = "oe_lgr test: ep14 cannot run now (the Ottomans AI; Arta held in hand by an AI bordering them, at peace, outside the imperial bloc; not its capital unless it holds nothing else)" }
+    else = { }
 }
 # BYZ scope. ep13 for a test: Ioannina goes to the Ottomans from any AI owner other than them, where it is not that
 # owner's capital (the border and the peace are not asked; in a 1337 game run lgr2ep0f first).
@@ -1438,20 +1399,20 @@ oe_lgr_test_ep13f = {
         limit = { NOT = { has_global_variable = oe_lgr_ws_ep13 } country_exists = c:TUR location:ioannina = { exists = owner owner = { is_ai = yes NOT = { tag = TUR } } is_capital = no } }
         oe_lgr_ep13_run = yes
     }
-    else = { debug_log = "oe_lgr test: ep13 (forced) cannot run (an AI other than the Ottomans must hold Ioannina, not as its capital; ep13 not recorded yet)" }
+    else = { }
 }
 # BYZ scope. Show .13: it needs an AI Salona that holds Salona (dates and the Ottomans' nearness ignored).
 oe_lgr_test_13 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
     if = { limit = { oe_lgr_ev_13 = yes } set_variable = { name = oe_lgr_st_13 value = 1 } trigger_event_non_silently = oe_lgr.13 }
-    else = { debug_log = "oe_lgr test: .13 cannot be shown (an AI Salona must hold Salona)" }
+    else = { }
 }
 # BYZ scope. Show .14: ep13 runs first if it can (date ignored). The event needs Ioannina in the sultan's hands.
 oe_lgr_test_14 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
     if = { limit = { NOT = { has_global_variable = oe_lgr_ws_ep13 } oe_lgr_ep13_ok = yes } oe_lgr_ep13_run = yes }
     if = { limit = { oe_lgr_ev_14 = yes } set_variable = { name = oe_lgr_st_14 value = 1 } trigger_event_non_silently = oe_lgr.14 }
-    else = { debug_log = "oe_lgr test: .14 cannot be shown (the Ottomans must hold Ioannina; try lg3ep13f first)" }
+    else = { }
 }
 # BYZ scope. Forget phase 3's state and records (what the steps changed in the world stays; oe_lgr_ioa_st and
 # oe_lgr_arta, shared with phase 2, stay too).
@@ -1489,22 +1450,18 @@ oe_lgr_test_reset3 = {
 oe_lgr_la5_run = {
     oe_lgr_la5_do = yes
     set_global_variable = { name = oe_lgr_ws_la5 value = 1 }
-    debug_log = "oe_lgr world step la5 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])"
 }
 oe_lgr_la6_run = {
     oe_lgr_la6_do = yes
     set_global_variable = { name = oe_lgr_ws_la6 value = 1 }
-    debug_log = "oe_lgr world step la6 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])"
 }
 oe_lgr_la7_run = {
     oe_lgr_la7_do = yes
     set_global_variable = { name = oe_lgr_ws_la7 value = 1 }
-    debug_log = "oe_lgr world step la7 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])"
 }
 oe_lgr_la8_run = {
     oe_lgr_la8_do = yes
     set_global_variable = { name = oe_lgr_ws_la8 value = 1 }
-    debug_log = "oe_lgr world step la8 done in month [GetCountry('BYZ').MakeScope.GetVariable('oe_lgr_m').GetValue|0] (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])"
 }
 
 # BYZ scope. la5 the Crispo in Naxos (1383): Francesco Crispo rules Naxos; Naxos leans on Venice. Read back: the ruler
@@ -1683,33 +1640,33 @@ oe_lgr_check_ath20 = {
 }
 
 # BYZ scope. One debug_log line with the readouts of phase 4.
-oe_lgr_log4 = { debug_log = "oe_lgr p4 m=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_m')|0] ws4=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0] made4=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_made4')|0] st=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st4')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_st20')|0] vicar=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_vic')|0] land=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_vland')|0] achtie=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_achtie')|0] thebes=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_th20')|0] last=[GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_v_last')|0]" }
+oe_lgr_log4 = { }
 
 # ---- test buttons only (DEV_LINES, prefix lg4)
 # BYZ scope. Run a world step of phase 4 now: the date is ignored, the AI and the preconditions are still checked.
 oe_lgr_test_la5 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_la5 } debug_log = "oe_lgr test: la5 is already recorded (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_la5 } }
     else_if = { limit = { oe_lgr_la5_ok = yes } oe_lgr_la5_run = yes }
-    else = { debug_log = "oe_lgr test: la5 cannot run now (Naxos must be AI with a ruler who is no Crispo)" }
+    else = { }
 }
 oe_lgr_test_la6 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_la6 } debug_log = "oe_lgr test: la6 is already recorded (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_la6 } }
     else_if = { limit = { oe_lgr_la6_ok = yes } oe_lgr_la6_run = yes }
-    else = { debug_log = "oe_lgr test: la6 cannot run now (Negroponte independent, AI, outside the imperial bloc, at peace with an AI Venice)" }
+    else = { }
 }
 oe_lgr_test_la7 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_la7 } debug_log = "oe_lgr test: la7 is already recorded (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_la7 } }
     else_if = { limit = { oe_lgr_la7_ok = yes } oe_lgr_la7_run = yes }
-    else = { debug_log = "oe_lgr test: la7 cannot run now (the Company must be in Achaea (la2, or lgrla2 / lg4e4 first); Achaea AI, its ruler not yet Pedro)" }
+    else = { }
 }
 oe_lgr_test_la8 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
-    if = { limit = { has_global_variable = oe_lgr_ws_la8 } debug_log = "oe_lgr test: la8 is already recorded (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0]); reset first" }
+    if = { limit = { has_global_variable = oe_lgr_ws_la8 } }
     else_if = { limit = { oe_lgr_la8_ok = yes } oe_lgr_la8_run = yes }
-    else = { debug_log = "oe_lgr test: la8 cannot run now (la7 must have made Pedro prince (lg4la7 first); Achaea AI, its ruler no Zaccaria)" }
+    else = { }
 }
 # BYZ scope. Show .4: the Company enters Achaea first if it can (date ignored); when it cannot, only its result is
 # recorded, for the text.
@@ -1719,21 +1676,20 @@ oe_lgr_test_4 = {
     if = {
         limit = { NOT = { has_global_variable = oe_lgr_navarrese } }
         set_global_variable = { name = oe_lgr_navarrese value = 1 }
-        debug_log = "oe_lgr test: la2 could not run as a world step; recorded for the text only"
     }
     if = { limit = { oe_lgr_ev_4 = yes } set_variable = { name = oe_lgr_st_4 value = 1 } trigger_event_non_silently = oe_lgr.4 }
-    else = { debug_log = "oe_lgr test: .4 cannot be shown (Achaea must exist, AI, at peace with us)" }
+    else = { }
 }
 # BYZ scope. Show .20: it needs a Latin lord of Athens (Corinth and the despotate are not asked here).
 oe_lgr_test_20 = {
     set_variable = { name = oe_lgr_m value = oe_ml_month_now }
     if = { limit = { oe_lgr_ev_20 = yes } set_variable = { name = oe_lgr_st_20 value = 1 } trigger_event_non_silently = oe_lgr.20 }
-    else = { debug_log = "oe_lgr test: .20 cannot be shown (Athens must be held by an AI Catholic ATH, or an Argos that took Athens)" }
+    else = { }
 }
 # BYZ scope. Undo .20 a's tie with Athens as if the Hexamilion had been lost.
 oe_lgr_test_rel = {
-    if = { limit = { has_global_variable = oe_lgr_athens_client global_var:oe_lgr_athens_client = 1 } oe_lgr_release_ath = yes debug_log = "oe_lgr test: the tie with Athens undone (ws4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_ws4')|0] chk4 [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_chk4')|0] late [GetCountry('BYZ').MakeScope.ScriptValue('oe_lgr_rd_late')|0])" }
-    else = { debug_log = "oe_lgr test: no tie with Athens to undo (lg4e20 first, option a)" }
+    if = { limit = { has_global_variable = oe_lgr_athens_client global_var:oe_lgr_athens_client = 1 } oe_lgr_release_ath = yes }
+    else = { }
 }
 # BYZ scope. Forget phase 4's state and records (what the steps changed in the world stays).
 oe_lgr_test_reset4 = {

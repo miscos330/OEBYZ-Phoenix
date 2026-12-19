@@ -53,7 +53,6 @@ oe_bey_book = {
         limit = { NOT = { has_variable = oe_bey_umur_dead } NOT = { character:ayd_umur ?= { is_alive = yes } } }
         set_variable = oe_bey_umur_dead
         set_variable = { name = oe_bey_umur_m value = 0 }
-        debug_log = "oe_bey: Umur is dead (W-1 [GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_world_a')|0])"
     }
     else_if = { limit = { has_variable = oe_bey_umur_m } change_variable = { name = oe_bey_umur_m add = 1 } }
     # The strong route ended the contest of the Roman world: the Ottoman part of this line is void (decision 3).
@@ -78,7 +77,6 @@ oe_bey_book = {
     if = {
         limit = { NOT = { has_variable = oe_bey_cap_m } oe_bey_cap_seen = yes }
         set_variable = { name = oe_bey_cap_m value = 0 }
-        debug_log = "oe_bey: Timur holds the sultan; W-9a may run"
     }
     else_if = { limit = { has_variable = oe_bey_cap_m } change_variable = { name = oe_bey_cap_m add = 1 } }
     # Phase 2. Months since W-9a released the emirates (it sets 0 in its own month): .6 comes within 6.
@@ -169,7 +167,6 @@ oe_bey_w1_do = {
 	if = {
 		limit = { exists = character:ayd_umur }
 	    kill_character = { target = character:ayd_umur reason = siege location = location:smyrna }
-	    debug_log = "oe_bey W-1: Umur falls before the harbour castle of Smyrna"
 	}
 }
 # BYZ scope. W-2: Khidr's peace with the Latins (August 1348): half the port dues to the Latins, the fleet laid up.
@@ -178,19 +175,16 @@ oe_bey_w2_do = {
     c:VEN ?= { if = { limit = { is_ai = yes } add_opinion = { modifier = oe_bey_bw_latin_peace target = c:AYD } } }
     c:KNI ?= { if = { limit = { is_ai = yes } add_opinion = { modifier = oe_bey_bw_latin_peace target = c:AYD } } }
     c:CYP ?= { if = { limit = { is_ai = yes } add_opinion = { modifier = oe_bey_bw_latin_peace target = c:AYD } } }
-    debug_log = "oe_bey W-2: Khidr's peace with the Latins"
 }
 # BYZ scope. W-3: Menteshe's new treaty with Venice (Crete); Venetian merchants back at Balat (1337).
 oe_bey_w3_do = {
     location:balat = { add_location_modifier = { modifier = oe_bey_balat_trade years = 10 mode = replace } }
     c:MEN = { add_opinion = { modifier = oe_bey_bw_balat target = c:VEN } }
     c:VEN = { add_opinion = { modifier = oe_bey_bw_balat target = c:MEN } }
-    debug_log = "oe_bey W-3: the Venetians at Balat"
 }
 # BYZ scope. W-4: Germiyan takes in its vassal Sahib Ata (1341), a peaceful transfer.
 oe_bey_w4_do = {
     c:GRM = { annex_country = { country = c:SHP reason = Diplomatic transfer = yes } }
-    debug_log = "oe_bey W-4: Sahib Ata joins Germiyan"
 }
 # ---- phase 2
 # BYZ scope. W-5: the dowry of Germiyan (1381): of Kütahya, Simav, Emet and Tavşanlı, those Germiyan holds pass to the
@@ -213,7 +207,6 @@ oe_bey_w5_do = {
     location:tavsanli = { if = { limit = { owner ?= c:GRM } change_location_owner = c:TUR } }
     c:GRM = { add_opinion = { modifier = oe_bey_bw_dowry target = c:TUR } }
     c:TUR = { add_opinion = { modifier = oe_bey_bw_dowry target = c:GRM } }
-    debug_log = "oe_bey W-5: the dowry of Germiyan"
 }
 # Country scope (an emirate). It becomes the sultan's vassal: not annexed, so Timur can set it free again (W-9a).
 oe_bey_submit = {
@@ -227,12 +220,10 @@ oe_bey_w6_do = {
     if = { limit = { country_exists = c:SRU c:SRU = { oe_bey_sub_go = yes } } c:SRU = { oe_bey_submit = yes } }
     if = { limit = { country_exists = c:MEN c:MEN = { oe_bey_sub_go = yes } } c:MEN = { oe_bey_submit = yes } }
     if = { limit = { country_exists = c:GRM c:GRM = { oe_bey_sub_go = yes } } c:GRM = { oe_bey_submit = yes } }
-    debug_log = "oe_bey W-6: the sultan's eastern campaign"
 }
 # BYZ scope. W-7: Kastamonu (1391).
 oe_bey_w7_do = {
     if = { limit = { country_exists = c:CND c:CND = { oe_bey_sub_go = yes } } c:CND = { oe_bey_submit = yes } }
-    debug_log = "oe_bey W-7: Kastamonu submits"
 }
 # BYZ scope. W-8: Akçay (1397 or 1398): Karaman. If the empire paid Karaman in .5 a, the sultan remembers it.
 oe_bey_w8_do = {
@@ -246,7 +237,6 @@ oe_bey_w8_do = {
         }
         c:TUR = { add_opinion = { modifier = oe_bey_b_kar_plot target = c:BYZ } }
     }
-    debug_log = "oe_bey W-8: Karaman after Akcay"
 }
 # BYZ scope. W-9a: Timur's grace (1402). Each of the six emirates that is an AI vassal of the Ottomans is released, with
 # a ten-year truce both ways; oe_bey_back = 1 on it, the count in the global oe_bey_restored_n. Timur's own vassals are
@@ -290,7 +280,6 @@ oe_bey_w9_do = {
         change_global_variable = { name = oe_bey_restored_n add = 1 }
     }
     set_variable = { name = oe_bey_grace_m value = 0 }
-    debug_log = "oe_bey W-9a: Timur's grace, emirates released [GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_restored')|0]"
 }
 # ---- phase 3
 # BYZ scope. W-9b: the emirates rebuilt (1402). Each of the six that is gone, with at least 3 of its 1337 home
@@ -314,7 +303,6 @@ oe_bey_w9b_do = {
     if = { limit = { country_exists = c:GRM c:GRM = { is_ai = yes has_variable = oe_bey_back } } oe_bey_give_grm = yes }
     if = { limit = { country_exists = c:KAR c:KAR = { is_ai = yes has_variable = oe_bey_back } } oe_bey_give_kar = yes }
     if = { limit = { country_exists = c:CND c:CND = { is_ai = yes has_variable = oe_bey_back } } oe_bey_give_cnd = yes }
-    debug_log = "oe_bey W-9b: rebuilt [GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_rebuilt')|0] (a digit for each emirate: 1 ok, 2 3 failed), home places handed back [GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_home')|0], restored in all [GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_restored')|0]"
 }
 # BYZ scope. One more emirate stands again through W-9b: it counts as restored, W-9 is done for .6 (which needs
 # oe_bey_w9 = 1 and counts its months from W-9a, or from here when W-9a released nobody).
@@ -367,16 +355,13 @@ oe_bey_rebuild_ayd = {
             }
             oe_bey_count_rebuilt = yes
             change_global_variable = { name = oe_bey_rebuilt add = 1 }
-            debug_log = "oe_bey W-9b: AYD rebuilt from its cores"
         }
         else_if = {
             limit = { country_exists = c:AYD }
             change_global_variable = { name = oe_bey_rebuilt add = 3 }
-            debug_log = "oe_bey W-9b FAILED: AYD was built with fewer than 2 places; not counted as restored"
         }
         else = {
             change_global_variable = { name = oe_bey_rebuilt add = 2 }
-            debug_log = "oe_bey W-9b FAILED: the build left no AYD; not counted as restored"
         }
     }
 }
@@ -420,16 +405,13 @@ oe_bey_rebuild_sru = {
             }
             oe_bey_count_rebuilt = yes
             change_global_variable = { name = oe_bey_rebuilt add = 10 }
-            debug_log = "oe_bey W-9b: SRU rebuilt from its cores"
         }
         else_if = {
             limit = { country_exists = c:SRU }
             change_global_variable = { name = oe_bey_rebuilt add = 30 }
-            debug_log = "oe_bey W-9b FAILED: SRU was built with fewer than 2 places; not counted as restored"
         }
         else = {
             change_global_variable = { name = oe_bey_rebuilt add = 20 }
-            debug_log = "oe_bey W-9b FAILED: the build left no SRU; not counted as restored"
         }
     }
 }
@@ -479,16 +461,13 @@ oe_bey_rebuild_men = {
             }
             oe_bey_count_rebuilt = yes
             change_global_variable = { name = oe_bey_rebuilt add = 100 }
-            debug_log = "oe_bey W-9b: MEN rebuilt from its cores"
         }
         else_if = {
             limit = { country_exists = c:MEN }
             change_global_variable = { name = oe_bey_rebuilt add = 300 }
-            debug_log = "oe_bey W-9b FAILED: MEN was built with fewer than 2 places; not counted as restored"
         }
         else = {
             change_global_variable = { name = oe_bey_rebuilt add = 200 }
-            debug_log = "oe_bey W-9b FAILED: the build left no MEN; not counted as restored"
         }
     }
 }
@@ -554,16 +533,13 @@ oe_bey_rebuild_grm = {
             }
             oe_bey_count_rebuilt = yes
             change_global_variable = { name = oe_bey_rebuilt add = 1000 }
-            debug_log = "oe_bey W-9b: GRM rebuilt from its cores"
         }
         else_if = {
             limit = { country_exists = c:GRM }
             change_global_variable = { name = oe_bey_rebuilt add = 3000 }
-            debug_log = "oe_bey W-9b FAILED: GRM was built with fewer than 2 places; not counted as restored"
         }
         else = {
             change_global_variable = { name = oe_bey_rebuilt add = 2000 }
-            debug_log = "oe_bey W-9b FAILED: the build left no GRM; not counted as restored"
         }
     }
 }
@@ -661,16 +637,13 @@ oe_bey_rebuild_kar = {
             }
             oe_bey_count_rebuilt = yes
             change_global_variable = { name = oe_bey_rebuilt add = 10000 }
-            debug_log = "oe_bey W-9b: KAR rebuilt from its cores"
         }
         else_if = {
             limit = { country_exists = c:KAR }
             change_global_variable = { name = oe_bey_rebuilt add = 30000 }
-            debug_log = "oe_bey W-9b FAILED: KAR was built with fewer than 2 places; not counted as restored"
         }
         else = {
             change_global_variable = { name = oe_bey_rebuilt add = 20000 }
-            debug_log = "oe_bey W-9b FAILED: the build left no KAR; not counted as restored"
         }
     }
 }
@@ -739,16 +712,13 @@ oe_bey_rebuild_cnd = {
             }
             oe_bey_count_rebuilt = yes
             change_global_variable = { name = oe_bey_rebuilt add = 100000 }
-            debug_log = "oe_bey W-9b: CND rebuilt from its cores"
         }
         else_if = {
             limit = { country_exists = c:CND }
             change_global_variable = { name = oe_bey_rebuilt add = 300000 }
-            debug_log = "oe_bey W-9b FAILED: CND was built with fewer than 2 places; not counted as restored"
         }
         else = {
             change_global_variable = { name = oe_bey_rebuilt add = 200000 }
-            debug_log = "oe_bey W-9b FAILED: the build left no CND; not counted as restored"
         }
     }
 }
@@ -867,7 +837,6 @@ oe_bey_give_cnd = {
 # BYZ scope. W-10: Yakub's will (1429): Germiyan passes to the Ottomans in peace.
 oe_bey_w10_do = {
     c:TUR = { annex_country = { country = c:GRM reason = Diplomatic transfer = yes } }
-    debug_log = "oe_bey W-10: Germiyan is left to the sultan"
 }
 # BYZ scope. .7 a / .7 b: Karaman strikes while the West marches (H31). Ankara, and with the compact brokered Kütahya
 # too, are looted where an AI Ottoman state holds them.
@@ -877,7 +846,6 @@ oe_bey_strike = {
         location:ankara = { if = { limit = { owner ?= c:TUR } add_location_modifier = { modifier = looted years = 3 mode = replace } } }
         if = { limit = { global_var:oe_bey_kar_1443 = 2 } location:kutahya = { if = { limit = { owner ?= c:TUR } add_location_modifier = { modifier = looted years = 3 mode = replace } } } }
     }
-    debug_log = "oe_bey .7: Karaman strikes at the sultan's back"
 }
 
 # BYZ scope. Pay / gain $months$ months of trade and tax income.
@@ -904,7 +872,6 @@ oe_bey_do_job = {
         if = {
             limit = { country_exists = c:TUR location:alasehir = { has_owner = yes owner ?= { OR = { this = c:BYZ is_subject_of = c:BYZ } } } }
             location:alasehir = { change_location_owner = c:TUR }
-            debug_log = "oe_bey .4 a: Philadelphia handed to the Ottomans"
         }
     }
     else_if = { limit = { var:oe_bey_do ?= 4 } oe_bey_befriend = yes }
@@ -946,7 +913,6 @@ oe_bey_raid = {
             add_opinion = { modifier = oe_bey_b_raided target = c:BYZ }
         }
     }
-    debug_log = "oe_bey .1 a: sailed with Umur into the Black Sea"
 }
 # BYZ scope. .3 a: the empire's places in the Dardanelles province gain the watch on the Hellespont for 20 years.
 oe_bey_watch = {
@@ -959,37 +925,37 @@ oe_bey_watch = {
 }
 
 # BYZ scope. One debug_log line with the readouts (test page, observer logs).
-oe_bey_log = { debug_log = "oe_bey cw=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_counterweight')|0] sea=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_blacksea')|0] umur=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_umur')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_umur_m')|0] strait=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_strait')|0] phil=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_phil')|0] kar=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_kar')|0] cap=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_cap_m')|0] back=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_restored')|0] grace=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_grace')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_grace_m')|0] done=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_done')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_done7')|0] world=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_world_a')|0]/[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_world_b')|0] rebuilt=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_rebuilt')|0] home=[GetCountry('BYZ').MakeScope.ScriptValue('oe_bey_rd_home')|0]" }
+oe_bey_log = { }
 
 # ---- test buttons only (DEV_LINES)
 # BYZ scope. Run world step W-n now, ignoring its window and premise (only the countries must be in place and AI).
 oe_bey_test_w1 = {
     if = { limit = { oe_bey_w1_who = yes } oe_bey_w1_do = yes set_global_variable = { name = oe_bey_w1 value = 1 } }
-    else = { debug_log = "oe_bey test W-1: the countries are not in place or not AI" }
+    else = { }
 }
 oe_bey_test_w2 = {
     if = { limit = { oe_bey_w2_who = yes } oe_bey_w2_do = yes set_global_variable = { name = oe_bey_w2 value = 1 } }
-    else = { debug_log = "oe_bey test W-2: the countries are not in place or not AI" }
+    else = { }
 }
 oe_bey_test_w3 = {
     if = { limit = { oe_bey_w3_who = yes } oe_bey_w3_do = yes set_global_variable = { name = oe_bey_w3 value = 1 } }
-    else = { debug_log = "oe_bey test W-3: the countries are not in place or not AI" }
+    else = { }
 }
 oe_bey_test_w4 = {
     if = { limit = { oe_bey_w4_who = yes } oe_bey_w4_do = yes set_global_variable = { name = oe_bey_w4 value = 1 } }
-    else = { debug_log = "oe_bey test W-4: the countries are not in place or not AI" }
+    else = { }
 }
 oe_bey_test_w5 = {
     if = { limit = { oe_bey_w5_who = yes } oe_bey_w5_do = yes set_global_variable = { name = oe_bey_w5 value = 1 } }
-    else = { debug_log = "oe_bey test W-5: the countries are not in place or not AI" }
+    else = { }
 }
 oe_bey_test_w9 = {
     if = { limit = { oe_bey_w9_who = yes } oe_bey_w9_do = yes set_global_variable = { name = oe_bey_w9 value = 1 } }
-    else = { debug_log = "oe_bey test W-9: the countries are not in place or not AI" }
+    else = { }
 }
 oe_bey_test_w10 = {
     if = { limit = { oe_bey_w10_who = yes } oe_bey_w10_do = yes set_global_variable = { name = oe_bey_w10 value = 1 } }
-    else = { debug_log = "oe_bey test W-10: the countries are not in place or not AI" }
+    else = { }
 }
 # The same for W-6 to W-8, which also set aside the rule of submission (army, border, alliance) while they run.
 oe_bey_test_w6 = {
@@ -1000,7 +966,7 @@ oe_bey_test_w6 = {
         remove_variable = oe_bey_dev_force
         set_global_variable = { name = oe_bey_w6 value = 1 }
     }
-    else = { debug_log = "oe_bey test W-6: the countries are not in place or not AI" }
+    else = { }
 }
 oe_bey_test_w7 = {
     if = {
@@ -1010,7 +976,7 @@ oe_bey_test_w7 = {
         remove_variable = oe_bey_dev_force
         set_global_variable = { name = oe_bey_w7 value = 1 }
     }
-    else = { debug_log = "oe_bey test W-7: the countries are not in place or not AI" }
+    else = { }
 }
 oe_bey_test_w8 = {
     if = {
@@ -1020,7 +986,7 @@ oe_bey_test_w8 = {
         remove_variable = oe_bey_dev_force
         set_global_variable = { name = oe_bey_w8 value = 1 }
     }
-    else = { debug_log = "oe_bey test W-8: the countries are not in place or not AI" }
+    else = { }
 }
 # BYZ scope. Take Timur to hold the sultan, at any date: the next monthly check starts the capture's months and W-9a.
 oe_bey_test_free = { set_variable = oe_bey_dev_captured }
@@ -1080,7 +1046,7 @@ oe_bey_test_reset = {
 # BYZ scope. Run W-9b now, ignoring the capture and its months: rebuild what is gone, hand back what is held.
 oe_bey_test_w9b = {
     if = { limit = { oe_bey_w9b_who = yes } oe_bey_w9b_do = yes set_global_variable = { name = oe_bey_w9b value = 1 } }
-    else = { debug_log = "oe_bey test W-9b: nothing to rebuild or hand back (an emirate must be gone with 3 home places in AI Ottoman or Timurid hands, or restored with one)" }
+    else = { }
 }
 # BYZ scope. Give W-9b something to rebuild: the Ottomans take Saruhan in peace (both AI). Not part of the line.
 oe_bey_test_annex = {
@@ -1088,5 +1054,5 @@ oe_bey_test_annex = {
         limit = { country_exists = c:TUR c:TUR = { is_ai = yes } country_exists = c:SRU c:SRU = { is_ai = yes } }
         c:TUR = { annex_country = { country = c:SRU reason = Diplomatic transfer = yes } }
     }
-    else = { debug_log = "oe_bey test: the Ottomans or Saruhan are not in place or not AI" }
+    else = { }
 }

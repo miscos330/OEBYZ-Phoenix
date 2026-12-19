@@ -22,7 +22,13 @@ Byte-identical copies of version 1.2.3 (SHA-256):
 
 - `in_game/common/customizable_localization/lde_history_entries.txt` (upstream SHA-256 `8078b8b16c82e9101305446490aca7a6ff6d838709ba37a750c59f0f4e45486f`):
   added `exists = dynasty:<id>` and `?=` null-safe guards on dynasty comparisons so non-1337 Chronicles bookmarks do not log missing-dynasty errors;
-  all other entries and texts are unchanged from version 1.2.3.
+  since v139.9 each country entry checks `tag = <TAG>` instead of `exists = c:<TAG>` (the `this = c:<TAG>` check is kept);
+  since v140.0 each of the 2,448 country entries also requires `current_year >= 1337 current_year < 1444`, so the Descriptions Expanded
+  country texts are shown only from 1337 to 1443 and the other starts show Phoenix's own era texts or its per-start fallback;
+  the culture and dynasty entries have no other change, and all description texts are unchanged from version 1.2.3.
+- `in_game/common/customizable_localization/oe_lde_hover_merged.txt` (since v139.9; Chronicles ships its own copy): the country and
+  culture history hovers read one merged selector each, built in tier order from the selectors of the history tooltip
+  described below; it repeats the Descriptions Expanded entries with the same triggers and texts.
 - `in_game/localization/english/lde_history_entries_l_english.yml` (upstream SHA-256 `71f7df07dfeb0baede6419852cf1271b47d557dc4c4400f04b290d7d077e4d4b`):
   removed one stray CJK string in `lde_dyn_takou_dynasty` so the English localization file contains zero CJK characters;
   all other lines are unchanged from version 1.2.3.

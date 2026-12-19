@@ -36,11 +36,10 @@ oe_yk_setup = {
         set_global_variable = { name = oe_yk_phase value = 1 } set_global_variable = { name = oe_yk_stance value = 2 } set_global_variable = { name = oe_yk_brides value = 0 } set_global_variable = { name = oe_yk_n1 value = 0 } set_global_variable = { name = oe_yk_n4 value = 0 } set_global_variable = { name = oe_yk_n9 value = 0 } set_global_variable = { name = oe_yk_req value = 0 } set_global_variable = { name = oe_yk_ask value = 0 } set_global_variable = { name = oe_yk_kr_skip value = 0 } set_global_variable = { name = oe_yk_syg_backed value = 0 } set_global_variable = { name = oe_yk_ki value = 0 } set_global_variable = { name = oe_yk_dh value = 0 }
         set_global_variable = { name = oe_yk_m value = oe_yk_m_now }
         oe_yk_stance_step = yes
-        debug_log = "oe_yk: the line opens (Goryeo's stance [GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_stance')|0]; events from 1344.1)"
     }
-    else_if = { limit = { current_date >= 1356.6.1 } set_global_variable = { name = oe_yk_end value = 8 } debug_log = "oe_yk: too late, the line stays off (code 8)" }
-    else_if = { limit = { oe_yk_yuan_ok = no } set_global_variable = { name = oe_yk_end value = 4 } debug_log = "oe_yk: no Mongol Yuan, the line stays off (code 4)" }
-    else = { set_global_variable = { name = oe_yk_end value = 5 } debug_log = "oe_yk: no Goryeo, the line stays off (code 5)" }
+    else_if = { limit = { current_date >= 1356.6.1 } set_global_variable = { name = oe_yk_end value = 8 } }
+    else_if = { limit = { oe_yk_yuan_ok = no } set_global_variable = { name = oe_yk_end value = 4 } }
+    else = { set_global_variable = { name = oe_yk_end value = 5 } }
 }
 # Any scope (F6's COLLAPSE_HOOKS, a hook; also this line's own monthly check). The Yuan has fallen: the line ends with code 4.
 oe_yk_on_yuan_fall = {
@@ -69,7 +68,6 @@ oe_yk_finish = {
     oe_yk_strip = yes
     remove_global_variable = oe_yk_on
     set_global_variable = { name = oe_yk_end value = $code$ }
-    debug_log = "oe_yk: the line ends (code in oe_yk_end)"
 }
 # Any scope. Removes this line's modifiers on Goryeo (oe_yk_strip_ki only the Gi clan's; oe_yk_strip all). Opinions run out by themselves.
 oe_yk_strip_ki = {
@@ -114,13 +112,11 @@ oe_yk_watch = {
             limit = { has_global_variable = oe_yk_break }
             set_global_variable = { name = oe_yk_break_m value = global_var:oe_yk_m }
             oe_yk_strip_ki = yes
-            debug_log = "oe_yk: Goryeo broke with the Yuan (reason [GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_brk')|0])"
         }
     }
     if = {
         limit = { NOT = { has_global_variable = oe_yk_kor_sacked } oe_yk_kor_cap_rtr = yes }
         set_global_variable = { name = oe_yk_kor_sacked value = 1 }
-        debug_log = "oe_yk: Red Turbans occupied Goryeo's capital"
     }
     if = {
         limit = {
@@ -139,7 +135,7 @@ oe_yk_watch = {
         limit = { has_global_variable = oe_yk_free_m }
         remove_global_variable = oe_yk_free_m
     }
-    if = { limit = { global_var:oe_yk_phase ?= 1 OR = { has_global_variable = oe_yk_break AND = { has_global_variable = oe_yk_m global_var:oe_yk_m >= 230 } } } set_global_variable = { name = oe_yk_phase value = 2 } debug_log = "oe_yk: enters phase 2" }
+    if = { limit = { global_var:oe_yk_phase ?= 1 OR = { has_global_variable = oe_yk_break AND = { has_global_variable = oe_yk_m global_var:oe_yk_m >= 230 } } } set_global_variable = { name = oe_yk_phase value = 2 } }
     if = {
         limit = {
             global_var:oe_yk_phase ?= 2
@@ -149,7 +145,7 @@ oe_yk_watch = {
             has_global_variable = oe_yk_m
             global_var:oe_yk_m >= oe_yk_dh10_lo
         }
-        set_global_variable = { name = oe_yk_phase value = 3 } debug_log = "oe_yk: enters phase 3"
+        set_global_variable = { name = oe_yk_phase value = 3 } 
     }
 }
 # Any scope, monthly from 1344.1. Kings: when the line wakes, the king of the moment is marked as seen (without Y1 also as invested:
@@ -165,7 +161,6 @@ oe_yk_kings = {
         c:KOR = { ruler = { set_variable = oe_yk_seen } }
         set_global_variable = { name = oe_yk_king_m value = global_var:oe_yk_m }
         if = { limit = { has_global_variable = oe_yk_kr_next } remove_global_variable = oe_yk_kr_next } set_global_variable = { name = oe_yk_kr_skip value = 0 }
-        debug_log = "oe_yk: Goryeo has a new king"
     }
 }
 # Any scope, monthly from 1344.1. The Goryeo side (design 3.3, 3.6 W1): with no request pending, a request for a new king (rolled in
@@ -224,8 +219,8 @@ oe_yk_w1 = {
         }
     }
     if = { limit = { global_var:oe_yk_req ?= 2 } set_global_variable = { name = oe_yk_wed_m value = global_var:oe_yk_m } }
-    if = { limit = { global_var:oe_yk_req >= 1 } set_global_variable = { name = oe_yk_d1 value = 1 } debug_log = "oe_yk: W1, Goryeo asks the Yuan (request [GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_req')|0])" }
-    else = { debug_log = "oe_yk: W1, Goryeo has nothing to ask this time" }
+    if = { limit = { global_var:oe_yk_req >= 1 } set_global_variable = { name = oe_yk_d1 value = 1 } }
+    else = { }
 }
 # Any scope. W2 (design 3.3): an AI Goryeo answers the levy, at the chance fixed when .4 was sent (oe_yk_p4).
 oe_yk_w2 = {
@@ -320,7 +315,6 @@ oe_yk_w4_core = {
 }
 oe_yk_w4 = {
     oe_yk_w4_core = yes
-    debug_log = "oe_yk: W4, Prince Deokheung crosses the Yalu into Uiju"
 }
 # Any scope. Finds Prince Deokheung (saved as scope:oe_yk_dh_c) and exiles him to CHI; dies silently 12 months later (as Y1).
 oe_yk_find_dh = {
@@ -367,7 +361,6 @@ oe_yk_dh_exile_dies = {
     if = {
         limit = { exists = scope:oe_yk_ex_t }
         kill_character_silently = scope:oe_yk_ex_t
-        debug_log = "oe_yk: the exiled Prince Deokheung died quietly"
     }
 }
 # Any scope. W5 (design 3.5): settles the Deokheung campaign (early if already won/lost, else at 6 months hard timeout cap),
@@ -379,7 +372,6 @@ oe_yk_w5 = {
         set_global_variable = { name = oe_yk_dh value = 5 }
         set_global_variable = { name = oe_yk_dh_end_m value = global_var:oe_yk_m }
         set_global_variable = { name = oe_yk_d12 value = 1 }
-        debug_log = "oe_yk: W5, Prince Deokheung already rules Goryeo"
     }
     else_if = {
         limit = {
@@ -398,7 +390,6 @@ oe_yk_w5 = {
         set_global_variable = { name = oe_yk_dh value = 4 }
         set_global_variable = { name = oe_yk_dh_end_m value = global_var:oe_yk_m }
         set_global_variable = { name = oe_yk_d12 value = 1 }
-        debug_log = "oe_yk: W5, Prince Deokheung's campaign already failed"
     }
     else = {
         set_global_variable = { name = oe_yk_roll value = 0 }
@@ -418,7 +409,6 @@ oe_yk_w5 = {
             set_global_variable = { name = oe_yk_dh value = 5 }
             set_global_variable = { name = oe_yk_dh_end_m value = global_var:oe_yk_m }
             set_global_variable = { name = oe_yk_d12 value = 1 }
-            debug_log = "oe_yk: W5, Prince Deokheung took the throne of Goryeo (chance [GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_p12')|0]%)"
         }
         else = {
             if = {
@@ -430,7 +420,6 @@ oe_yk_w5 = {
             set_global_variable = { name = oe_yk_dh value = 4 }
             set_global_variable = { name = oe_yk_dh_end_m value = global_var:oe_yk_m }
             set_global_variable = { name = oe_yk_d12 value = 1 }
-            debug_log = "oe_yk: W5, Prince Deokheung was defeated at Dalcheon (chance [GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_p12')|0]%)"
         }
         remove_global_variable = oe_yk_roll
     }
@@ -516,7 +505,6 @@ oe_yk_fire_1 = {
     set_global_variable = { name = oe_yk_wait value = 0 }
     set_global_variable = { name = oe_yk_last value = 1 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.1 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yk.1 } }
 }
 oe_yk_fire_3 = {
@@ -525,7 +513,6 @@ oe_yk_fire_3 = {
     set_global_variable = { name = oe_yk_wait value = 0 }
     set_global_variable = { name = oe_yk_last value = 3 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.3 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yk.3 } }
 }
 oe_yk_fire_4 = {
@@ -534,7 +521,6 @@ oe_yk_fire_4 = {
     set_global_variable = { name = oe_yk_wait value = 0 }
     set_global_variable = { name = oe_yk_last value = 4 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.4 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yk.4 } }
 }
 oe_yk_fire_6 = {
@@ -543,7 +529,6 @@ oe_yk_fire_6 = {
     set_global_variable = { name = oe_yk_wait value = 0 }
     set_global_variable = { name = oe_yk_last value = 6 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.6 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yk.6 } }
 }
 oe_yk_fire_8 = {
@@ -552,7 +537,6 @@ oe_yk_fire_8 = {
     set_global_variable = { name = oe_yk_wait value = 0 }
     set_global_variable = { name = oe_yk_last value = 8 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.8 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yk.8 } }
 }
 oe_yk_fire_9 = {
@@ -561,7 +545,6 @@ oe_yk_fire_9 = {
     set_global_variable = { name = oe_yk_wait value = 0 }
     set_global_variable = { name = oe_yk_last value = 9 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.9 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yk.9 } }
 }
 oe_yk_fire_10 = {
@@ -570,7 +553,6 @@ oe_yk_fire_10 = {
     set_global_variable = { name = oe_yk_wait value = 0 }
     set_global_variable = { name = oe_yk_last value = 10 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.10 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yk.10 } }
 }
 oe_yk_fire_12 = {
@@ -579,7 +561,6 @@ oe_yk_fire_12 = {
     set_global_variable = { name = oe_yk_wait value = 0 }
     set_global_variable = { name = oe_yk_last value = 12 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.12 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yk.12 } }
 }
 oe_yk_fire_2 = {
@@ -587,7 +568,6 @@ oe_yk_fire_2 = {
     set_global_variable = { name = oe_yk_kor_m value = global_var:oe_yk_m }
     set_global_variable = { name = oe_yk_last value = 2 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.2 sent to KOR (a human Goryeo)"
     if = { limit = { country_exists = c:KOR } c:KOR = { trigger_event_non_silently = oe_yk.2 } }
 }
 oe_yk_fire_5 = {
@@ -595,7 +575,6 @@ oe_yk_fire_5 = {
     set_global_variable = { name = oe_yk_kor_m value = global_var:oe_yk_m }
     set_global_variable = { name = oe_yk_last value = 5 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.5 sent to KOR (a human Goryeo)"
     if = { limit = { country_exists = c:KOR } c:KOR = { trigger_event_non_silently = oe_yk.5 } }
 }
 oe_yk_fire_7 = {
@@ -603,7 +582,6 @@ oe_yk_fire_7 = {
     set_global_variable = { name = oe_yk_kor_m value = global_var:oe_yk_m }
     set_global_variable = { name = oe_yk_last value = 7 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.7 sent to KOR (a human Goryeo)"
     if = { limit = { country_exists = c:KOR } c:KOR = { trigger_event_non_silently = oe_yk.7 } }
 }
 oe_yk_fire_11 = {
@@ -611,16 +589,15 @@ oe_yk_fire_11 = {
     set_global_variable = { name = oe_yk_kor_m value = global_var:oe_yk_m }
     set_global_variable = { name = oe_yk_last value = 11 }
     oe_yk_count = yes
-    debug_log = "oe_yk: event oe_yk.11 sent to KOR (a human Goryeo)"
     if = { limit = { country_exists = c:KOR } c:KOR = { trigger_event_non_silently = oe_yk.11 } }
 }
 
 # Any scope. Drops what can no longer come: .3, .6, .8, .10 after their windows or superseded.
 oe_yk_ev_lapse = {
-    if = { limit = { oe_yk_lapse_3 = yes } set_global_variable = { name = oe_yk_st_3 value = 2 } debug_log = "oe_yk: event oe_yk.3 dropped (window over)" }
-    if = { limit = { oe_yk_lapse_6 = yes } set_global_variable = { name = oe_yk_st_6 value = 2 } debug_log = "oe_yk: event oe_yk.6 dropped (window over or .8 fired)" }
-    if = { limit = { oe_yk_lapse_8 = yes } set_global_variable = { name = oe_yk_st_8 value = 2 } debug_log = "oe_yk: event oe_yk.8 dropped (break recorded)" }
-    if = { limit = { oe_yk_lapse_10 = yes } set_global_variable = { name = oe_yk_st_10 value = 2 } if = { limit = { global_var:oe_yk_phase ?= 3 } set_global_variable = { name = oe_yk_phase value = 4 } } debug_log = "oe_yk: event oe_yk.10 dropped (window over or skipped)" }
+    if = { limit = { oe_yk_lapse_3 = yes } set_global_variable = { name = oe_yk_st_3 value = 2 } }
+    if = { limit = { oe_yk_lapse_6 = yes } set_global_variable = { name = oe_yk_st_6 value = 2 } }
+    if = { limit = { oe_yk_lapse_8 = yes } set_global_variable = { name = oe_yk_st_8 value = 2 } }
+    if = { limit = { oe_yk_lapse_10 = yes } set_global_variable = { name = oe_yk_st_10 value = 2 } if = { limit = { global_var:oe_yk_phase ?= 3 } set_global_variable = { name = oe_yk_phase value = 4 } } }
 }
 # Any scope. At most one event a month to a human Goryeo (.11 -> .7 -> .5 -> .2); it does not count in the Yuan's guard.
 oe_yk_kor_pick = {
@@ -666,7 +643,7 @@ oe_yk_ev_pick = {
     remove_global_variable = oe_yk_pick
 }
 # Any scope. One debug_log line with the readouts (button yklog).
-oe_yk_log = { debug_log = "oe_yk m=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_m')|-1] phase=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_phase')|0] stance=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_stance')|-1] inf=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_inf')|-99] brk=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_brk')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_brkm')|-1] kih=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_kih')|0] zd=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_zdend')|-1] flags=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_flags')|0] end=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_end')|0]" debug_log = "oe_yk req=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_req')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_reqm')|-1] ok=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_reqok')|0] ask=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_ask')|0] king=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_kingm')|-1] skip=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_krskip')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_krnext')|-1] wed=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_wedm')|-1] brides=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_brides')|0] n1=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_n1')|0] kor3m=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_p3m')|0] paid=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_paid')|0] sygb=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_sygb')|0] sygbon=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_syg_deokheung_bonus')|0]" debug_log = "oe_yk n4=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_n4')|0] levy=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_levym')|-1] p4=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_p4')|0] w2=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_w2')|0] camp=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_camp')|-1] wait=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_wait')|0] evm=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_evm')|-1] last=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_last')|0] out=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_out')|-1]" debug_log = "oe_yk st=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_st3')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_st6')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_st8')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_st10')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_st11')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_st12')|0] due=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_d1')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_d2')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_d5')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_d7')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_d11')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_d12')|0]" debug_log = "oe_yk p23 ki=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_ki')|0] res=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_kires')|0] strip=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_stripm')|-1] n9=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_n9')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_rtr9m')|-1] sack=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_sacked')|0] dh=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_dhst')|0] dhm=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_dhm')|-1]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_dhend')|-1] rst=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_restore')|0] p10=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_p10')|0] p12=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_p12')|0] free=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_freem')|-1]" }
+oe_yk_log = { }
 
 # ---- worker jobs (hidden event oe_yk.20 in the answering country's scope; country var oe_yk_job). No debug_log here (CMDLOG).
 oe_yk_job_1 = { if = { limit = { has_global_variable = oe_yk_out } remove_global_variable = oe_yk_out } if = { limit = { country_exists = c:KOR } c:KOR = { if = { limit = { has_ruler = yes } ruler = { set_variable = oe_yk_invested } } add_legitimacy = legitimacy_weak_bonus } } set_global_variable = { name = oe_yk_paid value = oe_yk_take } if = { limit = { country_exists = c:KOR country_exists = c:CHI } c:KOR = { add_gold = { value = global_var:oe_yk_paid multiply = -1 } } c:CHI = { add_gold = global_var:oe_yk_paid } } oe_yk_add_influence = { amount = 1 } }
@@ -718,17 +695,17 @@ oe_yk_job_72 = { set_global_variable = { name = oe_yk_paid value = oe_yk_take } 
 # ---- TEST ONLY (DEV_LINES; the current player's country scope)
 # For the CURRENT player's country when it is the Yuan / Goryeo (r21: an event sent to an AI cannot be read): runs the event's
 # sender (so a number it stores is computed) and sends the event to that country; the event's own trigger still applies.
-oe_yk_test_me_3 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_3 } remove_global_variable = oe_yk_st_3 } oe_yk_fire_3 = yes } else = { debug_log = "oe_yk TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yk.3 not sent" } }
-oe_yk_test_me_4 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } oe_yk_fire_4 = yes } else = { debug_log = "oe_yk TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yk.4 not sent" } }
-oe_yk_test_me_6 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_6 } remove_global_variable = oe_yk_st_6 } oe_yk_fire_6 = yes } else = { debug_log = "oe_yk TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yk.6 not sent" } }
-oe_yk_test_me_8 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_8 } remove_global_variable = oe_yk_st_8 } oe_yk_fire_8 = yes } else = { debug_log = "oe_yk TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yk.8 not sent" } }
-oe_yk_test_me_9 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } oe_yk_fire_9 = yes } else = { debug_log = "oe_yk TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yk.9 not sent" } }
-oe_yk_test_me_10 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_10 } remove_global_variable = oe_yk_st_10 } oe_yk_fire_10 = yes } else = { debug_log = "oe_yk TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yk.10 not sent" } }
-oe_yk_test_me_12 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_12 } remove_global_variable = oe_yk_st_12 } if = { limit = { NOT = { global_var:oe_yk_dh ?= 4 } NOT = { global_var:oe_yk_dh ?= 5 } NOT = { global_var:oe_yk_dh ?= 6 } } set_global_variable = { name = oe_yk_dh value = 4 } } oe_yk_fire_12 = yes } else = { debug_log = "oe_yk TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yk.12 not sent" } }
-oe_yk_test_me_2 = { if = { limit = { tag = KOR is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { NOT = { global_var:oe_yk_ask ?= 1 } } set_global_variable = { name = oe_yk_ask value = 2 } } oe_yk_fire_2 = yes } else = { debug_log = "oe_yk TEST: the current player is not Goryeo (switch with tag KOR first); event oe_yk.2 not sent" } }
-oe_yk_test_me_5 = { if = { limit = { tag = KOR is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } set_global_variable = { name = oe_yk_p4 value = oe_yk_p4_calc } oe_yk_fire_5 = yes } else = { debug_log = "oe_yk TEST: the current player is not Goryeo (switch with tag KOR first); event oe_yk.5 not sent" } }
-oe_yk_test_me_7 = { if = { limit = { tag = KOR is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } oe_yk_fire_7 = yes } else = { debug_log = "oe_yk TEST: the current player is not Goryeo (switch with tag KOR first); event oe_yk.7 not sent" } }
-oe_yk_test_me_11 = { if = { limit = { tag = KOR is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_11 } remove_global_variable = oe_yk_st_11 } oe_yk_fire_11 = yes } else = { debug_log = "oe_yk TEST: the current player is not Goryeo (switch with tag KOR first); event oe_yk.11 not sent" } }
+oe_yk_test_me_3 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_3 } remove_global_variable = oe_yk_st_3 } oe_yk_fire_3 = yes } else = { } }
+oe_yk_test_me_4 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } oe_yk_fire_4 = yes } else = { } }
+oe_yk_test_me_6 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_6 } remove_global_variable = oe_yk_st_6 } oe_yk_fire_6 = yes } else = { } }
+oe_yk_test_me_8 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_8 } remove_global_variable = oe_yk_st_8 } oe_yk_fire_8 = yes } else = { } }
+oe_yk_test_me_9 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } oe_yk_fire_9 = yes } else = { } }
+oe_yk_test_me_10 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_10 } remove_global_variable = oe_yk_st_10 } oe_yk_fire_10 = yes } else = { } }
+oe_yk_test_me_12 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_12 } remove_global_variable = oe_yk_st_12 } if = { limit = { NOT = { global_var:oe_yk_dh ?= 4 } NOT = { global_var:oe_yk_dh ?= 5 } NOT = { global_var:oe_yk_dh ?= 6 } } set_global_variable = { name = oe_yk_dh value = 4 } } oe_yk_fire_12 = yes } else = { } }
+oe_yk_test_me_2 = { if = { limit = { tag = KOR is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { NOT = { global_var:oe_yk_ask ?= 1 } } set_global_variable = { name = oe_yk_ask value = 2 } } oe_yk_fire_2 = yes } else = { } }
+oe_yk_test_me_5 = { if = { limit = { tag = KOR is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } set_global_variable = { name = oe_yk_p4 value = oe_yk_p4_calc } oe_yk_fire_5 = yes } else = { } }
+oe_yk_test_me_7 = { if = { limit = { tag = KOR is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } oe_yk_fire_7 = yes } else = { } }
+oe_yk_test_me_11 = { if = { limit = { tag = KOR is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yk_m } } set_global_variable = { name = oe_yk_m value = oe_yk_m_now } } if = { limit = { has_global_variable = oe_yk_st_11 } remove_global_variable = oe_yk_st_11 } oe_yk_fire_11 = yes } else = { } }
 # Usage: oe_yk_test_req = { n = N }: request N as if Goryeo had asked (the stored sum computed), then .1 to the current player (the
 # Yuan).
 oe_yk_test_req = {
@@ -739,7 +716,7 @@ oe_yk_test_req = {
         set_global_variable = { name = oe_yk_req_m value = global_var:oe_yk_m }
         oe_yk_fire_1 = yes
     }
-    else = { debug_log = "oe_yk TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yk.1 not sent" }
+    else = { }
 }
 # The line from now on: everything cleared, the start (the date, a Mongol Yuan and Goryeo still apply), and the 1344 start and the
 # first periodic window skipped (test games only).
@@ -752,7 +729,7 @@ oe_yk_test_start = {
 # One month of the line now (the scheduler's call; the month index moves to today).
 oe_yk_test_month = {
     if = { limit = { has_global_variable = oe_yk_on } oe_yk_monthly = yes oe_yk_log = yes }
-    else = { debug_log = "oe_yk TEST: the line is not running (press ykstart first)" }
+    else = { }
 }
 # Usage: oe_yk_test_inf = { n = N }: vanilla's Mongol influence count of Goryeo set to N (test games only), then the stance.
 oe_yk_test_inf = {
@@ -766,7 +743,6 @@ oe_yk_test_king = {
         limit = { country_exists = c:KOR c:KOR = { has_ruler = yes } }
         c:KOR = { ruler = { save_scope_as = oe_yk_t_king } }
         kill_character_silently = scope:oe_yk_t_king
-        debug_log = "oe_yk TEST: the King of Goryeo died"
     }
 }
 # Vanilla's marks this line reads, switched (set when missing, removed when set; test games only): the raised son-in-law rule
@@ -791,7 +767,6 @@ oe_yk_test_break = {
     set_global_variable = { name = oe_yk_phase value = 2 }
     oe_yk_strip_ki = yes
     oe_yk_stance_step = yes
-    debug_log = "oe_yk TEST: recorded break reason 1 (without touching Y1)"
     oe_yk_log = yes
 }
 oe_yk_test_rtr_war = {
@@ -864,18 +839,16 @@ oe_yk_test_probe = {
             }
             scope:oe_yk_rebel = { add_rebel_progress = 0.15 }
         }
-        debug_log = "oe_yk probe: pretender rebel raised in Goryeo"
     }
     oe_yk_test_probe_log = yes
 }
-oe_yk_test_probe_log = { debug_log = "oe_yk probe: rebel=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_rebel')|0] progress%=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_rprog')|0] person=[GetCountry('CHI').MakeScope.ScriptValue('oe_yk_rd_dh')|0] (1000 alive, 1 Goryeo's list, 10 the Yuan's, 100 supports the rebel)" }
+oe_yk_test_probe_log = { }
 # Probe, second step: the rebel destroyed (destroy_rebel), then the readings (where did the person go?).
 oe_yk_test_probe_end = {
     if = {
         limit = { country_exists = c:KOR c:KOR = { any_rebel = { rebel_name_key = oe_yk_deokheung_rebels } } }
         c:KOR = { random_rebel = { limit = { rebel_name_key = oe_yk_deokheung_rebels } save_scope_as = oe_yk_rebel_x } }
         destroy_rebel = scope:oe_yk_rebel_x
-        debug_log = "oe_yk probe: the rebel destroyed"
     }
     oe_yk_test_probe_log = yes
 }
@@ -952,5 +925,4 @@ oe_yk_test_clear = {
 }
 oe_yk_test_reset = {
     oe_yk_test_clear = yes
-    debug_log = "oe_yk TEST: cleared; the line starts again next month"
 }

@@ -35,10 +35,9 @@ oe_yh_setup = {
         oe_yh_watch = yes
         set_global_variable = { name = oe_yh_tier value = oe_yh_tier_calc }
         oe_yh_apply_mods = yes
-        debug_log = "oe_yh: the line opens (granary 260, tier [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_tier')|0])"
     }
-    else_if = { limit = { current_date >= 1368.1.1 } set_global_variable = { name = oe_yh_end value = 8 } debug_log = "oe_yh: too late, the line stays off (code 8)" }
-    else = { set_global_variable = { name = oe_yh_end value = 4 } debug_log = "oe_yh: no Mongol Yuan, the line stays off (code 4)" }
+    else_if = { limit = { current_date >= 1368.1.1 } set_global_variable = { name = oe_yh_end value = 8 } }
+    else = { set_global_variable = { name = oe_yh_end value = 4 } }
 }
 # Any scope (F6's COLLAPSE_HOOKS, a hook; also this line's own monthly check). The Yuan has fallen: the line ends with code 4.
 oe_yh_on_yuan_fall = {
@@ -54,7 +53,6 @@ oe_yh_finish = {
     oe_yh_strip = yes
     remove_global_variable = oe_yh_on
     set_global_variable = { name = oe_yh_end value = $code$ }
-    debug_log = "oe_yh: the line ends (code in oe_yh_end)"
 }
 # Any scope. Removes this line's modifiers: the tier on the Yuan, Dadu's, the farms' on the two provinces.
 oe_yh_strip = {
@@ -138,7 +136,6 @@ oe_yh_may = {
     else_if = { limit = { global_var:oe_yh_tier_new = 0 } if = { limit = { oe_yh_sup_running = yes } oe_y7_add_bonus = { amount = -5 } } oe_yw_change_loyalty_all = { amount = -2 } }
     set_global_variable = { name = oe_yh_tier_may value = global_var:oe_yh_tier_new }
     remove_global_variable = oe_yh_tier_new
-    debug_log = "oe_yh: May, arrived [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_arrive')|0] (sea [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_sea')|0] canal [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_canal')|0] farms [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_farm')|0] Zhang [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_warlord')|0]), granary [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_grain')|0]"
 }
 # Any scope. The tier from the granary; on a change the modifiers follow, and a fall into tier 0 makes .5 due (at most every
 # 24 months).
@@ -165,7 +162,6 @@ oe_yh_fire_1 = {
     set_global_variable = { name = oe_yh_wait value = 0 }
     set_global_variable = { name = oe_yh_last value = 1 }
     oe_yh_count = yes
-    debug_log = "oe_yh: event oe_yh.1 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yh.1 } }
 }
 oe_yh_fire_2 = {
@@ -175,7 +171,6 @@ oe_yh_fire_2 = {
     set_global_variable = { name = oe_yh_wait value = 0 }
     set_global_variable = { name = oe_yh_last value = 2 }
     oe_yh_count = yes
-    debug_log = "oe_yh: event oe_yh.2 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yh.2 } }
 }
 oe_yh_fire_3 = {
@@ -185,7 +180,6 @@ oe_yh_fire_3 = {
     set_global_variable = { name = oe_yh_wait value = 0 }
     set_global_variable = { name = oe_yh_last value = 3 }
     oe_yh_count = yes
-    debug_log = "oe_yh: event oe_yh.3 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yh.3 } }
 }
 oe_yh_fire_4 = {
@@ -195,7 +189,6 @@ oe_yh_fire_4 = {
     set_global_variable = { name = oe_yh_wait value = 0 }
     set_global_variable = { name = oe_yh_last value = 4 }
     oe_yh_count = yes
-    debug_log = "oe_yh: event oe_yh.4 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yh.4 } }
 }
 oe_yh_fire_5 = {
@@ -205,7 +198,6 @@ oe_yh_fire_5 = {
     set_global_variable = { name = oe_yh_wait value = 0 }
     set_global_variable = { name = oe_yh_last value = 5 }
     oe_yh_count = yes
-    debug_log = "oe_yh: event oe_yh.5 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yh.5 } }
 }
 oe_yh_fire_6 = {
@@ -215,15 +207,14 @@ oe_yh_fire_6 = {
     set_global_variable = { name = oe_yh_wait value = 0 }
     set_global_variable = { name = oe_yh_last value = 6 }
     oe_yh_count = yes
-    debug_log = "oe_yh: event oe_yh.6 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yh.6 } }
 }
 
 # Any scope. Drops what can no longer come: a rolled event after its grace; a levy whose Wu is no longer fit; a refusal whose Wu
 # is gone.
 oe_yh_ev_lapse = {
-    if = { limit = { oe_yh_lapse_1 = yes } set_global_variable = { name = oe_yh_st_1 value = 2 } debug_log = "oe_yh: event oe_yh.1 dropped (window over)" }
-    if = { limit = { oe_yh_lapse_6 = yes } set_global_variable = { name = oe_yh_st_6 value = 2 } debug_log = "oe_yh: event oe_yh.6 dropped (window over)" }
+    if = { limit = { oe_yh_lapse_1 = yes } set_global_variable = { name = oe_yh_st_1 value = 2 } }
+    if = { limit = { oe_yh_lapse_6 = yes } set_global_variable = { name = oe_yh_st_6 value = 2 } }
     if = { limit = { has_global_variable = oe_yh_d3 oe_yh_wuu_ok = no } if = { limit = { has_global_variable = oe_yh_d3 } remove_global_variable = oe_yh_d3 } if = { limit = { global_var:oe_yh_zhang ?= 1 } set_global_variable = { name = oe_yh_zhang value = 0 } } }
     if = { limit = { has_global_variable = oe_yh_d4 NOT = { country_exists = c:WUU } } if = { limit = { has_global_variable = oe_yh_d4 } remove_global_variable = oe_yh_d4 } }
 }
@@ -254,7 +245,7 @@ oe_yh_ev_pick = {
     remove_global_variable = oe_yh_pick
 }
 # Any scope. One debug_log line with the readouts (button yhlog).
-oe_yh_log = { debug_log = "oe_yh m=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_m')|-1] grain=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_grain')|0] use=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_use')|0] months=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_months')|0] tier=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_tier')|-1] route=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_route')|-1] fang=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_fang')|-1] zhang=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_zhang')|-1]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_zhangn')|0] tuntian=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_tuntian')|0] arrive=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_arrive')|0] (sea [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_sea')|0] canal [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_canal')|0] farm [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_farm')|0] warlord [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_warlord')|0]) last=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_last')|-1] seaN=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_sea_n')|0] seaOK=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_sea_ok_n')|0] capN=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_cap_n')|0] flags=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_flags')|0] wuu=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_wuual')|-999] cfn=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_cfnal')|-999] p3=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_p3')|0] due=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_d5')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_d4')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_d3')|0][GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_d2')|0] st1=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_st1')|0] st6=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_st6')|0] wait=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_wait')|0] evm=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_evm')|-1] last_ev=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_last_ev')|0] phase=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_phase')|-1] S=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_s')|-1] yc=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_yc')|-1] end=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_end')|0] pfood%=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_pfood')|0] mfood%=[GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_mfood')|0]" }
+oe_yh_log = { }
 
 # ---- worker jobs (hidden event oe_yh.20, CHI scope; country var oe_yh_job). No debug_log here (CMDLOG: options reach them).
 oe_yh_job_1 = { set_global_variable = { name = oe_yh_fang value = 1 } }
@@ -272,12 +263,12 @@ oe_yh_job_11 = { set_global_variable = { name = oe_yh_zhang value = 0 } }
 # For the CURRENT player's country when it is the Yuan (r21: an event sent to the AI Yuan cannot be read): runs the event's sender
 # (so a number it stores, such as .3's chance, is computed) and sends the event to that country; the event's own trigger still
 # applies. A rolled event counts as not yet sent before (it can be tried again).
-oe_yh_test_me_1 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } if = { limit = { has_global_variable = oe_yh_st_1 } remove_global_variable = oe_yh_st_1 } oe_yh_fire_1 = yes } else = { debug_log = "oe_yh TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yh.1 not sent" } }
-oe_yh_test_me_2 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } if = { limit = { NOT = { has_global_variable = oe_yh_d2 } } set_global_variable = { name = oe_yh_d2 value = 4 } } oe_yh_fire_2 = yes } else = { debug_log = "oe_yh TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yh.2 not sent" } }
-oe_yh_test_me_3 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } oe_yh_fire_3 = yes } else = { debug_log = "oe_yh TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yh.3 not sent" } }
-oe_yh_test_me_4 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } if = { limit = { NOT = { has_global_variable = oe_yh_d4 } } set_global_variable = { name = oe_yh_d4 value = 1 } } oe_yh_fire_4 = yes } else = { debug_log = "oe_yh TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yh.4 not sent" } }
-oe_yh_test_me_5 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } oe_yh_fire_5 = yes } else = { debug_log = "oe_yh TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yh.5 not sent" } }
-oe_yh_test_me_6 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } if = { limit = { has_global_variable = oe_yh_st_6 } remove_global_variable = oe_yh_st_6 } oe_yh_fire_6 = yes } else = { debug_log = "oe_yh TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yh.6 not sent" } }
+oe_yh_test_me_1 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } if = { limit = { has_global_variable = oe_yh_st_1 } remove_global_variable = oe_yh_st_1 } oe_yh_fire_1 = yes } else = { } }
+oe_yh_test_me_2 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } if = { limit = { NOT = { has_global_variable = oe_yh_d2 } } set_global_variable = { name = oe_yh_d2 value = 4 } } oe_yh_fire_2 = yes } else = { } }
+oe_yh_test_me_3 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } oe_yh_fire_3 = yes } else = { } }
+oe_yh_test_me_4 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } if = { limit = { NOT = { has_global_variable = oe_yh_d4 } } set_global_variable = { name = oe_yh_d4 value = 1 } } oe_yh_fire_4 = yes } else = { } }
+oe_yh_test_me_5 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } oe_yh_fire_5 = yes } else = { } }
+oe_yh_test_me_6 = { if = { limit = { tag = CHI is_ai = no } if = { limit = { NOT = { has_global_variable = oe_yh_m } } set_global_variable = { name = oe_yh_m value = oe_yh_m_now } } if = { limit = { has_global_variable = oe_yh_st_6 } remove_global_variable = oe_yh_st_6 } oe_yh_fire_6 = yes } else = { } }
 # The line from now on: everything cleared, then the start (the date and a Mongol Yuan still apply).
 oe_yh_test_start = {
     oe_yh_test_clear = yes
@@ -287,7 +278,7 @@ oe_yh_test_start = {
 # One month of the line now (the scheduler's call; the month index moves to today).
 oe_yh_test_month = {
     if = { limit = { has_global_variable = oe_yh_on } oe_yh_monthly = yes oe_yh_log = yes }
-    else = { debug_log = "oe_yh TEST: the line is not running (press yhstart first)" }
+    else = { }
 }
 # The May settlement now (its year mark cleared first), then the tier.
 oe_yh_test_may = {
@@ -299,7 +290,7 @@ oe_yh_test_may = {
         oe_yh_tier_step = yes
         oe_yh_log = yes
     }
-    else = { debug_log = "oe_yh TEST: the line is not running (press yhstart first)" }
+    else = { }
 }
 # The February check now (its year mark cleared first): .3 becomes due when Wu is fit.
 oe_yh_test_feb = {
@@ -311,7 +302,7 @@ oe_yh_test_feb = {
         oe_yh_feb = yes
         oe_yh_log = yes
     }
-    else = { debug_log = "oe_yh TEST: the line is not running (press yhstart first)" }
+    else = { }
 }
 # Usage: oe_yh_test_grain = { amount = N }: the granary set to N, then the tier (a fall into 0 makes .5 due).
 oe_yh_test_grain = {
@@ -322,7 +313,7 @@ oe_yh_test_grain = {
         oe_yh_tier_step = yes
         oe_yh_log = yes
     }
-    else = { debug_log = "oe_yh TEST: the line is not running (press yhstart first)" }
+    else = { }
 }
 # Stand-ins (design 4.5 yhwu; as the Ilkhanate line's stand-in Timurids, r21): where Wu (WUU) is missing, the Yuan's Wuxian (Suzhou)
 # goes to WUU, which wakes it; where Fang (CFN) is missing, the Yuan's Yinxian (Ningbo) goes to CFN. Each gets vanilla's allegiance
@@ -337,9 +328,7 @@ oe_yh_test_wu = {
 # Probe (design 5.2 item 8, vanilla's own effect, town_rights_events.4): Dadu's province food stock +10% of its capacity, with the
 # readings before and after.
 oe_yh_test_food = {
-    debug_log = "oe_yh probe before: Dadu province food [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_pfood')|0]% market food [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_mfood')|0]%"
     location:dadu = { province = { change_province_food_percentage = 0.1 } }
-    debug_log = "oe_yh probe after: Dadu province food [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_pfood')|0]% market food [GetCountry('CHI').MakeScope.ScriptValue('oe_yh_rd_mfood')|0]%"
 }
 # Vanilla's canal damage mark (flavor_chi.30 sets it, .124 and .87 repair it) switched: set when missing, removed when set, to see
 # the canal share of the May settlement. Test games only.
@@ -395,5 +384,4 @@ oe_yh_test_clear = {
 }
 oe_yh_test_reset = {
     oe_yh_test_clear = yes
-    debug_log = "oe_yh TEST: cleared; the line starts again next month"
 }

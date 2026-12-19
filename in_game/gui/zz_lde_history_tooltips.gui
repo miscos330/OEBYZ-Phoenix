@@ -441,36 +441,19 @@ template CountryTooltip {
 			}
 
 			# history_entries: 历史介绍；长文在框内滚动，写法同人物模组和原版阶层浮窗
-			# OEBYZ (gen_lde_overlay.py) + v120.5 P3 guard: wrap Country.Custom in [Country.IsValid] to prevent sea-hover spam
+			# OEBYZ v139.9 (gen_v1399_tooltips.py): oe_lde_hover_country_desc in oe_lde_hover_merged.txt holds the four tiers
+			# in the old order (Chronicles -> OEBYZ -> Descriptions Expanded -> OEBYZ fallback), so it is called once a frame
+			# instead of ten times. Its last tier ends in an always = yes entry, so the text is never empty; the inner visible
+			# only keeps the block out of tooltip_delayed_block's delayed visibility, as each old tier's visible did.
+			# v120.5 P3 guard: the outer Country.IsValid stops the sea-hover error spam.
 			vbox = {
 				layoutpolicy_horizontal = expanding
 				visible = "[Country.IsValid]"
 				TooltipScrolledFlavorTextBlock = {
-					visible = "[Not(StringIsEmpty(Country.Custom('oe_chron_lde_country_desc')))]"
+					visible = "[Country.IsValid]"
 					blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
 					blockoverride "text" {
-						text = "[Country.Custom('oe_chron_lde_country_desc')]"
-					}
-				}
-				TooltipScrolledFlavorTextBlock = {
-					visible = "[And(StringIsEmpty(Country.Custom('oe_chron_lde_country_desc')), Not(StringIsEmpty(Country.Custom('oe_lde_country_desc'))))]"
-					blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
-					blockoverride "text" {
-						text = "[Country.Custom('oe_lde_country_desc')]"
-					}
-				}
-				TooltipScrolledFlavorTextBlock = {
-					visible = "[And(And(StringIsEmpty(Country.Custom('oe_chron_lde_country_desc')), StringIsEmpty(Country.Custom('oe_lde_country_desc'))), Not(StringIsEmpty(Country.Custom('lde_country_desc'))))]"
-					blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
-					blockoverride "text" {
-						text = "[Country.Custom('lde_country_desc')]"
-					}
-				}
-				TooltipScrolledFlavorTextBlock = {
-					visible = "[And(And(And(StringIsEmpty(Country.Custom('oe_chron_lde_country_desc')), StringIsEmpty(Country.Custom('oe_lde_country_desc'))), StringIsEmpty(Country.Custom('lde_country_desc'))), Not(StringIsEmpty(Country.Custom('oe_lde_country_fallback'))))]"
-					blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
-					blockoverride "text" {
-						text = "[Country.Custom('oe_lde_country_fallback')]"
+						text = "[Country.Custom('oe_lde_hover_country_desc')]"
 					}
 				}
 			}
@@ -527,26 +510,13 @@ template culture_tooltip {
 			}
 
 			# history_entries: 历史介绍；长文在框内滚动，写法同人物模组和原版阶层浮窗
-			# OEBYZ (gen_lde_overlay.py): tiered history blocks (oe_chron_lde_culture_desc -> oe_lde_culture_desc -> lde_culture_desc)
+			# OEBYZ v139.9 (gen_v1399_tooltips.py): oe_lde_hover_culture_desc in oe_lde_hover_merged.txt holds the three tiers
+			# in the old order (Chronicles -> OEBYZ -> Descriptions Expanded); it can be empty, so the visible= stays.
 			TooltipScrolledFlavorTextBlock = {
-				visible = "[Not(StringIsEmpty(Culture.Custom('oe_chron_lde_culture_desc')))]"
+				visible = "[Not(StringIsEmpty(Culture.Custom('oe_lde_hover_culture_desc')))]"
 				blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
 				blockoverride "text" {
-					text = "[Culture.Custom('oe_chron_lde_culture_desc')]"
-				}
-			}
-			TooltipScrolledFlavorTextBlock = {
-				visible = "[And(StringIsEmpty(Culture.Custom('oe_chron_lde_culture_desc')), Not(StringIsEmpty(Culture.Custom('oe_lde_culture_desc'))))]"
-				blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
-				blockoverride "text" {
-					text = "[Culture.Custom('oe_lde_culture_desc')]"
-				}
-			}
-			TooltipScrolledFlavorTextBlock = {
-				visible = "[And(And(StringIsEmpty(Culture.Custom('oe_chron_lde_culture_desc')), StringIsEmpty(Culture.Custom('oe_lde_culture_desc'))), Not(StringIsEmpty(Culture.Custom('lde_culture_desc'))))]"
-				blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
-				blockoverride "text" {
-					text = "[Culture.Custom('lde_culture_desc')]"
+					text = "[Culture.Custom('oe_lde_hover_culture_desc')]"
 				}
 			}
 		}
@@ -724,19 +694,13 @@ template Dynasty_tooltip {
 			# }
 
 			# history_entries: 历史介绍；长文在框内滚动，写法同人物模组和原版阶层浮窗
-			# OEBYZ (gen_lde_overlay.py): tiered history blocks (oe_lde_dynasty_desc -> lde_dynasty_desc)
+			# OEBYZ v139.9 (gen_v1399_tooltips.py): oe_lde_hover_dynasty_desc in oe_lde_overlay.txt holds both tiers in the old
+			# order (OEBYZ -> Descriptions Expanded); it can be empty, so the visible= stays.
 			TooltipScrolledFlavorTextBlock = {
-				visible = "[And(Dynasty.HasDynastyHead, Not(StringIsEmpty(Dynasty.GetDynastyHead.Custom('oe_lde_dynasty_desc'))))]"
+				visible = "[And(Dynasty.HasDynastyHead, Not(StringIsEmpty(Dynasty.GetDynastyHead.Custom('oe_lde_hover_dynasty_desc'))))]"
 				blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
 				blockoverride "text" {
-					text = "[Dynasty.GetDynastyHead.Custom('oe_lde_dynasty_desc')]"
-				}
-			}
-			TooltipScrolledFlavorTextBlock = {
-				visible = "[And(And(Dynasty.HasDynastyHead, StringIsEmpty(Dynasty.GetDynastyHead.Custom('oe_lde_dynasty_desc'))), Not(StringIsEmpty(Dynasty.GetDynastyHead.Custom('lde_dynasty_desc'))))]"
-				blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
-				blockoverride "text" {
-					text = "[Dynasty.GetDynastyHead.Custom('lde_dynasty_desc')]"
+					text = "[Dynasty.GetDynastyHead.Custom('oe_lde_hover_dynasty_desc')]"
 				}
 			}
 		}

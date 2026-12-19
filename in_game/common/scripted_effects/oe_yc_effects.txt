@@ -36,25 +36,25 @@ oe_yc_setup = {
         set_global_variable = { name = oe_yc_n2 value = 0 }
         set_global_variable = { name = oe_yc_lapse2 value = 0 }
     }
-    else = { set_global_variable = { name = oe_yc_end value = 1 } debug_log = "oe_yc: no standing Mongol Yuan (fallen, or not the Mongol dynasty), the line stays off (code 1)" }
+    else = { set_global_variable = { name = oe_yc_end value = 1 } }
 }
 
 # Any scope. End (design 3.1 "每月" item 1, 六.7): the Yuan fell -> 1; 1400.1.1 -> 3; 24 months after the suppression
 # ended with code 2, 3 or 4 -> 2 (with code 1 the line runs on to 1400.1.1, for the restoration).
 oe_yc_end_check = {
-    if = { limit = { OR = { oe_y7_yuan_ok = no has_global_variable = oe_yp_dissolved oe_yp_yuan_fallen = yes } } oe_yc_close = { code = 1 } debug_log = "oe_yc: the line ends (code 1: the Yuan fell)" }
-    else_if = { limit = { current_date >= 1400.1.1 } oe_yc_close = { code = 3 } debug_log = "oe_yc: the line ends (code 3: 1400.1.1)" }
+    if = { limit = { OR = { oe_y7_yuan_ok = no has_global_variable = oe_yp_dissolved oe_yp_yuan_fallen = yes } } oe_yc_close = { code = 1 } }
+    else_if = { limit = { current_date >= 1400.1.1 } oe_yc_close = { code = 3 } }
     else = {
         if = {
             limit = { NOT = { has_global_variable = oe_yc_badm } OR = { global_var:oe_y7_end ?= 2 global_var:oe_y7_end ?= 3 global_var:oe_y7_end ?= 4 } }
             set_global_variable = { name = oe_yc_badm value = global_var:oe_yc_m }
         }
-        if = { limit = { has_global_variable = oe_yc_badm global_var:oe_yc_m >= oe_yc_bad_until } oe_yc_close = { code = 2 } debug_log = "oe_yc: the line ends (code 2: 24 months after the suppression failed)" }
+        if = { limit = { has_global_variable = oe_yc_badm global_var:oe_yc_m >= oe_yc_bad_until } oe_yc_close = { code = 2 } }
     }
 }
 # Any scope (interface: F6's COLLAPSE_HOOKS, hook F6-H). The Yuan has fallen: the line ends with code 1.
 oe_yc_on_yuan_fall = {
-    if = { limit = { has_global_variable = oe_yc_on } oe_yc_close = { code = 1 } debug_log = "oe_yc: the line ends (code 1: the Yuan fell)" }
+    if = { limit = { has_global_variable = oe_yc_on } oe_yc_close = { code = 1 } }
 }
 # Any scope. Close the line with $code$: every modifier of the line comes off the Yuan.
 oe_yc_close = {
@@ -175,7 +175,6 @@ oe_yc_events = {
         set_global_variable = { name = oe_yc_reform value = 2 }
         set_global_variable = { name = oe_yc_y value = oe_yc_year_now }
         oe_yc_add_trust = { amount = 5 }
-        debug_log = "oe_yc: the debate on the paper money did not come in its window: the old notes are kept (reform 2)"
     }
     if = {
         limit = { oe_yc_due_2 = yes current_month > 3 }

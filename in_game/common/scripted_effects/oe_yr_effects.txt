@@ -29,9 +29,8 @@ oe_yr_setup = {
         limit = { current_date < 1373.1.1 oe_yr_yuan_ok = yes }
         set_global_variable = oe_yr_on
         set_global_variable = { name = oe_yr_path value = 0 } set_global_variable = { name = oe_yr_stage value = 0 } set_global_variable = { name = oe_yr_hold value = 0 } set_global_variable = { name = oe_yr_strain value = 0 } set_global_variable = { name = oe_yr_saved value = 0 } set_global_variable = { name = oe_yr_cut value = 0 } set_global_variable = { name = oe_yr_int_d value = 0 } set_global_variable = { name = oe_yr_p3run value = 0 } set_global_variable = { name = oe_yr_shirun value = 0 } set_global_variable = { name = oe_yr_how value = 0 } set_global_variable = { name = oe_yr_ever1 value = 0 } set_global_variable = { name = oe_yr_defer value = 0 } set_global_variable = { name = oe_yr_fields value = 0 } set_global_variable = { name = oe_yr_keju value = 0 } set_global_variable = { name = oe_yr_court_m value = 0 } set_global_variable = { name = oe_yr_p6_defer value = 0 }
-        debug_log = "oe_yr: the line runs (the restoration opens from 1355.1.1 by one of four ways)"
     }
-    else = { set_global_variable = { name = oe_yr_end value = 8 } debug_log = "oe_yr: too late, no suppression line or no Mongol Yuan: the line stays off (code 8)" }
+    else = { set_global_variable = { name = oe_yr_end value = 8 } }
 }
 # Any scope (F6's COLLAPSE_HOOKS; also this line's monthly check). The Yuan has fallen: strip ALL modifiers (including lasting ones).
 oe_yr_on_yuan_fall = {
@@ -50,7 +49,6 @@ oe_yr_finish = {
     if = { limit = { has_global_variable = oe_yr_d1 } remove_global_variable = oe_yr_d1 } if = { limit = { has_global_variable = oe_yr_d2 } remove_global_variable = oe_yr_d2 } if = { limit = { has_global_variable = oe_yr_d3 } remove_global_variable = oe_yr_d3 } if = { limit = { has_global_variable = oe_yr_d4 } remove_global_variable = oe_yr_d4 } if = { limit = { has_global_variable = oe_yr_d5 } remove_global_variable = oe_yr_d5 } if = { limit = { has_global_variable = oe_yr_d6 } remove_global_variable = oe_yr_d6 } if = { limit = { has_global_variable = oe_yr_d7 } remove_global_variable = oe_yr_d7 } if = { limit = { has_global_variable = oe_yr_d8 } remove_global_variable = oe_yr_d8 } if = { limit = { has_global_variable = oe_yr_d9 } remove_global_variable = oe_yr_d9 } if = { limit = { has_global_variable = oe_yr_d10 } remove_global_variable = oe_yr_d10 } if = { limit = { has_global_variable = oe_yr_d11 } remove_global_variable = oe_yr_d11 } if = { limit = { has_global_variable = oe_yr_ask1 } remove_global_variable = oe_yr_ask1 } if = { limit = { has_global_variable = oe_yr_ask5 } remove_global_variable = oe_yr_ask5 } if = { limit = { has_global_variable = oe_yr_ask6 } remove_global_variable = oe_yr_ask6 } if = { limit = { has_global_variable = oe_yr_ask7 } remove_global_variable = oe_yr_ask7 } if = { limit = { has_global_variable = oe_yr_ask10 } remove_global_variable = oe_yr_ask10 } if = { limit = { has_global_variable = oe_yr_ask11 } remove_global_variable = oe_yr_ask11 }
     remove_global_variable = oe_yr_on
     set_global_variable = { name = oe_yr_end value = $code$ }
-    debug_log = "oe_yr: the line ends (code in oe_yr_end)"
 }
 # Any scope. Stage-only modifiers vs all modifiers (including lasting oe_yr_zx_a / oe_yr_zx_b).
 oe_yr_strip = {
@@ -87,7 +85,6 @@ oe_yr_do_open = {
     if = { limit = { country_exists = c:CHI } c:CHI = { set_global_variable = { name = oe_yr_lit0 value = average_country_literacy } } }
     set_global_variable = { name = oe_yr_defer value = 0 }
     set_global_variable = { name = oe_yr_d1 value = 1 }
-    debug_log = "oe_yr: the restoration opens (way [GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_how')|0])"
 }
 # Any scope, monthly once open (design 3.2 steps 4-6).
 oe_yr_step = {
@@ -270,7 +267,6 @@ oe_yr_note_step = {
         set_global_variable = { name = oe_yuan_ev_m value = global_var:oe_yr_m }
         set_global_variable = { name = oe_yr_last value = 7 }
         oe_yr_count = yes
-        debug_log = "oe_yr: the notice of the abandonment (oe_yr.7) sent to CHI"
         if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.7 } }
     }
     else = { change_global_variable = { name = oe_yr_wait add = 1 } }
@@ -510,7 +506,6 @@ oe_yr_fire_1 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 1 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.1 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.1 } }
 }
 oe_yr_fire_2 = {
@@ -519,7 +514,6 @@ oe_yr_fire_2 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 2 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.2 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.2 } }
 }
 oe_yr_fire_3 = {
@@ -528,7 +522,6 @@ oe_yr_fire_3 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 3 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.3 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.3 } }
 }
 oe_yr_fire_4 = {
@@ -537,7 +530,6 @@ oe_yr_fire_4 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 4 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.4 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.4 } }
 }
 oe_yr_fire_5 = {
@@ -546,7 +538,6 @@ oe_yr_fire_5 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 5 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.5 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.5 } }
 }
 oe_yr_fire_6 = {
@@ -555,7 +546,6 @@ oe_yr_fire_6 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 6 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.6 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.6 } }
 }
 oe_yr_fire_7 = {
@@ -564,7 +554,6 @@ oe_yr_fire_7 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 7 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.7 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.7 } }
 }
 oe_yr_fire_8 = {
@@ -573,7 +562,6 @@ oe_yr_fire_8 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 8 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.8 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.8 } }
 }
 oe_yr_fire_9 = {
@@ -582,7 +570,6 @@ oe_yr_fire_9 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 9 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.9 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.9 } }
 }
 oe_yr_fire_10 = {
@@ -591,7 +578,6 @@ oe_yr_fire_10 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 10 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.10 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.10 } }
 }
 oe_yr_fire_11 = {
@@ -600,7 +586,6 @@ oe_yr_fire_11 = {
     set_global_variable = { name = oe_yr_wait value = 0 }
     set_global_variable = { name = oe_yr_last value = 11 }
     oe_yr_count = yes
-    debug_log = "oe_yr: event oe_yr.11 sent to CHI"
     if = { limit = { country_exists = c:CHI } c:CHI = { trigger_event_non_silently = oe_yr.11 } }
 }
 
@@ -637,7 +622,7 @@ oe_yr_ev_pick = {
     remove_global_variable = oe_yr_pick
 }
 # Any scope. One debug_log line with the readouts (button yrlog).
-oe_yr_log = { debug_log = "oe_yr m=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_m')|0] end=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_end')|0] how=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_how')|0] path=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_path')|0] stage=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_stage')|0] ok=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_ok')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_need')|0] hold=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_hold')|0] strain=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_strain')|0] saved=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_saved')|0] items=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_items')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_items2')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_items3')|0] sigs=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_sigs')|0] fields=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_fields')|0] keju=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_keju')|0] courtm=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_courtm')|0] cut=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_cut')|0] int%=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_int100')|0] intd%=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_intd100')|0] mods=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_mods')|0] prov=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_prov')|0] target=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_target')|0] yc=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_yc')|0] yh=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_yh')|0] yw=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_yw')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_ywact')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_ywgr')|0] ca=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_ca')|0] y7=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_phase')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_y7end')|0] shi=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_shi')|0] dadu=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_dadu')|0] sv=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_sv')|0] han=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_han')|0] mk=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_mkpol')|0] lit=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_lit')|0]/[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_lit0')|0] note=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_note')|0] why=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_why')|0] wait=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_wait')|0] evm=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_evm')|0] last=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_last')|0]" }
+oe_yr_log = { }
 
 # ---- worker jobs (hidden event oe_yr.20, CHI scope; country var oe_yr_job). No debug_log here (CMDLOG).
 oe_yr_job_1 = { set_global_variable = { name = oe_yr_path value = 1 } set_global_variable = { name = oe_yr_hold value = 0 } set_global_variable = { name = oe_yr_strain value = 0 } if = { limit = { has_global_variable = oe_yr_ask1 } remove_global_variable = oe_yr_ask1 } if = { limit = { has_global_variable = oe_yr_d1 } remove_global_variable = oe_yr_d1 } }
@@ -657,17 +642,17 @@ oe_yr_job_14 = { if = { limit = { NOT = { has_global_variable = oe_yr_keju } } s
 oe_yr_job_15 = { set_global_variable = { name = oe_yr_keju_m value = global_var:oe_yr_m } if = { limit = { has_global_variable = oe_yr_ask10 } remove_global_variable = oe_yr_ask10 } if = { limit = { has_global_variable = oe_yr_d10 } remove_global_variable = oe_yr_d10 } }
 
 # ---- TEST ONLY (DEV_LINES; the current player's country scope)
-oe_yr_test_me_1 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } if = { limit = { has_global_variable = oe_yr_on NOT = { has_global_variable = oe_yr_opened } } oe_yr_test_open = yes } oe_yr_fire_1 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.1 not sent" } }
-oe_yr_test_me_2 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_2 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.2 not sent" } }
-oe_yr_test_me_3 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_3 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.3 not sent" } }
-oe_yr_test_me_4 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_4 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.4 not sent" } }
-oe_yr_test_me_5 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_5 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.5 not sent" } }
-oe_yr_test_me_6 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_6 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.6 not sent" } }
-oe_yr_test_me_7 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_7 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.7 not sent" } }
-oe_yr_test_me_8 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_8 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.8 not sent" } }
-oe_yr_test_me_9 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_9 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.9 not sent" } }
-oe_yr_test_me_10 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_10 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.10 not sent" } }
-oe_yr_test_me_11 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_11 = yes } else = { debug_log = "oe_yr TEST: the current player is not the Yuan (switch with tag CHI first); event oe_yr.11 not sent" } }
+oe_yr_test_me_1 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } if = { limit = { has_global_variable = oe_yr_on NOT = { has_global_variable = oe_yr_opened } } oe_yr_test_open = yes } oe_yr_fire_1 = yes } else = { } }
+oe_yr_test_me_2 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_2 = yes } else = { } }
+oe_yr_test_me_3 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_3 = yes } else = { } }
+oe_yr_test_me_4 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_4 = yes } else = { } }
+oe_yr_test_me_5 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_5 = yes } else = { } }
+oe_yr_test_me_6 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_6 = yes } else = { } }
+oe_yr_test_me_7 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_7 = yes } else = { } }
+oe_yr_test_me_8 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_8 = yes } else = { } }
+oe_yr_test_me_9 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_9 = yes } else = { } }
+oe_yr_test_me_10 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_10 = yes } else = { } }
+oe_yr_test_me_11 = { if = { limit = { tag = CHI is_ai = no } set_global_variable = { name = oe_yr_m value = oe_yr_m_now } oe_yr_fire_11 = yes } else = { } }
 oe_yr_test_start = {
     oe_yr_test_clear = yes
     oe_yr_setup = yes
@@ -675,7 +660,7 @@ oe_yr_test_start = {
 }
 oe_yr_test_month = {
     if = { limit = { OR = { has_global_variable = oe_yr_on has_global_variable = oe_yr_note } } oe_yr_monthly = yes oe_yr_log = yes }
-    else = { debug_log = "oe_yr TEST: the line is not running (press yrstart first)" }
+    else = { }
 }
 oe_yr_test_open = {
     if = {
@@ -707,33 +692,30 @@ oe_yr_test_ok = {
 }
 oe_yr_test_stage1 = {
     if = { limit = { has_global_variable = oe_yr_on global_var:oe_yr_stage ?= 0 NOT = { global_var:oe_yr_path ?= 0 } } oe_yr_pass_1 = yes }
-    else = { debug_log = "oe_yr TEST: needs a running line with a road at stage 0 (yrstart, yrpath1 or yrpath2)" }
+    else = { }
     oe_yr_log = yes
 }
 oe_yr_test_stage2 = {
     if = { limit = { has_global_variable = oe_yr_on global_var:oe_yr_stage ?= 0 NOT = { global_var:oe_yr_path ?= 0 } } oe_yr_pass_1 = yes }
     if = { limit = { has_global_variable = oe_yr_on global_var:oe_yr_stage ?= 1 NOT = { global_var:oe_yr_path ?= 0 } } oe_yr_pass_2 = yes }
-    else = { debug_log = "oe_yr TEST: needs a running line with a road at stage 0 or 1 (yrstart, yrpath1 or yrpath2)" }
+    else = { }
     oe_yr_log = yes
 }
 oe_yr_test_strain = { set_global_variable = { name = oe_yr_strain value = 11 } oe_yr_log = yes }
 oe_yr_test_fail = {
     if = { limit = { oe_yr_open = yes } oe_yr_abort = { why = 1 } }
-    else = { debug_log = "oe_yr TEST: the restoration is not open (yrstart, yropen)" }
+    else = { }
     oe_yr_log = yes
 }
 oe_yr_test_disarray = {
-    debug_log = "oe_yr probe before: mods=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_mods')|0] (tens = disarray)"
     if = { limit = { country_exists = c:CHI } c:CHI = { if = { limit = { has_country_modifier = chi_administration_in_disarray } remove_country_modifier = chi_administration_in_disarray } } }
-    debug_log = "oe_yr probe after: mods=[GetCountry('CHI').MakeScope.ScriptValue('oe_yr_rd_mods')|0] (look again after the month turns)"
 }
 oe_yr_test_policy = {
     if = {
         limit = { country_exists = c:CHI international_organization:middle_kingdom ?= { leader_country = c:CHI } }
         c:CHI = { international_organization:middle_kingdom = { add_policy_to_international_organization = policy:focus_on_classics } }
-        debug_log = "oe_yr probe: focus_on_classics added to the Middle Kingdom (look at the organisation's policies)"
     }
-    else = { debug_log = "oe_yr probe: the Yuan does not lead the Middle Kingdom" }
+    else = { }
 }
 oe_yr_test_clear = {
     oe_yr_fall_back_all = yes
@@ -810,5 +792,4 @@ oe_yr_test_clear = {
 }
 oe_yr_test_reset = {
     oe_yr_test_clear = yes
-    debug_log = "oe_yr TEST: cleared; the line starts again next month"
 }
