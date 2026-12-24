@@ -13,19 +13,28 @@ oe_byz_bootstrap_roman_world_land = {
     }
 }
 
-# Any scope. Idempotent Day-1 1453 streamlined core IO bootstrap (keeps all_eras 100% standalone-safe
+# Any scope. Idempotent day-1 streamlined core IO bootstrap of the 1444, 1445 and 1460 starts (keeps all_eras 100% standalone-safe
 # without OEBYZ IO types in setup/1453/15_international_organizations.txt).
 # Opens Imperial Pillars (auth 20, opinion 40, 4 initial laws, 0 1337 ruler_term chain),
 # 1453 Roman World (16 verified active tags, excluding MOR), and Court Offices (skipping 1337 characters).
 # Does NOT create oe_byz_bank_org or oe_byz_policy_org on Day 1 (unlocked via post-Siege milestone decision).
 oe_byz_1453_bootstrap_core_ios = {
     oe_ml_mark_start = yes
+    # Hooks of the same moment run in no fixed order, so the start year is recorded here too (once per game).
+    if = {
+        limit = { NOT = { has_global_variable = oe_start_year } }
+        set_global_variable = { name = oe_start_year value = current_year }
+    }
     if = {
         limit = {
             NOT = { oe_start_is_1337 = yes }
-            current_year = 1453
+            oe_start_is_1444_family = yes
             country_exists = c:BYZ
-            NOT = { has_global_variable = oe_wp3_1453_bootstrapped }
+            # the after-lobby call repeats the work when the pillars could not be founded at game start
+            OR = {
+                NOT = { has_global_variable = oe_wp3_1453_bootstrapped }
+                NOT = { exists = international_organization:oe_byz_empire_pillars }
+            }
         }
         set_global_variable = { name = oe_wp3_1453_bootstrapped value = 1 }
         oe_phoenix_empire_sync = yes
@@ -99,7 +108,7 @@ oe_byz_1453_found_morea_theme = {
         limit = {
             oe_is_phoenix_empire = yes
             NOT = { oe_start_is_1337 = yes }
-            current_year = 1453
+            oe_start_is_1444_family = yes
             exists = international_organization:oe_byz_empire_pillars
             NOT = { has_variable = oe_wp3_1453_morea_founded }
             location:corinth = {

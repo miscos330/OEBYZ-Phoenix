@@ -20,12 +20,31 @@ oe_start_is_1337 = {
     has_global_variable = oe_start_1337
     global_var:oe_start_1337 = 1
 }
+# Any scope. This game began at one of the starts of 1444-1460 (1444.11.11, What-If 1445.1.1, What-If 1460.5.29).
+# oe_start_year is recorded once on day 1, so a game that reaches these years from an earlier start never matches.
+oe_start_is_1444_family = {
+    has_global_variable = oe_start_year
+    OR = {
+        global_var:oe_start_year = 1444
+        global_var:oe_start_year = 1445
+        global_var:oe_start_year = 1460
+    }
+}
 # Any scope. Byzantine streamlined core systems (Imperial Pillars, Court Offices, Themes, Roman World,
 # Chronicle, Senate Regions) are active: at the 1337 start or whenever oe_byz_empire_pillars exists
-# (1453 Day-1 streamlined core or 1648/1776 restored BYZ dynamic bootstrap).
+# (day-1 streamlined core of the 1444-1460 starts, or the dynamic bootstrap of a restored BYZ).
 oe_byz_core_active = {
     OR = {
         oe_start_is_1337 = yes
         exists = international_organization:oe_byz_empire_pillars
+    }
+}
+# Any scope. The opening years of the 1444-1460 starts (up to two years after the start), while the Exodus choice is made.
+oe_start_1444_family_opening = {
+    has_global_variable = oe_start_year
+    OR = {
+        AND = { global_var:oe_start_year = 1444 current_year <= 1446 }
+        AND = { global_var:oe_start_year = 1445 current_year <= 1446 }
+        AND = { global_var:oe_start_year = 1460 current_year <= 1462 }
     }
 }

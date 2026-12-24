@@ -1,13 +1,37 @@
-# 凤凰计划 Project Phoenix — v140.1（EU5 1.4.10）
+# 凤凰计划 Project Phoenix — v140.2（EU5 1.4.10）
 
 - 适配 / Built for: Europa Universalis V 1.4.10「Río Salado」（官方 DLC 全开 / official DLC enabled）
 - 不兼容旧存档，请新开一局。/ Not compatible with old saves; please start a new game.
 - 加载顺序：主模组（最前）→ 全时代编年史 → 国家命运二选一（3845632867 与 3845632818 不能同时启用）→ 地图主题（最多选 1）→ Glorp UI 兼容桥接（最后）。
   Load order: main mod (first) -> Chronicles -> National Destinies, pick one (3845632867 or 3845632818, never both) -> one map style at most -> Glorp UI bridge (last).
-- 本次的命名、国家简介与拿破仑法国等修正都需要全时代编年史（3844848618），只启用主模组不会生效。
-  The naming, country description and Napoleonic France fixes of this update need Chronicles (3844848618); they take effect only with Chronicles enabled.
+- 下面“全时代编年史中的修正”一节的内容需要全时代编年史（3844848618），只启用主模组不会生效。
+  The changes listed under “Fixes in Chronicles” need Chronicles (3844848618); they take effect only with Chronicles enabled.
 
 ## 主模组本包的改动 / Changes in this package
+
+### v140.2（只实机检查过开局第一天 / only day one checked in game）
+
+全部 18 个开局（含 4 个“如果”开局）都在游戏里载入并检查过第一天，查出的主要问题已修正；第一天以后的进程、事件和决议未实机复测。
+All 18 starts (the 4 What-If starts included) were loaded in game and checked on day one, and the main faults found were fixed; later play, events and decisions have not been re-tested in game.
+
+- 1444、“如果”1444 和“如果”1460 开局：拜占庭第一天就建立帝国柱石、罗马世界、宫廷官职和摩里亚军区。
+  1444, What-If 1444 and What-If 1460 starts: Byzantium sets up the Imperial Pillars, the Roman World, court offices and the Theme of Morea on day one.
+- 十字军战争现在允许白和平，僵持时可以谈和收场。
+  Crusade wars now allow a white peace, so a stalemate can be ended by negotiation.
+- “要求改信”现在让本国王冠或贵族阶层的人物改信当前国教，以前固定改信正教。
+  "Demand Conversion" now converts a Crown or Nobility character of your own country to the current state religion; before, it always converted to Orthodoxy.
+- 1337 开局：拜占庭、保加利亚和塞尔维亚恢复原版的历代君主与君主序号，拜占庭的名单从约维安（363 年）列起。
+  1337 start: Byzantium, Bulgaria and Serbia have the original game's ruler histories and regnal numbers again; the Byzantine list begins with Jovian (363).
+- 设了兵力目标的军区，金币不足 1000 时每年也会补最多 3 个单位，付款后至少留 100 金币；上月亏损时不补。
+  Military districts with a force target add up to three units a year even with less than 1,000 gold, keeping at least 100 gold; they still wait if last month ran a deficit.
+- 修正一批断开的事件链，以及过早触发而丢失、或会出现两次的事件；“凤凰命运”灾难面板的提示显示国家名称。
+  A number of broken event chains repaired, as well as events that were lost by coming too early or could appear twice; the tooltip in the Fate of the Phoenix disaster panel shows the country's name.
+- 两张拜占庭事件插图里，圣索菲亚大教堂旁不再出现宣礼塔；主菜单画面中帝国战舰的帆上不再有形似新月的图案。
+  Hagia Sophia no longer has minarets in two Byzantine event pictures; the sail of the imperial flagship on the start screen no longer carries a crescent-like mark.
+- 三条目前没有效果的游戏规则（第四罗马·新极乐世界、罗马近卫大区、军区财政深度）在说明里写明；“浪漫架空”规则不再提到不会发生的瓦尔纳胜局。
+  Three game rules that currently have no effect (Nova Elysia, Praetorian Prefectures, Theme Fiscal Depth) now say so; the Romantic Unleashed rule no longer mentions a Varna victory that cannot happen.
+- 清理界面文字里的内部编号和技术用语，改正一批错字与译名。
+  Internal codes and technical wording removed from the interface, and a number of typos and names corrected.
 
 ### v140.0–v140.1（未实机复测 / not re-tested in game）
 
@@ -42,6 +66,42 @@ The changes below have not been re-tested in game (offline checks only; the game
 
 只在同时启用编年史时生效。/ Active only with Chronicles enabled.
 
+### v140.2（只实机检查过开局第一天 / only day one checked in game）
+
+全部 18 个开局（含 4 个“如果”开局）都在游戏里载入并检查过第一天，查出的主要问题已修正；第一天以后的进程、事件和决议未实机复测。
+All 18 starts (the 4 What-If starts included) were loaded in game and checked on day one, and the main faults found were fixed; later play, events and decisions have not been re-tested in game.
+
+- 修复大量事件链中断（后续事件过早触发而丢失，或发给了不相干的国家）；1444 与 1776 开局的世界大事改由对应国家收到，并按年代先后排列。
+  Many broken event chains repaired (follow-up events came too early and were lost, or went to the wrong country); world events of the 1444 and 1776 starts now reach the country they are about, in date order.
+- 从鲜卑到女真、满洲的民族演变与突厥西迁等 10 个事件可以触发了；较早建成“第四罗马”后，会议、西进与奥林匹克事件会随之展开。
+  Ten events on the shaping of peoples, from the Xianbei to the Jurchen and Manchu and the Turkic migration west, can fire; synod, westward and Olympic events follow an early founding of the Fourth Rome.
+- 14 世纪的人物事件不再出现在 1444 年以后的开局；局势“南北朝”及北魏迁都等事件改为从 476 年起，不再出现在 361、395 年。
+  Events about 14th-century figures no longer appear in starts from 1444 on; the Northern and Southern China situation and its Northern Wei events now begin in 476, no longer in 361 or 395.
+- 1644 开局：法国、勃兰登堡和俄国的三个决议会在对应年份出现，此前从不出现。
+  1644 start: three decisions for France, Brandenburg and Russia that never appeared become available in their intended years.
+- 只启用编年史、不启用主模组时，国名不再都带“行中书省”。不支持这样使用，请同时启用主模组。
+  With only Chronicles enabled and no main mod, country names no longer all carry the suffix "行中书省" (Branch Secretariat). This setup is not supported; enable the main mod as well.
+- 1444 开局及“如果”1444、1460 开局：波兰与匈牙利之间的 12 块空地归还波兰、摩尔达维亚和瓦拉几亚，并补上挪威、阿尔卑斯、加泰罗尼亚、格鲁吉亚等地的 30 块空地。361、395、476、532、768（含“如果”）、1644、1776、1821 开局也补上巴尔干、北非、阿尔卑斯和拉普兰等处漏掉归属的地块。
+  1444, What-If 1444 and What-If 1460 starts: the 12 empty locations between Poland and Hungary belong to Poland, Moldavia and Wallachia, and 30 more in Norway, the Alps, Catalonia, Georgia and elsewhere have owners. Missing owners in the Balkans, North Africa, the Alps and Lapland are also filled in for 361, 395, 476, 532, 768 (and its What-If), 1644, 1776 and 1821.
+- “如果”769、1205、1460 开局：东罗马对阿拔斯、拉丁帝国对罗姆、匈牙利对奥斯曼的战争现在从第一天就在进行；以前介绍里写了，但因写法错误没有建立。
+  What-If 769, 1205 and 1460 starts: the wars of Byzantium against the Abbasids, the Latin Empire against Rûm and Hungary against the Ottomans are now under way on day one; the descriptions named them, but a syntax fault kept them from being created.
+- 四个“如果”开局（1460、769、1205、1445）的介绍重写，只写开局时真正有的国家、同盟和战争；1444、1644 开局文字里的旧年份改正。
+  The four What-If starts (1460, 769, 1205, 1445) have new descriptions that only name countries, alliances and wars that are really there; outdated years in the 1444 and 1644 texts corrected.
+- 重画开局界面的 20 面旗帜（高丽、朝鲜、奥斯曼、埃及、希腊、墨西哥、美国、西班牙、阿富汗、哈萨克、阿曼、关宁军），1066 年高丽在地图上用黄地凤旗，1821 年希腊用白地蓝十字旗。哈萨克与关宁军没有可靠记载，用的是合乎时代的普通旗帜；阿富汗旗依据较少。
+  20 start-screen flags redrawn (Goryeo, Joseon, the Ottomans, Egypt, Greece, Mexico, the United States, Spain, Afghanistan, the Kazakhs, Oman and the Guanning army); on the map Goryeo flies a yellow phoenix flag in 1066 and Greece a blue cross on white in 1821. No reliable record exists for the Kazakhs and the Guanning army, so they use plain banners that suit the period; the Afghan flag rests on thin evidence.
+- 1444 与“如果”1460 开局的封面和一张加载图里，圣索菲亚大教堂旁不再出现宣礼塔；新增 2 张加载图（476 年的拉文纳、“如果”1204 年）。
+  Hagia Sophia no longer has minarets on the covers of the 1444 and What-If 1460 starts and in one loading screen; 2 new loading screens (Ravenna in 476, What-If 1204).
+- 1204 开局的金章宗显示本名“璟”；改正靖康年份、昭显世子、英格兰内战时间等史实和译名错误。
+  The Jin emperor Zhangzong shows his own name, Jing (璟), in the 1204 start; several historical and naming errors corrected, such as the length of the English Civil War.
+- 1644 开局：104 个国家的国教按 1644 年 4 月改正（瑞典、丹麦为路德宗，勃兰登堡、苏格兰为加尔文宗，英格兰为圣公宗，朝鲜为三教等），19 处地方的居民信仰随之改正；于利希、贝格归信天主教的诺伊堡公爵，哈尔伯施塔特、明登、卡明尚未归勃兰登堡，不来梅、费尔登仍在丹麦一方，普法尔茨的选帝侯席位已转给巴伐利亚；朝鲜、德川幕府、大清第一天就显示各自国名。
+  1644 start: the state religion of 104 countries follows April 1644 (Sweden and Denmark Lutheran, Brandenburg and Scotland Calvinist, England Anglican, Joseon Sanjiao, and others), and so do the people of 19 places; Jülich and Berg belong to the Catholic duke of Neuburg, Halberstadt, Minden and Cammin are not yet Brandenburg's, Bremen and Verden stand with Denmark, and the Palatine electoral vote has passed to Bavaria; Joseon, the Tokugawa Shogunate and the Great Qing show their names from day one.
+- 1444 开局及“如果”1444、1460 开局：每个开局删去 35 份重复人物（如朱斯蒂尼亚尼、诺塔拉斯、斯弗兰齐斯、普莱松），军队由留下的那一份统领；特莱姆森战争警告、艾登劫掠、佛罗伦萨公会议、瓦尔纳十字军这四件旧事不再误入这些开局（其余十四、十五世纪初的旧事件仍会逐年补发，留待下一版处理），1446 年以后的开局不再出现创制训民正音的事件；1444 年的君士坦丁堡牧首为格里高利三世。
+  1444, What-If 1444 and What-If 1460 starts: 35 duplicate characters removed from each (such as Giustiniani, Notaras, Sphrantzes and Plethon), their armies led by the one who stays; four matters of the past (the Tlemcen war alert, the Aydin raids, the Council of Florence, the Varna crusade) no longer come up in these starts (other events of the 14th and early 15th century still arrive year by year; that is left for the next version), and the creation of Hangul no longer comes up in starts from 1446 on; Gregory III is Patriarch of Constantinople in 1444.
+- 867、1066 开局：不再由当时尚未出生的人物当君主；867 至 1205 年的开局里，马库里亚是信奉基督合性派的王国；1204、1205 年的萨克森与不伦瑞克信奉天主教；1066 年改正八个部落国名，条顿和奥地利不再作为没有政体的国家出现。
+  867 and 1066 starts: countries are no longer ruled by people who were not yet born; Makuria is a Miaphysite Christian kingdom in the starts from 867 to 1205; Saxony and Brunswick are Catholic in 1204 and 1205; eight tribal names corrected in 1066, where the Teutonic Order and Austria no longer exist as countries without a government.
+- 361、532 开局：已在进行的战争里，附庸会随宗主参战。1337 年以外的开局，只要正统大公教会的东罗马控制君士坦丁堡，当地牧首就会坐上五大牧首区的席位。
+  361 and 532 starts: subjects take part in the wars already under way. In starts other than 1337, the Patriarch of Constantinople takes his seat in the pentarchy when an Orthodox Eastern Rome holds the city.
+
 ### v140.0–v140.1（未实机复测 / not re-tested in game）
 
 以下改动未实机复测（只做了离线检查，没有启动游戏）。
@@ -51,8 +111,8 @@ The changes below have not been re-tested in game (offline checks only; the game
   v140.1: the 1644 start's rulers, heirs and consorts follow the situation of April 1644, with new country descriptions and a set of events after 1644; Hesse-Kassel and Mantua start under the regency of the young rulers' mothers.
 - v140.1：867 开局补写 25 国简介与一组事件；1066 开局补写 25 国简介与一组事件，补齐多位继承人。
   v140.1: 25 new country descriptions and a set of events for the 867 start; 25 new country descriptions and a set of events for the 1066 start, with several heirs added.
-- v140.1：1444 开局与“如果”1444、1460 开局修正君主、继承人、配偶与摄政，“如果”开局（768、1204、1444、1460）补写国家简介（1444 年卡斯蒂利亚王后为阿拉贡的玛丽亚，1460 年教宗以教名“庇护”显示）；532、632、768 开局补写简介与事件；1776、1821 开局修正继承与人物（1821 年加拿大的继承人为拉姆齐勋爵乔治）。
-  v140.1: the 1444, What-If 1444 and What-If 1460 starts get corrected rulers, heirs, consorts and regencies, and the What-If starts (768, 1204, 1444, 1460) get new country descriptions (Maria of Aragon is queen of Castile in 1444, the pope shows under his papal name, Pius, in 1460); new descriptions and events for 532, 632 and 768; corrected successions and characters for 1776 and 1821 (George, Lord Ramsay is the heir of Canada in 1821).
+- v140.1：1444 开局与“如果”1444、1460 开局修正君主、继承人、配偶与摄政，“如果”开局（768、1204、1444、1460）补写国家简介（1444 年卡斯蒂利亚王后为阿拉贡的玛丽亚，1460 年教宗以教名“庇护”显示）；532、632、768 开局补写简介与事件；1776、1821 开局修正继承与人物。
+  v140.1: the 1444, What-If 1444 and What-If 1460 starts get corrected rulers, heirs, consorts and regencies, and the What-If starts (768, 1204, 1444, 1460) get new country descriptions (Maria of Aragon is queen of Castile in 1444, the pope shows under his papal name, Pius, in 1460); new descriptions and events for 532, 632 and 768; corrected successions and characters for 1776 and 1821.
 - v140.1：事件文字不再把事件之后才发生的结局写成既成事实；新写的开局简介（532 除外）只在开局当年和次年显示。
   v140.1: event texts no longer state outcomes that came after the event as settled fact; the new start descriptions (except 532) show only in the start year and the year after.
 - v140.1：532 开局改为 532 年 6 月 16 日，即北魏孝武帝元修即位之后；当年 1 月的尼卡暴动作为已平定的背景，东罗马在这个开局里不再经历它（更早的开局玩到 532 年仍会发生）。
