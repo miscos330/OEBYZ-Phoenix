@@ -1,5 +1,138 @@
 # 凤凰计划更新日志 / Project Phoenix Changelog
 
+## v140.3（2026-12-25）
+
+适配 **EU5 1.4.10** ｜ 在 v140.2 基础上的更新 ｜ **不兼容旧版本存档，请新开一局** ｜ 编年史需要主模组
+Built for **EU5 1.4.10** | update on top of v140.2 | **Not compatible with old saves; please start a new game** | Chronicles needs the main mod
+
+**实机情况 / Test status：** v140.3 的全部 18 个开局都已实机载入并检查过第一天；第一天以后的进程、事件和决议，v139.8 以来的改动都未实机复测。
+All 18 starts of v140.3 were loaded in game and checked on day one; for later play, events and decisions, the changes since v139.8 have not been re-tested in game.
+
+### 1444 开局（编年史） / The 1444 start (Chronicles)
+
+本节改动只实机检查过开局第一天，之后的内容未实机复测。
+Only day one of each start was checked in game for the changes in this section; later play is not yet tested in game.
+
+- 开局时有具名君主、主教或大名在位的国家由 190 个增加到 379 个，例如不来梅的格哈德三世、莫斯巴赫的奥托一世、大内教弘和伊达持宗；另有 10 国由摄政代未亲政的继承人执政，其余国家仍由随机人物统治。
+  379 countries, up from 190, now open with a named king, bishop or daimyo, such as Gerhard III of Bremen, Otto I of Mosbach, Ōuchi Norihiro and Date Mochimune; 10 more open with an heir under a regent, and the others still get a random ruler.
+- 喀山、大帐汗国、格鲁吉亚、洛林、蒙费拉和马六甲换成当年在位的君主；澜沧、兰纳、勃固、阿达尔、希尔凡和施蒂里亚不再由随机人物统治。
+  Kazan, the Great Horde, Georgia, Lorraine, Montferrat and Malacca have the ruler of that year; Lan Xang, Lan Na, Pegu, Adal, Shirvan and Styria no longer get a random one.
+- 日本、大越和细川家由幼主加摄政开局，不再由摄政本人当君主；斯波家也由幼主加摄政开局，不再由随机人物统治。约翰八世、穆拉德二世、亨利六世、查理七世等君主有了正确的称号序数。
+  Japan, Dai Viet and the Hosokawa clan open with a child and a regent, instead of the regent as ruler; the Shiba clan also opens with a child and a regent, instead of a random ruler. John VIII, Murad II, Henry VI, Charles VII and others carry the right number.
+- 272 个地点的归属有变，其中 71 个不再属于任何国家：摩里亚的 12 个奥斯曼地点归拜占庭，莫东、纳夫普利翁、阿尔戈斯和内格罗蓬特归威尼斯，波斯中部归帖木儿，休达归葡萄牙，贝里克与罗克斯堡归英格兰，发罗拉归奥斯曼，培拉特归阿尔巴尼亚；纳瓦拉、普斯科夫和博洛尼亚拥有自己的首都。
+  The ownership of 272 locations has changed, and 71 of them no longer belong to any country: 12 Ottoman locations in the Morea are Byzantine, Modon, Nafplio, Argos and Negroponte Venetian, central Persia Timurid, Ceuta Portuguese, Berwick and Roxburgh English, Vlorë Ottoman and Berat Albanian; Navarre, Pskov and Bologna own their capitals.
+- 40 个主教国与修道院国由君主制改为神权制，35 个自由市、瑞士州等改为共和制；另有 55 个国家由部落制改为君主制，例如贝宁、奥约、卢旺达和达荷美。去掉当时并不存在的奇里乞亚、穆苏努里、卡西姆、维滕贝格和莱比锡。
+  40 prince-bishoprics and abbeys are theocracies instead of monarchies, and 35 free cities, Swiss cantons and others are republics; another 55 countries, such as Benin, Oyo, Rwanda and Dahomey, are monarchies instead of tribes. Cilicia, the Musunuri, Qasim, Wittenberg and Leipzig, which did not exist at the time, are gone.
+- 金玺诏书生效，天朝体系有了法律；格鲁吉亚、亚美尼亚和亚历山大里亚有自己的牧首区；朝鲜奉三教；图林根由萨克森的威廉三世统治；苏格兰首都为爱丁堡；圣人名单里的 16 位圣人恢复。
+  The Golden Bull is in force and the Middle Kingdom has its laws; Georgia, Armenia and Alexandria have patriarchates of their own; Korea follows Sanjiao; William III of Saxony rules Thuringia; Scotland's capital is Edinburgh; the 16 saints on the list are back.
+- 君士坦丁堡围城的局势从 1451 年起才出现，此前 1444 年就会出现；围城事件要等拜占庭与奥斯曼交战。
+  The situation on the siege of Constantinople now waits until 1451 instead of 1444, and the siege events wait for a war between Byzantium and the Ottomans.
+- 1444 年及以后的开局不再补发一大批开局以前的旧事件；凡尔赛、西班牙大方阵等后世决议不再在 1444 年开放。
+  Starts from 1444 on no longer replay a large number of events from before their first day; decisions of later centuries, such as Versailles or the Spanish tercios, are no longer open in 1444.
+
+### 架空开局（编年史） / The What-If starts (Chronicles)
+
+本节改动只实机检查过开局第一天，之后的内容未实机复测。
+Only day one of each start was checked in game for the changes in this section; later play is not yet tested in game.
+
+- 1445 开局改名为“洋海大明与日落彼岸”，内容重做：大明没有拆散郑和的船队，开局就有六艘宝船；旧港仍是大明的宣慰司；古里是独立国家；满剌加、苏木都剌、古里和霍尔木兹有大明商馆。除古里外，疆域与 1444 开局相同。
+  The 1445 start is now called “Ocean-Going Ming & the Sunset Shore” and has new content: the Ming never broke up Zheng He's fleet and open with six treasure ships; Old Harbour (Palembang) is still a Ming commission; Calicut is a country of its own; Ming trade offices stand in Malacca, Samudera, Calicut and Hormuz. Apart from Calicut, the borders are those of the 1444 start.
+- 1445 开局：新增 19 个事件，讲述船队的去留、北方的也先、旧港的继承、第二次渡过东边大洋，以及阿兹特克与印加的应对。
+  1445 start: 19 new events on the future of the fleet, Esen in the north, the succession at Old Harbour, a second crossing of the eastern ocean, and how the Aztecs and the Inca answer.
+- 1445 开局：阿兹特克与印加不再一开局就知道欧洲，两国因一艘漂来的明船而结盟。47 国有了这个开局专属的介绍；普通 1444 开局不再在 1445 年显示它们。
+  1445 start: the Aztecs and the Inca no longer know Europe from day one; a drifting Ming ship has made them allies. 47 countries have descriptions written for this start, and the ordinary 1444 start no longer shows them during 1445.
+- 1445 开局不再把土木之变、皇帝被俘和北京保卫战当作固定剧情，北方边镇有自己的结局。
+  The 1445 start no longer tells the Tumu crisis, the captured emperor and the defence of Beijing as fixed events; the northern garrisons have an ending of their own.
+- 1460 开局有了自己的 1460 年 5 月地图，与 1444 开局有 386 个地点归属不同：塞尔维亚和雅典归奥斯曼，诺曼底与加斯科涅归法兰西，但泽与托伦归波兰，波斯中西部归黑羊。
+  The 1460 start has its own map of May 1460, with 386 locations owned differently from the 1444 start: Serbia and Athens are Ottoman, Normandy and Gascony French, Danzig and Thorn Polish, and central and western Persia belongs to the Qara Qoyunlu.
+- 1460 开局：有具名君主在位的国家由 173 个增加到 365 个；5 支军队不再由已故的将领带领；新增 15 国介绍。
+  1460 start: 365 countries, up from 173, open with a named ruler; five armies are no longer led by generals who were dead by then; 15 countries have a new description.
+- 1460 开局的首日事件只发给相关的 13 国：拜占庭、奥斯曼、威尼斯、热那亚、卡斯蒂利亚、葡萄牙、阿拉贡、匈牙利、波兰、阿尔巴尼亚、特拉比松、医院骑士团和教皇国；拜占庭、奥斯曼、海上强国和陆上盟友各有自己的文字与选项。
+  The opening event of the 1460 start goes only to the 13 countries concerned: Byzantium, the Ottomans, Venice, Genoa, Castile, Portugal, Aragon, Hungary, Poland, Albania, Trebizond, the Knights and the Papal States; Byzantium, the Ottomans, the sea powers and the land allies each have their own text and choices.
+- 1460 开局：瓦拉几亚只是奥斯曼的附庸，不再同时与匈牙利结盟；瓦尔纳、土木之变和 1453 年围城的旧故事不再重演，围城的局势也不再出现。
+  1460 start: Wallachia is only an Ottoman vassal and no longer allied with Hungary at the same time; the stories of Varna, Tumu and the siege of 1453 no longer play out a second time, and the siege situation does not appear.
+- 1460 开局：去掉四桩配偶已经去世的婚姻；普法尔茨的弗里德里希一世有了父亲路德维希三世。
+  1460 start: four marriages with a spouse who had already died are gone, and Frederick I of the Palatinate now has his father, Louis III.
+- 1205 开局：拉丁帝国从第一天起与法兰西、教皇国结盟。769 开局：东罗马从第一天起与法兰克、教皇国结盟；法兰克和大唐不再与遭东罗马进攻的阿拔斯王朝结盟。
+  1205 start: the Latin Empire is allied with France and the Papal States from day one. 769 start: Byzantium is allied with the Franks and the Papal States from day one, and the Franks and Tang China are no longer allied with the Abbasids, whom Byzantium is attacking.
+
+### 土木之变（编年史，1444 开局） / The Tumu crisis (Chronicles, 1444 start)
+
+本节改动只实机检查过开局第一天，之后的内容未实机复测。
+Only day one of each start was checked in game for the changes in this section; later play is not yet tested in game.
+
+- 新增 18 个事件，从 1449 年前后的贡马之争讲到 1457 年的夺门之变。明朝决定皇帝亲征还是坐镇北京、怎样回师；战败被俘后可以立郕王为景泰帝，也可以赎回皇帝；此后是北京保卫战、太上皇归来和夺门之变：夺门成功则旧帝复位，失败则景泰帝保住皇位。
+  18 new events run from the quarrel over tribute horses around 1449 to the coup of 1457. Ming decides whether the emperor takes the field or stays in Beijing, and how he comes home; if he is captured, it can enthrone the Jingtai Emperor or buy the captive back. Then come the defence of Beijing, the return of the old emperor and the coup: if it succeeds, the old emperor takes the throne again; if it fails, the Jingtai Emperor keeps it.
+- 瓦剌有自己的选择：是否南下、是否挟持皇帝进军北京、何时放还。原先重复讲述同一场战事的旧事件不再出现；局势“大明土木堡危机与九边重镇”改名为“瓦剌风暴与九边重镇”。
+  The Oirats make their own choices: whether to ride south, whether to march on Beijing with the captive, and when to release him. Older events that told the same campaign again no longer appear; the situation “The Nine Garrisons & Oirat Storm” has a new Chinese name, while the English one is unchanged.
+- 瓦剌每年决定一次是送还被俘的皇帝还是继续扣留，交战期间不议归还；明朝失去北京后，不再出现南宫与夺门的事件。
+  The Oirats decide once a year whether to send the captive emperor home or keep him, and not in wartime; once Ming loses Beijing, the Southern Palace and coup events no longer appear.
+- 修正原版问题：被俘的中国皇帝还朝后无法复位。
+  Fixed a base game problem: a captured Chinese emperor could not take the throne again after his return.
+
+### 1337 开局 / The 1337 start
+
+本节改动只实机检查过开局第一天，之后的内容未实机复测。
+Only day one of each start was checked in game for the changes in this section; later play is not yet tested in game.
+
+- 更正一批君主与总督，例如维特根施泰因的西格弗里德二世、卡拉特拉瓦的胡安·努涅斯·德·普拉多、安达卢西亚边境的佩德罗·费尔南德斯·德·卡斯特罗；巴达赫尚改为逊尼派国家。
+  A number of rulers and governors corrected, such as Siegfried II of Wittgenstein, Juan Núñez de Prado of Calatrava and Pedro Fernández de Castro on the Andalusian frontier; Badakhshan is a Sunni country.
+- 12 个由上级任命的总督去世后，职位不再传给子女。条顿骑士团的“勃兰登堡辖区”改为“萨克森辖区”，驻地在沃尔芬比特尔。
+  The office of 12 appointed governors no longer passes to their children. The Teutonic “Brandenburg bailiwick” is now the Saxony bailiwick, seated in Wolfenbüttel.
+- 编年史：黑死病、红巾军、金玺诏书、库里科沃等故事不再提前多年出现。
+  Chronicles: stories such as the Black Death, the Red Turbans, the Golden Bull and Kulikovo no longer come up years too early.
+
+### 事件与脚本 / Events and scripts
+
+本节改动只实机检查过开局第一天，之后的内容未实机复测。
+Only day one of each start was checked in game for the changes in this section; later play is not yet tested in game.
+
+- 25 处事件效果（主模组 24 处，编年史 1 处）的通胀数值写大了 100 倍，此前会一次增减 60% 至 300%，现已改正。
+  Inflation was a hundred times too large in 25 event effects (24 in the main mod, 1 in Chronicles), which moved it by 60 to 300 percent at once; this is corrected.
+- 古典晚期开局：匈人、渡过莱茵河、克洛维受洗、查理加冕等事件改在对应的年份出现；“五大牧首区大公会议”局势改为 449–475 年；长安、埃德萨和达拉改到正确的位置，相关成就与任务随之改正。
+  Late Antiquity starts: the Huns, the crossing of the Rhine, the baptism of Clovis, the coronation of Charlemagne and others come in their own years; the situation “Pre-1054 Ecumenical Church Councils” now covers 449–475; Chang'an, Edessa and Dara are in their proper places, and the achievements and missions that use them follow.
+- 395 开局：埃提乌斯和崔浩是有出生年份的孩子，会随年龄成长。
+  395 start: Aetius and Cui Hao are children with proper birth dates and grow up over time.
+- 1644 开局：斐迪南三世的妻子是西班牙的玛丽亚·安娜；荷兰执政和沙皇米哈伊尔也有了各自的妻子。
+  1644 start: Ferdinand III is married to Maria Anna of Spain; the Dutch stadtholder and Tsar Michael now have their wives.
+- 867 开局：诺夫哥罗德与波希米亚以斯拉夫多神教开局。
+  867 start: Novgorod and Bohemia begin as Slavic pagan realms.
+- 361、476、532、1644、1776、1821 开局删去一批重复人物，例如慕容垂、克洛维、陈庆之、克伦威尔、郑成功和梅特涅；1644 年蒂罗尔由克劳迪娅·德·美第奇摄政。各开局仍有一些重复人物，留待以后处理。
+  Many duplicate characters removed from the 361, 476, 532, 1644, 1776 and 1821 starts, such as Murong Chui, Clovis, Chen Qingzhi, Cromwell, Koxinga and Metternich; Claudia de' Medici governs Tyrol as regent in 1644. Some duplicates remain, in these starts too, and are left for later.
+- 1776 开局：法国大革命只讲一次；拒绝的战争不再自动爆发，不让波拿巴掌权时，共和国有自己的结局。路易斯安那购地和 1783 年巴黎和约会转交土地。清朝能遇到鸦片战争、太平天国与自强运动。
+  1776 start: the French Revolution is told once; wars you refuse no longer start by themselves, and the Republic has its own ending when Bonaparte is kept from power. The Louisiana Purchase and the 1783 Peace of Paris transfer land. The Qing can meet the Opium War, the Taiping rising and the Self-Strengthening movement.
+- 第四罗马：宗教会议的事件线不再只出现第一件就中断，与斯巴达尼亚结盟后故事会继续；西进要看实际推进；与文兰的双冠盟约在你提出之后才缔结。
+  Fourth Rome: the church council story no longer stops after its first event, and the story with Spartania goes on after your alliance; the way west follows your real progress; the Dual Crown with Vinland is sealed only after you propose it.
+- 奥斯曼要在拿下君士坦丁堡之后才得到“罗马皇帝”的加成；总督辖区的按钮与实际范围一致，埃及归入北非辖区。
+  The Ottomans get the Kayser-i Rum bonus only once Constantinople is theirs; viceroyalty buttons match the lands they cover, and Egypt belongs to the North African viceroyalty.
+- 编年史的传奇特质按年代、地区和政体出现，例如开局的明英宗不再得到“海上商邦总督”；瓦兰吉佣兵团的事件只在 860–1400 年发给欧洲国家。
+  The legendary traits of Chronicles keep to their period, region and form of government, so the Zhengtong Emperor no longer opens as a merchant republic's governor; the event on the Varangian company goes only to European countries between 860 and 1400.
+- 1445、1460、1205 与 769 开局的专属国家介绍在选国大厅里也会显示。
+  The country descriptions written for the 1445, 1460, 1205 and 769 starts now show in the country selection lobby too.
+- 波斯与帖木儿：在相关事件里拒绝人选或新娘时，不再误伤自己的君主。
+  Persia and the Timurids: turning down a nominee or a bride in the events concerned no longer harms your own ruler.
+
+### 图片 / Pictures
+
+本节改动只实机检查过开局第一天，之后的内容未实机复测。
+Only day one of each start was checked in game for the changes in this section; later play is not yet tested in game.
+
+- 新增 22 张事件插图、修改 4 张旧图，新图包括君士坦丁堡凯旋、大竞技场赛车与骚乱、陆墙竣工、向威尼斯追讨 1204 年旧账、明代守城、黄河决口、萨迦寺、开仓平粜、王室密码室和法兰克诸王；另有一批事件换上与内容相符的图片。
+  22 new event illustrations and 4 reworked older ones; the new ones include the triumph in Constantinople, the Hippodrome races and riots, the restored land walls, the 1204 debt pressed on Venice, the defence of a Ming city, the Yellow River flood, the monastery of Sakya, a public granary, a royal cipher office and the Frankish kings; many other events now use a picture that matches their text.
+- 一百多处粗糙的占位插图换成与内容相符的图片，其余占位图留待以后处理。
+  In more than a hundred places a rough placeholder picture gives way to a scene that fits the text; the remaining placeholders are left for later.
+- 28 项帝国工程和 8 座书院、寺庙换了建筑图标。
+  28 imperial great projects and 8 academies and temples have new building icons.
+- 1453 年以前的主要画面里，圣索菲亚大教堂旁不再出现宣礼塔；少数旧图和图标还没有逐张查过。1445 开局换了书签图。
+  The main pictures set before 1453 no longer show minarets beside Hagia Sophia; a few older pictures and icons have not been checked one by one. The 1445 start has a new bookmark picture.
+- 来自 CK3 模组 Medieval Arts、Cities of Wonder 3、Eastern Roman Great Projects 与 EU4 模组 Great Ming 200 Provinces 的图片已全部换掉。四张东地中海事件插图来自 RICE（Regional Immersion & Cultural Enrichment，创意工坊 2273832430），按其说明署名使用。
+  All pictures taken from the CK3 mods Medieval Arts, Cities of Wonder 3 and Eastern Roman Great Projects and the EU4 mod Great Ming 200 Provinces have been replaced. Four Eastern Mediterranean event pictures come from RICE (Regional Immersion & Cultural Enrichment, Workshop 2273832430) and are used with credit as its page asks.
+
+### 其他子模组 / Other packages
+
+- 国家命运深度整合、国家命运兼容桥、三个地图主题和 Glorp UI 适配只同步版本号，内容不变；未实机复测。
+  National Destinies Deep Integration, the National Destinies bridge, the three map themes and the Glorp UI adaptation only sync the version number, with unchanged content; not yet tested in game.
+
 ## v140.2（2026-12-25）
 
 适配 **EU5 1.4.10** ｜ 在 v140.1 基础上的修复更新 ｜ **不兼容旧版本存档，请新开一局**

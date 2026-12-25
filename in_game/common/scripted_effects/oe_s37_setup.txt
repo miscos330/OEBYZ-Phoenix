@@ -5,6 +5,10 @@ oe_s37_setup_start = {
     if = {
         limit = { current_date = 1337.4.1 country_exists = c:BYZ NOT = { has_global_variable = oe_s37_setup_done } }
         set_global_variable = oe_s37_setup_done
+        if = {
+            limit = { exists = character:jap_toushi exists = character:jap_houjou_hisatoki }
+            character:jap_toushi = { change_father = character:jap_houjou_hisatoki }
+        }
         # Aydin, Saruhan and Karasi were independent in 1337 (vanilla puts them under Germiyan).
         c:GRM ?= {
             if = { limit = { country_exists = c:AYD c:AYD = { is_subject_of = c:GRM } } cancel_subject = c:AYD }

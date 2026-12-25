@@ -206,6 +206,77 @@ oe_rome_province_elect = {
 	}
 }
 
+# Building-type viceroys of 1337 (Delhi, Mamluk, Hungarian, Castilian and Ethiopian offices): an appointed office, not inherited by the holder's children.
+oe_vic_viceroy_appointment = {
+	include_ruler_siblings = yes
+	all_in_country = yes
+	through_female = yes
+	allow_female = no
+	ignore_ruler = yes
+	cached = yes
+	allow_foreign_ruler = no
+
+	allowed_estates = { nobles_estate }
+	heir_is_allowed = {
+	}
+	potential = {
+		OR = {
+			has_reform = government_reform:oe_vic_dlh_iqta_reform
+			has_reform = government_reform:oe_vic_mam_niyabat_reform
+			has_reform = government_reform:oe_vic_hun_voivodate_reform
+			has_reform = government_reform:oe_vic_cas_adelantado_reform
+			has_reform = government_reform:oe_vic_eth_bahr_negash_reform
+		}
+	}
+	locked = {
+		OR = {
+			has_reform = government_reform:oe_vic_dlh_iqta_reform
+			has_reform = government_reform:oe_vic_mam_niyabat_reform
+			has_reform = government_reform:oe_vic_hun_voivodate_reform
+			has_reform = government_reform:oe_vic_cas_adelantado_reform
+			has_reform = government_reform:oe_vic_eth_bahr_negash_reform
+		}
+	}
+	calc = {
+		if = {
+			limit = {
+				exists = root
+			}
+			add = {
+				desc = "HEIR_SELECTION_OLDER_HEIR_DESC"
+				value = character_age
+				multiply = 0.3
+			}
+			add = {
+				desc = "HEIR_SELECTION_TOTAL_ABILITIES"
+				value = total_abilities
+				multiply = 0.1
+			}
+			if = {
+				limit = { modifier:blocked_from_being_ruler = yes }
+				add = {
+					desc = "HEIR_SELECTION_IS_UNSUITED_TO_RULE_DESC"
+					value = -1000
+				}
+			}
+		}
+		# Description shown when no candidate is in scope.
+		if = {
+			limit = {
+				not = { exists = root }
+			}
+			add = {
+				desc = "HEIR_SELECTION_OLDER_HEIR_DESC"
+				value = 0.3
+			}
+			add = {
+				desc = "HEIR_SELECTION_TOTAL_ABILITIES"
+				value = 0.1
+			}
+		}
+	}
+}
+
 # PAUSED 2026-09-24: retained as comments at user request.
 # oe_real_gov_elect = {
 # 	include_ruler_siblings = yes

@@ -80,9 +80,13 @@ oe_wfm_yearly_pulse = {
 		else_if = {
 			limit = {
 				NOT = { has_variable = oe_wfm_ev8_done }
+				NOT = { oe_tumu_older_events_silent = yes } # told by oe_tumu.*
+				NOT = { has_global_variable = oe_v104_if_1444_active } # What-If 1445: Esen and the emperor go another way there (event chain oe_v1403_if4)
 				current_year >= 1449
 				current_year <= 1456
 				owns = location:dadu
+				# In a later start the storm of 1449 needs the Oirats on the map
+				trigger_if = { limit = { has_global_variable = oe_alt_era_start } country_exists = c:OIR }
 				OR = {
 					has_global_variable = oe_alt_era_start
 					has_variable = oe_wfm_ev7_done
@@ -97,13 +101,24 @@ oe_wfm_yearly_pulse = {
 		else_if = {
 			limit = {
 				NOT = { has_variable = oe_wfm_ev10_done }
+				# Start of 1444: after the coup of 1457 and its aftermath
+				trigger_if = { limit = { oe_tumu_is_1444_start = yes } current_year >= 1460 }
+				NOT = { has_global_variable = oe_v104_if_1444_active }
 				current_year >= 1457
 				current_year <= 1464
 				owns = location:dadu
 			}
 			set_variable = { name = oe_wfm_ev10_done value = 1 }
 			set_variable = { name = oe_wfm_pulse_cd value = 1 years = 2 }
-			trigger_event_non_silently = oe_wfm.10
+			# In a later start the coup is either no story at all or told by oe_ae_wp19.2 (start of 1444): only its lasting legacy (.11)
+			if = {
+				limit = { has_global_variable = oe_alt_era_start }
+				set_variable = { name = oe_v70_mch_wfm_c02_s1 value = 1 }
+				trigger_event_non_silently = oe_wfm.11
+			}
+			else = {
+				trigger_event_non_silently = oe_wfm.10
+			}
 		}
 		# Arc 4 (BOTH 1337 and 1453, 1538-1568): Southeast Wokou Contraband & Coastal Crisis chain
 		else_if = {

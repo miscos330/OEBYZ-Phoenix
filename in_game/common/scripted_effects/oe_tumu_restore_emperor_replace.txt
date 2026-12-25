@@ -1,0 +1,23 @@
+﻿# Vanilla common/scripted_effects/character_effects.txt, tumu_crisis_restore_emperor (called by flavor_chi_mon.5, .7 and the
+# peace treaty chi_recapture_emperor). The vanilla version saves the country instead of the captive as scope:target_emperor, so
+# flavor_chi_mon.7 has no person to enthrone, and leaves the modifier "imprisoned" (which blocks a ruler) and the variables behind.
+# The guard on the variable also keeps the second call in the "after" block of flavor_chi_mon.7 from starting that event again.
+REPLACE:tumu_crisis_restore_emperor = {
+	if = {
+		limit = { has_variable = chi_captured_emperor_origin }
+		save_scope_as = target_emperor
+		var:chi_captured_emperor_origin = { save_scope_as = oe_tumu_origin_country }
+		release_character_from_prison_effect = yes
+		move_country = scope:oe_tumu_origin_country
+		if = {
+			limit = { has_variable = tumu_crisis_location_target_on_character }
+			var:tumu_crisis_location_target_on_character = { remove_variable = tumu_crisis_target }
+			remove_variable = tumu_crisis_location_target_on_character
+		}
+		remove_variable = chi_captured_emperor_origin
+		scope:oe_tumu_origin_country = {
+			remove_variable = lost_emperor
+			trigger_event_silently = { id = flavor_chi_mon.7 }
+		}
+	}
+}

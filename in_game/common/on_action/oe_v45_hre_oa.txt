@@ -73,13 +73,13 @@ oe_v45_hre_yearly_pulse = {
 				NOT = { has_variable = oe_v45_hre_ev_cd }
 			}
 			if = {
-				limit = { NOT = { has_variable = oe_v45_hre_ev_11_seen } }
+				limit = { oe_not_before_start = { year = 1555 } NOT = { has_variable = oe_v45_hre_ev_11_seen } }
 				set_variable = { name = oe_v45_hre_ev_11_seen value = 1 }
 				set_variable = { name = oe_v45_hre_ev_cd value = 1 days = 720 }
 				trigger_event_non_silently = oe_v45_hre.11
 			}
 			else_if = {
-				limit = { NOT = { has_variable = oe_v45_hre_ev_14_seen } }
+				limit = { oe_not_before_start = { year = 1618 } NOT = { has_variable = oe_v45_hre_ev_14_seen } }
 				set_variable = { name = oe_v45_hre_ev_14_seen value = 1 }
 				set_variable = { name = oe_v45_hre_ev_cd value = 1 days = 720 }
 				trigger_event_non_silently = oe_v45_hre.14
@@ -93,13 +93,19 @@ oe_v45_hre_yearly_pulse = {
 				NOT = { has_variable = oe_v45_hre_ev_cd }
 			}
 			if = {
-				limit = { NOT = { has_variable = oe_v45_hre_ev_16_seen } }
+				limit = { oe_not_before_start = { year = 1748 } NOT = { has_variable = oe_v45_hre_ev_16_seen } }
 				set_variable = { name = oe_v45_hre_ev_16_seen value = 1 }
 				set_variable = { name = oe_v45_hre_ev_cd value = 1 days = 720 }
 				trigger_event_non_silently = oe_v45_hre.16
 			}
 			else_if = {
-				limit = { NOT = { has_variable = oe_v45_hre_ev_19_seen } }
+				limit = {
+					NOT = { has_variable = oe_v45_hre_ev_19_seen }
+					OR = {
+						has_variable = oe_v45_hre_ev_16_seen
+						current_year >= 1797 # a later start skips the succession of 1740; the congress of Rastatt opened in 1797
+					}
+				}
 				set_variable = { name = oe_v45_hre_ev_19_seen value = 1 }
 				set_variable = { name = oe_v45_hre_ev_cd value = 1 days = 720 }
 				trigger_event_non_silently = oe_v45_hre.19

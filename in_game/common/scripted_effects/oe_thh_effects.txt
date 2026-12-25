@@ -107,7 +107,7 @@ oe_thh_end_OTB3 = {
 			destroy_building_country = c:OTB3
 		}
 	}
-	location:berlin = {
+	location:wolfenbuttel = {
 		if = { limit = { has_building = building_type:oe_thh_ballei_seat_3 } destroy_all_buildings_of_type = building_type:oe_thh_ballei_seat_3 }
 		oe_thh_clear_seat_modifiers = yes
 	}
@@ -231,7 +231,7 @@ oe_thh_init_once = {
 			}
 		}
 	}
-	if = { # OTB3: 勃兰登堡大辖区 (berlin in BRA)
+	if = { # OTB3: 萨克森大辖区 (wolfenbuttel in BRU)
 		limit = { country_exists = c:OTB3 country_exists = c:TEU c:TEU = { religion ?= religion:catholic } NOT = { has_global_variable = oe_thh_ended_otb3 } }
 		c:OTB3 = {
 			if = {
@@ -252,7 +252,7 @@ oe_thh_init_once = {
 			character:oe_thh_dietrich_von_witzleben = { if = { limit = { NOT = { owner ?= c:OTB3 } } move_country = c:OTB3 } }
 			c:OTB3 = { if = { limit = { NOT = { ruler ?= character:oe_thh_dietrich_von_witzleben } } set_new_ruler = character:oe_thh_dietrich_von_witzleben } }
 		}
-		location:berlin = {
+		location:wolfenbuttel = {
 			if = {
 				limit = { has_owner = yes NOT = { has_building = building_type:oe_thh_ballei_seat_3 } }
 				construct_building = {
@@ -382,7 +382,7 @@ oe_thh_cleanup_check = {
 				c:OTB3 = { NOT = { is_subject_of = c:TEU } }
 				AND = {
 					has_global_variable = oe_thh_init_done
-					NOT = { location:berlin = { has_building = building_type:oe_thh_ballei_seat_3 } }
+					NOT = { location:wolfenbuttel = { has_building = building_type:oe_thh_ballei_seat_3 } }
 				}
 			}
 		}
@@ -501,7 +501,7 @@ oe_thh_sync_all_balleien = {
 			clamp_variable = { name = oe_thh_loyalty min = 0 max = 100 }
 			oe_thh_sync_self_tier = yes
 		}
-		location:berlin = {
+		location:wolfenbuttel = {
 			if = {
 				limit = { has_owner = yes has_building = building_type:oe_thh_ballei_seat_3 }
 				oe_thh_clear_seat_modifiers = yes
@@ -589,7 +589,7 @@ oe_thh_dispatch_events = {
 				trigger_event_non_silently = oe_thh.1
 			}
 			else_if = {
-				limit = { NOT = { has_global_variable = oe_thh_ev3_done } current_year >= 1342 country_exists = c:OTB4 c:OTB4 = { is_subject_of = c:TEU } }
+				limit = { NOT = { has_global_variable = oe_thh_ev3_done } current_year >= 1342 oe_not_before_start = { year = 1342 } country_exists = c:OTB4 c:OTB4 = { is_subject_of = c:TEU } }
 				set_global_variable = { name = oe_thh_ev3_done value = 1 }
 				set_variable = { name = oe_thh_ev_cd value = 1 years = 3 }
 				trigger_event_non_silently = oe_thh.3
@@ -601,7 +601,7 @@ oe_thh_dispatch_events = {
 				trigger_event_non_silently = oe_thh.4
 			}
 			else_if = {
-				limit = { NOT = { has_global_variable = oe_thh_ev2_done } current_year >= 1348 }
+				limit = { NOT = { has_global_variable = oe_thh_ev2_done } current_year >= 1348 oe_not_before_start = { year = 1348 } }
 				set_global_variable = { name = oe_thh_ev2_done value = 1 }
 				set_variable = { name = oe_thh_ev_cd value = 1 years = 3 }
 				trigger_event_non_silently = oe_thh.2

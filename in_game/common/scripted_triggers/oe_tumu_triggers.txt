@@ -1,0 +1,19 @@
+﻿# The Tumu crisis is told by one chain (events oe_tumu.1-.18, oe_ae_wp19.2-.3) in the start of November 1444.
+# This trigger marks that start and no other: the 1445 and 1460 What-If starts set the same bookmark flag plus their own.
+# Every older event that tells the same months is guarded with it.
+oe_tumu_is_1444_start = {
+	has_global_variable = oe_1453_bookmark_active
+	NOT = { has_global_variable = oe_v104_if_1444_active }
+	NOT = { has_global_variable = oe_v104_if_1460_active }
+}
+
+# The older events that present Tumu or the siege of Beijing as happening now stay silent where the chain tells them (1444)
+# and where they are eleven years past (What-If start of 1460). They stay silent in the What-If start of 1445 as well: Tumu is no
+# fixed story there, Esen's horses and what follows are told by oe_v1403_if4.3 and .19.
+oe_tumu_older_events_silent = {
+	OR = {
+		oe_tumu_is_1444_start = yes
+		has_global_variable = oe_v104_if_1444_active
+		has_global_variable = oe_v104_if_1460_active
+	}
+}
