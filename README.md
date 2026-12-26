@@ -1,4 +1,4 @@
-# 凤凰计划 Project Phoenix — v140.3（EU5 1.4.10）
+# 凤凰计划 Project Phoenix — v140.4（EU5 1.4.10）
 
 - 适配 / Built for: Europa Universalis V 1.4.10「Río Salado」（官方 DLC 全开 / official DLC enabled）
 - 不兼容旧存档，请新开一局。/ Not compatible with old saves; please start a new game.
@@ -8,6 +8,22 @@
   The changes listed under “Fixes in Chronicles” need Chronicles (3844848618); they take effect only with Chronicles enabled.
 
 ## 主模组本包的改动 / Changes in this package
+
+### v140.4（只实机检查过开局第一天 / only day one checked in the game）
+
+- 实机情况：v140.4 的全部 18 个开局都已实机载入并检查过第一天；第一天以后的进程、事件和决议，v139.8 以来的改动都未实机复测。
+  Test status: All 18 starts of v140.4 were loaded in the game and checked on day one; for later play, events and decisions, the changes since v139.8 have not been re-tested in the game.
+
+- 每年的事件分散到全年，不再挤在同一天弹出（编年史的年度事件相同）。
+  Yearly events are spread over the year instead of arriving on the same day; the same goes for the yearly events of Chronicles.
+- 夏威夷等与旧大陆没有来往的国家不再收到旧大陆的通用事件；尚未与外界接触的美洲国家重新会遇到天花大疫。
+  Hawaii and other realms without contact to the Old World no longer receive its general events; smallpox again reaches American realms that have not yet met the Old World.
+- 私掠许可从 1522 年起出现，只给大西洋沿岸的航海国家。
+  Letters of marque appear from 1522 and only for the seafaring countries of the Atlantic coast.
+- 一批奇观、任务和事件原来指向了同名的另一个地方，现在指向正确的地方：福州、苏州、扬州、汉城、江户、扎达尔、好望角、圣地亚哥-德孔波斯特拉、婆罗浮屠等。
+  A number of wonders, missions and events pointed at another place of the same name and now point at the right one: Fuzhou, Suzhou, Yangzhou, Seoul, Edo, Zadar, the Cape of Good Hope, Santiago de Compostela, Borobudur and others.
+- 日本：黑船 1853 年到来，明治维新 1868 年起。两者只会在能玩到 1871 年底的 1821 开局（需要编年史）里出现。
+  Japan: the Black Ships arrive in 1853 and the Meiji Restoration comes from 1868. Both appear only in the 1821 start, which needs Chronicles and runs to the end of 1871.
 
 ### v140.3（只实机检查过开局第一天 / only day one checked in game）
 
@@ -102,6 +118,122 @@ The changes below have not been re-tested in game (offline checks only; the game
 ## 全时代编年史（3844848618）中的修正 / Fixes in Chronicles (3844848618)
 
 只在同时启用编年史时生效。/ Active only with Chronicles enabled.
+
+### v140.4（只实机检查过开局第一天 / only day one checked in the game）
+
+#### 1644 开局 / The 1644 start
+
+- 疆界全面校正，约 880 个地点换了主人：葡萄牙、荷兰、波兰立陶宛、俄国、丹麦、瑞典、威尼斯、教皇国和奥斯曼等国的城镇归回当时的主人；霍尔木兹、穆伊斯卡诸国、素可泰等 59 个早已消失的国家不再出现。
+  Borders corrected throughout, with about 880 locations under another owner: towns of Portugal, the Netherlands, Poland-Lithuania, Russia, Denmark, Sweden, Venice, the Papal States and the Ottomans are back with their owners of the time, and 59 countries that had long ceased to exist, such as Hormuz, the Muisca states and Sukhothai, are gone.
+- 张献忠开局据守夔州，李定国同在；重庆与成都仍归大明，要由玩家自己夺取。
+  Zhang Xianzhong starts at Kuizhou with Li Dingguo beside him; Chongqing and Chengdu are still Ming and have to be taken.
+- 法国、大清、波斯和萨伏依由幼主在位、摄政当国，不再把摄政当成君主；大清、法国和萨伏依的幼主满十六岁亲政。大清的开局加成在摄政期间同样有效。
+  France, the Qing, Persia and Savoy have a child on the throne and a regent in charge, instead of the regent as monarch; the rulers of the Qing, France and Savoy take over at sixteen. The opening bonus of the Qing also works under the regent.
+- 贝格、热那亚、马耳他、吕贝克、也门、克里米亚、阿洪、巴士拉、黑森-达姆施塔特、森纳尔、凯拉迪以及数个美洲殖民政府换上当时在任的人物；尚未出生的人物已移除，主要君主显示正确的世次。
+  Berg, Genoa, Malta, Lübeck, Yemen, Crimea, Ahom, Basra, Hesse-Darmstadt, Sennar, Keladi and several colonial governments in the Americas are led by the people who held office at the time; people not yet born are gone, and major rulers show their correct regnal numbers.
+- 科尔马是帝国自由市，艾特阿巴斯独立于阿尔及尔，也门以萨那为首都，黑山只有采蒂涅一带。
+  Colmar is a free imperial city, Ait Abbas is independent of Algiers, Sana'a is the capital of Yemen, and Montenegro holds only the Cetinje area.
+- 各国的属国会一同参加三十年战争等正在进行的战事；一批没有依据的同盟已删去；波兰立陶宛开局即采用国王选举。
+  Subjects take part in the Thirty Years' War and the other running wars; a number of alliances without a historical basis are gone; Poland-Lithuania elects its king from the start.
+- 山海关、崇祯去留、英国内战等事件只在相应的时间和局势下出现，南明任务链要到失去北京之后才出现。
+  The events on Shanhai Pass, the Chongzhen Emperor's choice and the English Civil War appear only at the right time and in the right situation, and the Southern Ming mission chain only after Beijing has been lost.
+
+#### 1776 开局 / The 1776 start
+
+- 版图按史实重排，约 380 个地点换了主人，二十多个早已消失的国家不再出现：萨克森坐镇德累斯顿，不伦瑞克和黑森-卡塞尔回到本城，阿尔萨斯归法国，康斯坦茨归奥地利，扎波罗热谢奇已被俄国撤销，巴士拉在波斯手中。
+  The map follows history more closely, with about 380 locations under another owner and more than twenty vanished countries gone: Saxony rules from Dresden, Brunswick and Hesse-Kassel hold their own cities, Alsace is French, Konstanz is Austrian, Russia has dissolved the Zaporozhian Sich, and Basra is in Persian hands.
+- 布宜诺斯艾利斯和蒙得维的亚一带归拉普拉塔总督区；加勒比诸岛各归英、法、荷、丹、西。阿富汗以喀布尔为首都，埃塞俄比亚以贡德尔为首都，也门以萨那为首都；姆班扎刚果重新成为刚果王国的首都（1821 开局相同）。
+  Buenos Aires and the Banda Oriental belong to the Río de la Plata viceroyalty; the Caribbean islands belong to Britain, France, the Netherlands, Denmark and Spain as they did then. Kabul is the capital of Afghanistan, Gondar of Ethiopia and Sana'a of Yemen; Mbanza Kongo is once again the capital of Kongo, also in the 1821 start.
+- 美国开局不再有法国、荷兰和摩洛哥盟友，法国参战时两国才结盟。独立战争由英国进攻、美国防守，三个美洲属邦一同参战；1783 年《巴黎条约》之前，战争不会再因为拖得久而结束，战场上的大胜仍可提前赢得独立。
+  The United States starts without French, Dutch and Moroccan allies; France becomes an ally when it enters the war. Britain is the attacker, and three American subject states fight at the side of the United States. Before the Treaty of Paris of 1783 the war no longer ends just because it has lasted long; a clear victory in the field can still win independence earlier.
+- 神圣罗马帝国有五个世俗选帝侯，信新教的选帝侯不再因信仰丢掉选票；汉诺威、劳恩堡和费尔登随英王联统，劳西茨随萨克森联统；维尔茨堡、明斯特等主教领由主教治理。
+  The Holy Roman Empire has five lay electors, and the Protestant ones no longer lose their vote because of their faith. Hanover, Lauenburg and Verden share the British king, Lusatia the Saxon ruler, and prince-bishops rule Würzburg, Münster and others.
+- 有具名统治者在位的国家由 132 个增加到 220 个，例如莫卧儿皇帝沙阿·阿拉姆二世、康提国王吉尔蒂·斯里·罗阇辛哈和水户藩主德川治保；马拉塔、梅瓦尔、斋浦尔和阿瓦尔汗国由幼主加摄政开局，其余国家仍由随机人物统治。
+  220 countries, up from 132, open with a named ruler, among them the Mughal emperor Shah Alam II, King Kirti Sri Rajasinha of Kandy and Tokugawa Harumori of Mito; the Marathas, Mewar, Jaipur and the Avar Khanate open with a child and a regent, and the others still get a random ruler.
+- 奥属尼德兰、蒂罗尔、克罗地亚等地由玛丽亚·特蕾莎统治，约瑟夫二世为继承人；那不勒斯、摩德纳、帕尔马、格鲁吉亚和尼泊尔有了当时的继承人；路易十六、乔治三世等君主显示正确的序号；重复或早已去世的人物已移除。
+  The Austrian Netherlands, Tyrol, Croatia and other Habsburg lands are ruled by Maria Theresa, with Joseph II as heir; Naples, Modena, Parma, Georgia and Nepal have their heirs of the time; Louis XVI, George III and others show the right number; duplicate and long-dead characters are gone.
+- 西非、马达加斯加等地的居民奉行各自的本地信仰，南洋各苏丹国信奉逊尼派。俄国、法国和普鲁士的部分任务目标按新的疆域重新设定。
+  The peoples of West Africa, Madagascar and other regions follow their own local faiths, and the sultanates of the archipelago are Sunni. Some mission goals of Russia, France and Prussia were reset to fit the new borders.
+
+#### 1821 开局 / The 1821 start
+
+- 地图大改，约 1,070 个地点换了主人：特拉布宗、塞浦路斯、米兰、曼托瓦、汤都、果阿等 35 个早已消失的国家不再出现。
+  The map has been reworked, with about 1,070 locations under another owner: 35 states that had long ceased to exist, such as Trebizond, Cyprus, Milan, Mantua, Tondo and Goa, are gone.
+- 汉诺威、萨克森、黑森-卡塞尔、阿散蒂、秘鲁、尼泊尔、也门、浩罕等国以真正的首都开局。
+  Hanover, Saxony, Hesse-Kassel, Asante, Peru, Nepal, Yemen, Kokand and others start with their real capitals.
+- 塞尔维亚、波斯尼亚、会议波兰、芬兰、普鲁士、荷尔斯泰因、摩德纳、撒丁和奥地利的边界按维也纳会议后的样子改正；劳恩堡归丹麦国王，黑山据有采蒂涅。
+  Serbia, Bosnia, Congress Poland, Finland, Prussia, Holstein, Modena, Sardinia and Austria have their borders of after the Congress of Vienna; Lauenburg belongs to the Danish king, and Montenegro holds Cetinje.
+- 墨西哥独立战争的对手是西班牙，古巴作为西班牙属地参战；危地马拉、上秘鲁和基多仍在西班牙一方，开局说明与地图一致。秘鲁总督区脱离西班牙之后，才会看到解放者的任务链。
+  The Mexican War of Independence is fought against Spain, with Cuba joining as a Spanish subject; Guatemala, Upper Peru and Quito are still on the Spanish side, and the texts of the start match the map. The Viceroyalty of Peru sees the Libertadores mission chain only once it has broken with Spain.
+- 有具名统治者在位的国家由 123 个增加到 179 个，例如高加索的叶尔莫洛夫、魏玛的卡尔·奥古斯特、黑山的佩塔尔一世和卡诺的易卜拉欣·达博；尼泊尔、印多尔、不伦瑞克、那格浦尔、特拉凡哥尔和斋浦尔由幼主加摄政开局，其余国家仍由随机人物统治。
+  179 countries, up from 123, open with a named ruler, among them Yermolov in the Caucasus, Karl August in Weimar, Petar I in Montenegro and Ibrahim Dabo in Kano; Nepal, Indore, Brunswick, Nagpur, Travancore and Jaipur open with a child and a regent, and the others still get a random ruler.
+- 梅特涅、玻利瓦尔、圣马丁等人不再出现两次，事件和决议改用同一个人；路易十八、乔治四世等君主显示正确的序号；朝鲜、撒丁、旁遮普和葡萄牙有了当时的继承人。
+  Metternich, Bolívar, San Martín and others no longer appear twice, and events and decisions use the same person; Louis XVIII, George IV and others show the right number; Korea, Sardinia, the Punjab and Portugal have their heirs of the time.
+- 东南亚的苏丹国改为逊尼派；西非、波斯尼亚、匈牙利、斯洛伐克、特兰西瓦尼亚、萨克森和印度北部居民的信仰更接近史实，瓦罕是伊斯玛仪派。
+  The sultanates of South-East Asia are Sunni; the faiths of the people of West Africa, Bosnia, Hungary, Slovakia, Transylvania, Saxony and northern India are closer to history, and Wakhan is Ismaili.
+- 大哥伦比亚、法国和墨西哥的部分任务目标按新的疆域重新设定，墨西哥的任务说明写明了条件。
+  Some mission goals of Gran Colombia, France and Mexico were reset to fit the new borders, and the Mexican missions now spell out their conditions.
+
+#### 1776 与 1821 的历史事件 / Historical events of 1776 and 1821
+
+- 美国独立战争、法国大革命、希腊独立战争、拉美独立等大事不再由几套事件反复讲，也不早于历史日期。
+  The American War, the French Revolution, the Greek War, Latin American independence and other great events are no longer told again and again by separate sets of events, and not before their time.
+- 历史事件会先看当下的局面：战争若已提前结束，就不会再有战役、割地或再次宣战；耶尼切里被废除后，不会再有耶尼切里兵变。
+  Historical events look at the present state first: if a war has ended early, no battle, land transfer or new declaration of war follows, and there is no Janissary mutiny once the Janissaries have been abolished.
+- 事件会送到当事国：迈索尔、阿里帕夏、两西西里、埃及、秘鲁与大清不再空等多年。俄国在这两个开局不再陷入混乱时期。
+  Events reach the countries they are about: Mysore, Ali Pasha, the Two Sicilies, Egypt, Peru and the Qing no longer wait for years. Russia no longer falls into the Time of Troubles in these two starts.
+- 1821 的希腊“伟大理想”与近代埃及两个局势到 1836 年若无定局，会以“悬而未决”收场，不再宣布没有发生的胜利；1776 的大西洋和约随局势的结局到来；圣索菲亚的钟声也一样，但那时君士坦丁堡须已易手。
+  If the Megali Idea and modern Egypt situations of 1821 are still open in 1836, they end undecided instead of announcing a victory that never happened; in 1776 the Treaty of the Atlantic comes with the ending of its situation, and so do the bells of Hagia Sophia if Constantinople has changed hands by then.
+- 暹罗、那不勒斯、旁遮普、丹麦、教皇国等国的介绍改为各自开局年份的情形。
+  The descriptions of Siam, Naples, the Punjab, Denmark, the Papal States and others fit the year of the start.
+
+#### 1204 与 1205 开局 / The 1204 and 1205 starts
+
+- 有具名统治者在位的国家由 141 个增加到 201 个（1205 开局为 199 个），例如麦加的盖塔达、里加主教阿尔布雷希特和尼泊尔的阿里·末罗；日本、西西里、香槟和也门由幼主加摄政开局，挪威（1204）和匈牙利（1205）也是如此。
+  201 countries, up from 141, open with a named ruler (199 in the 1205 start), such as Qatada of Mecca, Bishop Albert of Riga and Ari Malla of Nepal; Japan, Sicily, Champagne and Yemen open with a child and a regent, and so do Norway in 1204 and Hungary in 1205.
+- 基辅、吐蕃、占婆和喀什换上当天在位的统治者；东波美拉尼亚也由桑博尔一世在位；1204 还改了大理和米兰，1205 还改了波斯尼亚、乃蛮、阿图瓦、诺夫哥罗德和热那亚。
+  Kiev, Tibet, Champa and Kashgar open with the rulers who held power on that day, and so does Pomerelia with Sambor I; so do Dali and Milan in 1204, and Bosnia, the Naiman, Artois, Novgorod and Genoa in 1205.
+- 1204 开局：塞浦路斯和耶路撒冷由同一位国王艾默里统治。1205 开局：年幼的于格一世继承塞浦路斯，玛丽亚继承耶路撒冷，两国都由摄政治理。
+  1204 start: one king, Aimery, rules both Cyprus and Jerusalem. 1205 start: the young Hugh I has inherited Cyprus and Maria has inherited Jerusalem, each under a regent.
+- 明斯特、乌得勒支、列日等 12 个采邑主教区由主教治理；克罗地亚与匈牙利是联合，祖特芬和黑森分别是海尔德兰和图林根的封地；古吉拉特是印度教国家，高棉信奉大乘佛教，德里由艾伯克治理。
+  Bishops rule twelve prince-bishoprics, among them Münster, Utrecht and Liège; Croatia is in a union with Hungary, and Zutphen and Hesse are fiefs of Guelders and Thuringia; Gujarat is a Hindu state, the Khmer follow Mahayana Buddhism, and Aibak governs Delhi.
+- 1211 年夺取西辽的屈出律，就是开局时的那位乃蛮王子。
+  The Kuchlug who seizes Qara Khitai in 1211 is the Naiman prince of the start.
+
+#### 1444、1445 与 1460 开局 / The 1444, 1445 and 1460 starts
+
+- 1445 开局：大明不再在第一年丢掉宝船，船队开局就有六艘宝船旗舰。
+  1445 start: Ming no longer loses its treasure ships in the first year, and the fleet starts with six treasure flagships.
+- 土木之变的主要人物会活到自己的戏份结束，景泰帝被废后不再当继承人，几件事换了合适的插图。
+  The main figures of the Tumu crisis live until their part is over, the Jingtai Emperor is no longer an heir once he has been deposed, and several events have fitting pictures.
+- 1460 开局的三棵使命树有了符合该年的标题和文字。
+  Three mission trees of the 1460 start have titles and texts that fit the year.
+- 诺夫哥罗德和普斯科夫由市民大会推举领袖；图林根改为公国，哈萨与卡提夫一带叫贾卜里，山名氏当主在 1444、1445 年叫持丰；科尔沁、兀良哈三卫、察哈尔等有了十五世纪的介绍。
+  Novgorod and Pskov choose their leaders by veche; Thuringia is a duchy, al-Hasa and Qatif belong to the Jabrids, and the head of the Yamana is called Mochitoyo in 1444 and 1445; the Khorchin, the Uriankhai Three Guards, the Chahar and others have fifteenth-century descriptions.
+- 1444、1445、1460 和 1644 开局：主教和修道院领地在神圣罗马帝国里列为帝国教长。
+  1444, 1445, 1460 and 1644 starts: bishoprics and abbeys are listed as imperial prelates in the Holy Roman Empire.
+
+#### 其他开局 / Other starts
+
+- 361 至 1821 年的多个开局里，一批没有任何建筑的空城镇，有的补上了建筑，有的不再算城镇。
+  Several starts from 361 to 1821 had towns without a single building; they either have buildings now or no longer count as towns.
+- 1066 开局：达赫拉克、达莫特、恩纳里亚、多贝阿和阿布瓦布回到地图上，伊法特、阿洛迪亚、巴莱和巴格林拿回自己的首都。
+  1066 start: Dahlak, Damot, Ennarea, Dobe'a and al-Abwab are back on the map, and Ifat, Alodia, Bale and Baqlin hold their own capitals again.
+- 361、395、476 和 532 开局：两河流域的埃德萨重新是市场；在 361 开局，波斯要赢得尤利安局势，需要拿下的也是这座埃德萨。
+  361, 395, 476 and 532 starts: the Edessa in Mesopotamia is a market again; in the 361 start this is also the Edessa that Persia must take to win Julian's situation.
+- 532 开局：希木叶尔和奥斯特拉西亚的统治者改为基督徒。
+  532 start: the rulers of Himyar and Austrasia are Christians.
+- 769 和 1205 开局的首日事件只发给有关的国家，对立双方和旁观的邻国各有自己的文字。
+  The opening events of the 769 and 1205 starts go only to the countries concerned, with separate texts for each side and for the neighbours who look on.
+
+#### 各开局通用 / All starts
+
+- 六十个左右的特殊兵种要到自己的时代才能招募，1445 年不会再有风帆战列舰和波茨坦掷弹兵；17 个兵种有了结束年份。国民自卫军从 1789 年起才能招募，明朝宝船旗舰到 1500 年为止。
+  About sixty special units can be recruited only from their own age, so there are no more ships of the line or Potsdam grenadiers in 1445; 17 units have a last year. The National Guard can be raised from 1789, the Ming treasure flagship until 1500.
+- 1644、1776、1821 开局：近百处国名换成当时的名字，例如佐贺、土佐、会津、黑山、海得拉巴、斋浦尔、特拉凡哥尔和萨克森-迈宁根。
+  1644, 1776 and 1821 starts: nearly a hundred country names match the date, such as Saga, Tosa, Aizu, Montenegro, Hyderabad, Jaipur, Travancore and Saxe-Meiningen.
+- 中国、伊斯兰、西藏与印度的宗教论争事件换上了合乎各自传统的文字。
+  Religious debate events in China, the Islamic world, Tibet and India have texts that fit their own traditions.
 
 ### v140.3（只实机检查过开局第一天 / only day one checked in game）
 

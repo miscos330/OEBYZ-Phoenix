@@ -490,7 +490,14 @@ oe_clim_epidemic_yearly_pulse = {
 		}
 		every_country = {
 			limit = {
-				oe_main_mod_global_event_allowed = yes
+				# general gate without its contact test: the sickness ran ahead of the Europeans into realms that had never seen one
+				current_year >= 1200
+				is_rebel_country = no
+				NOT = { oe_is_fourth_rome_isolated_phase = yes }
+				OR = {
+					is_ai = yes
+					NOT = { has_variable = oe_player_global_flavor_cd }
+				}
 				num_locations >= 2
 				capital ?= { continent = continent:america }
 				OR = {

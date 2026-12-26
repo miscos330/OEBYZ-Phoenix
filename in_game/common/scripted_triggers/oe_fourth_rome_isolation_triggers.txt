@@ -39,6 +39,30 @@ oe_is_fourth_rome_isolated_phase = {
 	}
 }
 
+# Country scope. True for a realm in the Americas, Oceania or the far interior of Africa and Siberia that has
+# neither found nor been found by the great cities of the Old World. General events about printing presses,
+# mercenary companies or grand courts make no sense there. Christian and Muslim realms count as in contact.
+oe_is_beyond_old_world_contact = {
+	capital ?= {
+		OR = {
+			continent = continent:america
+			continent = continent:oceania
+			region = region:great_lakes_region
+			region = region:kongo_region
+			region = region:southern_africa_region
+			region = region:southern_africa_islands_region
+			region = region:east_siberia_region
+		}
+	}
+	NOT = { religion ?= { group = religion_group:christian } }
+	NOT = { religion ?= { group = religion_group:muslim } }
+	NOT = { has_discovered = location:constantinople }
+	NOT = { has_discovered = location:lisbon }
+	NOT = { has_discovered = location:cairo }
+	NOT = { has_discovered = location:dadu }
+	NOT = { has_discovered = location:malacca }
+}
+
 # Country scope. Canonical gate for Class A Old-World / Eurasia / Imperial showcase events & decisions.
 # Permanently blocks Fourth Rome exile countries AND 361-768 Late Antiquity campaigns from Old-World
 # medieval/early-modern events (Forbidden City, Eurasian Steppe, Old-World Mediterranean orders, etc.).
@@ -46,6 +70,7 @@ oe_main_mod_old_world_event_allowed = {
 	current_year >= 1200
 	is_rebel_country = no
 	NOT = { oe_is_fourth_rome_exile_country = yes }
+	NOT = { oe_is_beyond_old_world_contact = yes }
 }
 
 # Country scope. Canonical gate for Class A 1337-bookmark meta-showcase / centennial chronicle events
@@ -63,6 +88,7 @@ oe_main_mod_global_event_allowed = {
 	current_year >= 1200
 	is_rebel_country = no
 	NOT = { oe_is_fourth_rome_isolated_phase = yes }
+	NOT = { oe_is_beyond_old_world_contact = yes }
 	OR = {
 		is_ai = yes
 		NOT = { has_variable = oe_player_global_flavor_cd }
