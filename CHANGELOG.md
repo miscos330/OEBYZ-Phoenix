@@ -1,5 +1,174 @@
 # 凤凰计划更新日志 / Project Phoenix Changelog
 
+## v140.5（2026-12-27）
+
+适配 **EU5 1.4.10** ｜ 在 v140.4 基础上的更新 ｜ **不兼容旧版本存档，请新开一局** ｜ 编年史需要主模组
+Built for **EU5 1.4.10** | update on top of v140.4 | **Not compatible with old saves; please start a new game** | Chronicles needs the main mod
+
+**实机情况 / Test status：** v140.5 的全部 18 个开局都已实机载入并检查过第一天，其中 8 个在改正开局数据后又查了一遍；第一天以后的进程、事件和决议，v139.8 以来的改动都未实机复测。检查用的是主模组加编年史；国家命运、地图主题和 Glorp UI 适配没有随 v140.5 实机启动过。
+All 18 starts of v140.5 were loaded in the game and checked on day one, eight of them again after corrections to the start data; for later play, events and decisions, the changes since v139.8 have not been re-tested in the game. The checks used the main mod and Chronicles; National Destinies, the map styles and the Glorp UI adaptation were not started with v140.5.
+
+### 867 开局（编年史） / The 867 start (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 全部国家重新核对。西伯利亚、刚果、大湖区和冰岛等当时没有国家统治的地方，不再属于遥远的大国。
+  Every country has been checked again. Siberia, the Congo, the African Great Lakes and Iceland, which no state ruled at the time, no longer belong to distant realms.
+- 威塞克斯定都温切斯特，伦敦属于麦西亚；阿尔萨斯属于洛塔林吉亚，拉文纳属于教宗；科采尔统治下潘诺尼亚，臣属东法兰克；弗留利边区以奇维达莱为首府，克罗地亚以克宁为都，扎达尔和斯普利特属于达尔马提亚。
+  Wessex rules from Winchester and London is Mercian; Alsace belongs to Lotharingia and Ravenna to the Pope; Kocel holds Lower Pannonia under East Francia; the march of Friuli has its seat at Cividale, Croatia rules from Knin, and Zadar and Split belong to Dalmatia.
+- 巴里和克里特是穆斯林埃米尔国，阿格拉布定都凯鲁万，哈里发在萨迈拉，萨曼人统治的河中自成一国；特诺奇蒂特兰还没有建城，那里属于库尔瓦坎。
+  Bari and Crete are Muslim emirates, the Aghlabids rule from Kairouan, the Caliph resides in Samarra, and Transoxiana under the Samanids is a country of its own; Tenochtitlan is not founded yet and its site belongs to Culhuacan.
+- 四十多个国家改用当时的名字，例如斯特拉斯克莱德、普拉蒂哈拉、罗湿陀罗拘陀、鲁斯塔姆、萨法尔、归义军和静海军；新罗不再显示为高丽。
+  More than forty countries carry the names of their time, among them Strathclyde, the Pratihara, the Rashtrakuta, the Rustamids, the Saffarids and the Guiyi and Jinghai circuits; Silla is no longer shown as Goryeo.
+- 统治者重新核对：拜占庭由共治皇帝巴西尔一世掌权，教宗是尼古拉一世；阿布哈兹、塔奥-克拉尔杰蒂、卡赫季、瓶耆、马库里亚、卡普阿和归义军换上当时在位的人；加洛林各国同属加洛林家族，秃头查理、阿方索三世等君主显示正确的世次；补上多位王后、继承人和贵族家族。
+  Rulers checked again: the co-emperor Basil I holds power in Byzantium, and the pope is Nicholas I; Abkhazia, Tao-Klarjeti, Kakheti, Vengi, Makuria, Capua and the Guiyi Circuit have the ruler of the time; the Carolingian kingdoms share one house, and kings such as Charles the Bald and Alfonso III show the right number; several queens, heirs and noble houses were added.
+- 基辅信奉斯拉夫多神教，奥尔加与弗拉基米尔的受洗因此有了意义；留里克的诺夫哥罗德是君主国。
+  Kyiv follows Slavic polytheism, so the baptisms of Olga and Vladimir matter; Rurik's Novgorod is a monarchy.
+- 居民的民族与信仰重新校订：恒河平原和旁遮普以印度教徒为主，孟加拉和比哈尔是大乘佛教徒与印度教徒；波兰、波罗的海沿岸和罗斯的居民大多仍信旧神；匈牙利人还在黑海以北的草原，没有进入喀尔巴阡盆地；巴里、克里特、约克和可萨等国有了与统治者同信仰的居民。
+  Peoples and faiths have been revised: the Ganges plain and the Punjab are mainly Hindu, Bengal and Bihar Mahayana Buddhist and Hindu; most people of Poland, the Baltic shore and the Rus still keep the old gods; the Hungarians live on the steppe north of the Black Sea and have not yet entered the Carpathian Basin; Bari, Crete, York, the Khazars and others now have people of their rulers' faith.
+- 删去了许多后世才有的教派、改革、特权和建筑，例如较晚创建的修道院、主教座堂和城墙，更早的主教区和修道院保留；莫斯科、柏林、里加等当时还没有的城镇不再算城镇，乌普萨拉和渤海上京是城镇；伦敦、布拉格、诺夫哥罗德等由城市改为城镇，仍有作坊和市场；巴格达、长安、君士坦丁堡、科尔多瓦和京都的人口增加。
+  Many sects, reforms, privileges and buildings of later centuries are gone, such as monasteries, cathedrals and walls founded later, while older sees and houses stay; places such as Moscow, Berlin and Riga are no longer towns before they were founded, and Uppsala and the Supreme Capital of Balhae are; London, Prague, Novgorod and others are towns instead of cities and keep workshops and a market; Baghdad, Chang'an, Constantinople, Córdoba and Kyoto have more people.
+- 威塞克斯、阿拔斯、加洛林与罗斯的任务换成了真实的目标，提示会写明条件；九面开局卡片旗帜与地图一致。
+  The missions of Wessex, the Abbasids, the Carolingians and the Rus have real goals, and their tooltips state the requirement; nine lobby flags match the flags on the map.
+
+### 867 开局的新事件（编年史） / New events of the 867 start (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 新增 36 个历史事件，从 869 年讲到 1048 年，充实开局几个月之后到 10 世纪初的年份。
+  36 new historical events between 869 and 1048 fill out the quieter decades after the opening months.
+- 十组事件前后相连：保罗派、赞吉起义、美多德的弟子、保加利亚的集市与马扎尔人、沙州求旌节、新罗的赋税、菅原道真、伊本·哈夫逊、吴哥新城和伊本·法德兰出使。前面怎么选，会影响后面出不出现、怎么写。
+  Ten groups of events follow on from one another: the Paulicians, the Zanj revolt, the pupils of Methodius, the Bulgarian market and the Magyars, the envoys from Shazhou, the taxes of Silla, Sugawara no Michizane, Ibn Hafsun, the new city at Angkor, and the embassy of Ibn Fadlan. Earlier choices decide whether a later event comes and how it reads.
+- 有的选项会直接开战：萨法尔攻内沙布尔或巴格达、保加利亚攻拜占庭、马扎尔攻保加利亚、拜占庭攻克里特。
+  Some options start a war at once: the Saffarids against Nishapur or Baghdad, Bulgaria against Byzantium, the Magyars against Bulgaria, and Byzantium against Crete.
+
+### 1066 开局（编年史） / The 1066 start (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 疆域逐国核对：一百二十多个当时不存在的小国撤下，领土还给当时的王国。
+  Every realm was checked: more than 120 small states that did not exist yet are gone, and their land is back with the kingdoms of the day.
+- 巴格达的哈里发、阿勒颇、摩苏尔、非斯、阿尔梅里亚和第比利斯各自成国，其中巴格达和摩苏尔臣属塞尔柱；塞维利亚与托莱多是穆斯林泰法，那不勒斯是拉丁人的公国，冰岛是自由邦，诺夫哥罗德由基辅派来的王公统治，瓜州属于西夏。
+  The caliph in Baghdad, Aleppo, Mosul, Fez, Almería and Tiflis are countries of their own, Baghdad and Mosul as subjects of the Seljuks; Seville and Toledo are Muslim taifas, Naples is a Latin duchy, Iceland a commonwealth, a prince sent from Kyiv rules Novgorod, and Guazhou belongs to Western Xia.
+- 许多国家换到了当时的都城，例如萨拉戈萨、大理、克什米尔、匈牙利、格鲁吉亚、穆拉比特、阿基坦、埃塞俄比亚、朱罗和潘地亚。
+  Many realms have the capital of the time, among them Zaragoza, Dali, Kashmir, Hungary, Georgia, the Almoravids, Aquitaine, Ethiopia, the Cholas and the Pandyas.
+- 三十个国家由当年真正在位的人统治，包括穆拉比特的阿布·贝克尔、加纳的马宁、马赫迪耶的塔米姆、圭内斯的布莱泽因和奥洛莫乌茨的奥托；法国的腓力一世、匈牙利的绍洛蒙和荷兰的迪尔克五世年纪尚幼，由摄政理政。
+  Thirty countries start under the person who really ruled them, among them Abu Bakr of the Almoravids, Manin of Ghana, Tamim of Mahdia, Bleddyn of Gwynedd and Otto of Olomouc; Philip I of France, Solomon of Hungary and Dirk V of Holland are minors and start under a regent.
+- 君士坦丁十世、亨利四世、阿方索六世等君主显示正确的世次；一批出生年份和家族已更正，不再挂着后世才兴起的王朝。
+  Constantine X, Henry IV, Alfonso VI and others show the right number; a set of birth years and houses is corrected, and these rulers no longer carry dynasties that rose in later centuries.
+- 各地人口的民族与信仰重新校订，加纳和豪萨诸国开局信奉传统宗教，许多小国的君主与本国居民同族同信仰；删去了许多后世才有的城镇、汉萨商站、骑士团驻地、大学、主教座堂和城墙，更早的主教区和修道院保留。
+  Peoples and faiths have been revised across the map: Ghana and the Hausa states start with their traditional faiths, and the rulers of many small countries share the people and faith of their subjects; many towns, Hanseatic offices, houses of the military orders, universities, cathedrals and walls of later centuries are gone, while older sees and houses stay.
+- 亨利四世、罗伯特·吉斯卡尔和塞尔柱的任务可以正常推进；几面单色旗换成了有图案的旗。
+  The missions of Henry IV, Robert Guiscard and the Seljuks can be started and carried on; several one-colour flags have been replaced.
+- 三百四十多个国家不再套用东亚君主国的政体：蒙古、西伯利亚、非洲和北欧等地的二百一十多个小族群改为部落或草原汗国，其余改用本地区的君主制。
+  More than 340 countries no longer use the government of an East Asian monarchy: over 210 small peoples of Mongolia, Siberia, Africa, northern Europe and elsewhere are tribes or steppe hordes, and the others have a monarchy of their own region.
+
+### 1066 开局的新事件（编年史） / New events of the 1066 start (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 新增 36 个事件，从 1068 年的基辅一直讲到 1203 年的高丽，其中十一条是连锁，例如威尼斯的金玺诏书与九十年后的大搜捕、塔莱恩的两次交锋、英格兰王被俘与赎金。
+  36 new events, from Kyiv in 1068 to Goryeo in 1203, with eleven chains among them: the golden bull for Venice and the mass arrest ninety years later, the two fights at Tarain, and the captive king of England and his ransom.
+- 塞维利亚可以请穆拉比特人渡海，代价是交出阿尔赫西拉斯；拜占庭若处理不好两兄弟的请求，保加利亚可能重新独立；蒙古可以在青湖边推举铁木真为汗。
+  Seville can call the Almoravids across the strait, at the price of Algeciras; if Byzantium mishandles the request of two brothers, Bulgaria may return to the map; the Mongols can choose Temüjin as khan by the Blue Lake.
+
+### 867 与 1066 的旧事件与说明（编年史） / Older events and texts of 867 and 1066 (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 重复讲述或送错国家的故事已经理顺；对方国家已经不在时，多数故事不会再来。
+  Stories that were told twice or sent to the wrong country have been sorted out, and most no longer arrive after the state they speak of is gone.
+- 几十个选项不再白送钱，该花的钱要花。
+  Dozens of choices no longer hand out free money; what should cost gold now does.
+- 867 与 1066 开局各有 25 个国家有了自己的开局说明，例如萨曼、帕拉瓦、归义军、穆拉比特、完颜女真与巴格达的哈里发。
+  25 countries in each of the 867 and 1066 starts have their own opening description, among them the Samanids, the Pallavas, the Guiyi Circuit, the Almoravids, the Wanyan Jurchen and the caliph in Baghdad.
+- 开局说明、大厅与事件文字改正了一批史实，例如 1066 年的英格兰不再预先提到斯坦福桥之战；更多人名、地名与地图一致，例如萨迈拉、叙拉古和特弗里克；事件带来的 16 种加成有了自己的名称和说明。
+  Many facts in the lobby, the opening texts and the events are corrected; England in 1066, for example, no longer mentions Stamford Bridge before the battle. More names of people and places match the map, and 16 bonuses given by events have a name and description of their own.
+
+### 1644、1776 与 1821 开局（编年史） / The 1644, 1776 and 1821 starts (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 1776：重新核对德意志、瑞士、波兰、高加索和印度西南的边界，黑森-达姆施塔特自成一国。
+  1776: borders in Germany, Switzerland, Poland, the Caucasus and south-western India checked again; Hesse-Darmstadt is a country of its own.
+- 1821：巴林和科钦各自成国，巴林向英国朝贡，科钦臣属东印度公司；马拉巴尔和吉大港归东印度公司，班贾尔是逊尼派苏丹国，摩尔达维亚属摩尔达维亚文化，越南君主称皇帝。
+  1821: Bahrain and Cochin are countries of their own, Bahrain as a tributary of Britain and Cochin as a subject of the East India Company; Malabar and Chittagong belong to the Company; Banjar is a Sunni sultanate, Moldavia has Moldavian culture, and the ruler of Vietnam is titled emperor.
+- 1644：拿骚的锡根和迪伦堡有了自己的伯爵，鄂尔多斯和科尔沁信奉藏传佛教，莫卧儿的首都是阿格拉。
+  1644: Siegen and Dillenburg have their own counts of Nassau, the Ordos and Khorchin Mongols follow Tibetan Buddhism, and the Mughal capital is Agra.
+- 1776、1821：美洲和大洋洲居民信奉各自的本地信仰，越南中部以越南人为主，克拉科夫和维尔纽斯有大学。
+  1776 and 1821: the peoples of the Americas and Oceania follow their own faiths, central Vietnam is mostly Vietnamese, and Kraków and Vilnius have their universities.
+- 东印度公司局势认得海得拉巴等真正的印度国家，地图颜色和反英同盟也随之更正。
+  The East India Company situation recognises the real Indian powers such as Hyderabad, including map colours and the coalition against the Company.
+- 福州和波士顿的要塞回到了福建和马萨诸塞；1776 年上百位名人的出生地更合理。
+  The forts of Fuzhou and Boston stand in Fujian and Massachusetts, and over a hundred figures of 1776 have sensible birthplaces.
+
+### 其他开局（编年史） / Other starts (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 361 到 768：四十多个国家（在各开局里合计一百多处）改用本国居民的文化，例如苏塞克斯为盎格鲁-撒克逊文化；福建、湖南等地的国家不再顶着幽州、岭南的名字。361、395 和 476 开局取消了一批几百年后才建的城镇，特奥蒂瓦坎有了自己的城市。
+  361 to 768: more than forty countries (over a hundred entries across these starts) have the culture of the people who live there, such as Anglo-Saxon Sussex; countries in Fujian and Hunan no longer carry the names of Youzhou and Lingnan. In the 361, 395 and 476 starts, many towns founded centuries later are gone, and Teotihuacan has its own city.
+- 361 到 1205：删去了许多后世才有的大学、主教座堂、修道院和城墙，因此变空的城镇补上了城堡或基本建筑。1204 与 1205 的威尼斯和热那亚商站、医院骑士团驻地和日本各家庄园属于正确的主人；1644 起的开局删去了一批早已解散的修道院和停办的大学。
+  361 to 1205: many universities, cathedrals, monasteries and walls of later times are gone, and towns left empty by this have a castle or basic buildings. In 1204 and 1205, Venetian and Genoese trade offices, Hospitaller houses and the estates of the Japanese houses belong to the right owners; from 1644 on, a number of monasteries and universities that had already closed are gone.
+- 笈多、遮娄其、朱罗、雅达瓦等国的属国开局就在，不再一开局全部独立；阿兹特克、印加、帖木儿、清与朝鲜、德川幕府与琉球、莫卧儿与德干诸国开局是朝贡关系，不再变成普通附庸或消失。
+  The subjects of the Guptas, Chalukyas, Cholas, Yadavas and others are there from day one instead of being independent; the Aztecs, Incas, Timurids, Qing and Korea, the Tokugawa shogunate and Ryukyu, the Mughals and the Deccan sultanates begin with tributaries, which no longer turn into plain vassals or disappear.
+- 1204、1205：伊斯兰国家的教法与本国学派一致，古吉拉特是王国；1205 开局的丝路组织从第一天就在。
+  1204 and 1205: Muslim countries follow the law of their own school, and Gujarat is a kingdom; in the 1205 start the Silk Road league exists from the first day.
+
+### 各开局通用（编年史） / All starts (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 教宗、皇帝和多国君主显示正确的名字和世次；波斯的国家历史不再挂在佩里戈尔名下。
+  Popes, emperors and many other rulers show the right name and number, and the country history of Persia no longer appears under Périgord.
+- 一百多个决议和许多事件只属于某个开局，不再出现在更早或更晚的开局里；民族迁徙事件按各自的年代发生。
+  More than a hundred decisions and many events that belong to one start no longer appear in games begun earlier or later, and the migration events come in their own years.
+- 开局时尚未登场的国家，各有自己的首都、已知地图、信仰和政体，不再登记在君士坦丁堡；1821 年有三百八十多个美洲、亚洲、非洲等地的国家不再登记在巴黎。
+  Countries that do not yet exist at a start have their own capital, known map, faith and form of government instead of being registered in Constantinople; in 1821 more than three hundred and eighty countries of America, Asia, Africa and elsewhere are no longer registered in Paris.
+- 国家的已知地图改为自己所在的地区，各开局合计六百多处，大多在 867 和 1066 开局：北欧和西非各国不再认识中国，西藏和日本不再认识东欧；不少国家此前不认识自己的部分领地，现已补上。宗主国和属国、盟国现在都认识对方；各国也都认识与自己接壤的国家。
+  Countries now know their own part of the world, more than six hundred cases over all starts and most of them in 867 and 1066: Norse and West African countries no longer know China, nor do Tibet and Japan know eastern Europe; many countries did not know part of their own land, and now do. Overlords and subjects, and allies, now know each other; every country also knows the countries it borders.
+- 十二组任务补上了最后一步的标记，做完全部步骤就算完成，并发放整组的奖励，例如 867 年的威塞克斯、1066 年的塞尔柱和 1205 年的拉丁帝国；1066 年和 769、1205、1460 三个架空开局的 56 个任务，提示写明真正的完成条件。
+  Twelve mission groups can now be completed and pay the reward for the whole group, among them Wessex in 867, the Seljuks in 1066 and the Latin Empire in 1205; the tooltips of 56 missions in 1066 and in the What-If starts of 769, 1205 and 1460 state the real requirements.
+- 十多组任务、决议、兵种和成就此前写给了那个年代不存在的国家，现在相应的国家可以用到，例如 867 年的可萨、1066 年的大理和 1444 年的汉萨。
+  More than ten sets of missions, plus decisions, units and achievements, were tied to countries that did not exist in their era; the right countries can now use them, such as the Khazars in 867, Dali in 1066 and the Hansa in 1444.
+- 约四百个希腊语小地名换成了更自然的名字，例如阿克拉；中文约三百个有变化，去掉了多余的“翁”字。
+  About four hundred Greek names of smaller places have a more natural form, such as Ákra; about three hundred of them change in Chinese as well.
+
+### 主模组 / Main mod
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 伊本·赫勒敦、达·芬奇和米开朗琪罗的事件可以出现了。
+  The events of Ibn Khaldun, Leonardo da Vinci and Michelangelo can now happen.
+- 拜占庭任务“南望雅典”：遣使教宗谈成的结果会算进后面两步，平定伯罗奔尼撒时，拉丁骑士在亚该亚自己的首都集结。打开这棵任务树时，游戏不再不停地往日志里写错误。中文界面里，“拆除建筑”的提示会写出建筑的名字（原版译文漏了）。
+  Byzantine missions “Looking South to Athens”: what the envoys to the Pope achieve now counts in the two later steps, and in the step on the Peloponnese the Latin knights muster at Achaea's own capital. The open mission tree no longer keeps writing errors into the game's log. In Chinese, hints about a building that will be destroyed name it again (a slip in the base game's translation).
+- 声援里恩佐的决议只在 1347–1354 年可用。
+  Support for Cola di Rienzo is available from 1347 to 1354 only.
+- 改正了决议、事件和局势说明中与实际效果不符的数字和颜色，去掉了剧情、决议和国家说明里的国家代码；条顿骑士团和摩洛哥各有一个任务的提示改为与真正条件一致；几处写错对象的英文说明已改正，例如满者伯夷摄政的头衔。
+  Numbers and colours in decision, event and situation texts that did not match the actual effects are corrected, and country codes are taken out of story, decision and country texts; one mission tooltip each of the Teutonic Order and Morocco now states the real requirement; English descriptions that named the wrong thing are corrected, such as the title of Majapahit's regent.
+- 约 150 个译名改用统一的写法，例如教宗、伊儿汗国、萨法维、塞萨洛尼基、霍斯劳和金玺诏书；希腊宗教的说明恢复为完整版本。
+  About 150 Chinese names have one common spelling, and the description of Hellenism is back in its full form.
+- 佩里戈尔不再穿波斯宫廷服饰，津巴布韦的君主有了宫廷服饰。
+  Périgord no longer wears Persian court dress, and the rulers of Zimbabwe have a court dress.
+- 购买或出售地块的外交提议会说明是谁向谁买卖，不再写成宗主国的命令。
+  Offers to buy or sell a location say who is buying and who is selling, instead of reading like an overlord's order.
+
+### 其他子模组 / Other packages
+
+- 国家命运深度整合改正了五处中文文字和授权说明里的一个文件名；兼容桥、三个地图主题和 Glorp UI 适配只同步版本号，内容不变。v140.4 的实机检查只启用了主模组和编年史，其他各包未实机复测。
+  National Destinies Deep Integration corrects five Chinese texts and one file name in the licence note; the bridge, the three map themes and the Glorp UI adaptation only sync the version number, with unchanged content. In the in-game check of v140.4, only the main mod and Chronicles were enabled; the other packages are not yet tested in the game.
+- 各包的说明写清了顺序和冲突：用深度整合时，不要再开国家命运原版、它的单独汉化或兼容桥；Glorp UI 适配不需要、也不能与原版 Glorp UI 同开。
+  The package descriptions spell out order and conflicts: with Deep Integration, do not enable the original National Destinies, its separate Chinese translation or the bridge; the Glorp UI adaptation neither needs nor tolerates the original Glorp UI.
+
 ## v140.4（2026-12-26）
 
 适配 **EU5 1.4.10** ｜ 在 v140.3 基础上的更新 ｜ **不兼容旧版本存档，请新开一局** ｜ 编年史需要主模组

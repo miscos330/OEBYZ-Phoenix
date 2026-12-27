@@ -54,10 +54,9 @@
 		duration = 90
 		bypass = {
 			NOT = {
-			province:thessaly_province = {
-				any_location_in_province = {
-					count = all # FIX 2026-11-17: every_ is an effect iterator
-					owner = c:BYZ
+			province_definition:thessaly_province = {
+				any_location_in_province_definition = {
+					owner ?= c:BYZ
 				}
 			}
 			}
@@ -70,14 +69,16 @@
 		on_persistent_completion = {
 			if = {
 				limit = {
-					province:thessaly_province = {
-						any_location_in_province = {
+					province_definition:thessaly_province = {
+						any_location_in_province_definition = {
+							owner ?= c:BYZ
 							has_building = building_type:oe_byz_bad_thief_greek
 						}
 					}
 				}
-				province:thessaly_province = {
-				every_location_in_province = {
+				province_definition:thessaly_province = {
+				every_location_in_province_definition = {
+					limit = { owner ?= c:BYZ has_building = building_type:oe_byz_bad_thief_greek }
 					destroy_building = "building(building_type:oe_byz_bad_thief_greek|c:BYZ)"
 				}
 				}
@@ -172,7 +173,7 @@
 				if = {
 			limit = {
 				NOT = {
-					has_variable = oe_byz_mission_2_NAP_success
+					root = { has_variable = oe_byz_mission_2_NAP_success }
 				}
 			}
 			create_mercenary = {
@@ -191,7 +192,7 @@
 				if = {
 			limit = {
 				NOT = {
-					has_variable = oe_byz_mission_2_SIC_success
+					root = { has_variable = oe_byz_mission_2_SIC_success }
 				}
 			}
 			create_mercenary = {
@@ -211,7 +212,7 @@
 				if = {
 			limit = {
 				NOT = {
-					has_variable = oe_byz_mission_2_VEN_success
+					root = { has_variable = oe_byz_mission_2_VEN_success }
 				}
 			}
 			create_mercenary = {
@@ -230,7 +231,7 @@
 				if = {
 			limit = {
 				NOT = {
-					has_variable = oe_byz_mission_2_GEN_success
+					root = { has_variable = oe_byz_mission_2_GEN_success }
 				}
 			}
 			create_mercenary = {
@@ -305,12 +306,12 @@
 				if = {
 			limit = {
 				NOT = {
-					has_variable = oe_byz_mission_2_NAP_success
+					root = { has_variable = oe_byz_mission_2_NAP_success }
 				}
 			}
 			create_mercenary = {
 				name = oe_unit_latin_knight
-				home = c:ATH.capital
+				home = c:ACH.capital
 				categories = {
 					army_heavy_cavalry = 1
 					army_light_cavalry = 1
@@ -325,12 +326,12 @@
 				if = {
 			limit = {
 				NOT = {
-					has_variable = oe_byz_mission_2_SIC_success
+					root = { has_variable = oe_byz_mission_2_SIC_success }
 				}
 			}
 			create_mercenary = {
 				name = oe_unit_latin_knight
-				home = c:ATH.capital
+				home = c:ACH.capital
 				categories = {
 					army_light_cavalry = 1
 					army_light_infantry = 2
@@ -344,12 +345,12 @@
 				if = {
 			limit = {
 				NOT = {
-					has_variable = oe_byz_mission_2_VEN_success
+					root = { has_variable = oe_byz_mission_2_VEN_success }
 				}
 			}
 			create_mercenary = {
 				name = oe_unit_latin_knight
-				home = c:ATH.capital
+				home = c:ACH.capital
 				categories = {
 					army_heavy_cavalry = 1
 					army_light_infantry = 1
@@ -363,12 +364,12 @@
 				if = {
 			limit = {
 				NOT = {
-					has_variable = oe_byz_mission_2_GEN_success
+					root = { has_variable = oe_byz_mission_2_GEN_success }
 				}
 			}
 			create_mercenary = {
 				name = oe_unit_latin_knight
-				home = c:ATH.capital
+				home = c:ACH.capital
 				categories = {
 					army_heavy_cavalry = 1
 					army_light_infantry = 1
@@ -467,10 +468,9 @@
 		icon = global_supply_limit_modifier_advance_5
 		requires = { oe_byz_missions_athens_V }
 		enabled = {
-			province:attica_province = {
-				any_location_in_province = {
-					count = all # FIX 2026-11-17: every_ is an effect iterator
-					owner = c:BYZ
+			province_definition:attica_province = {
+				any_location_in_province_definition = {
+					owner ?= c:BYZ
 				}
 			}
 			at_war = no
@@ -480,9 +480,10 @@
 		}
 		duration = 90
 		on_persistent_completion = {
-			province:attica_province = {
-				every_location_in_province = {
+			province_definition:attica_province = {
+				every_location_in_province_definition = {
 					limit = {
+						owner ?= c:BYZ
 						NOT = {
 							OR = {
 								this = location:atalanti

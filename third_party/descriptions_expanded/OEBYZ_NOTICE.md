@@ -9,7 +9,6 @@ that mod's description texts and adds its own.
 Byte-identical copies of version 1.2.3 (SHA-256):
 
 - `in_game/localization/simp_chinese/lde_history_entries_l_simp_chinese.yml` `ef6b9f980ac86953bb84a3a9c597b2e4aacd2438b930bddb134130283672ee5b`
-- `in_game/localization/english/replace/lde_history_entries_replace_l_english.yml` `bef0c846b82f1928a9c824ee96fd293dd595daec55cfb1c8ec97ef8dbebb2c03`
 - `LICENSE` `98d215b1d5affaf6e75e6e1d7b2df3b945b5dfd3479ad700d5c2807dd08609ea`
 - `LICENSES/CC-BY-SA-4.0.txt` `091d08965bb70d444daccb62c5bcc4345cd4d6a65267da1f06564c95d25d9abb`
 - `LICENSES/MIT.txt` `7789db1e9db4f7dedd32ba79638aa49f6fa1dc4d15fda491cf89923826781343`
@@ -34,7 +33,14 @@ Byte-identical copies of version 1.2.3 (SHA-256):
   all other lines are unchanged from version 1.2.3.
 - `in_game/localization/simp_chinese/replace/lde_history_entries_replace_l_simp_chinese.yml` (upstream SHA-256 `ee2c2fbce3d7c5b13a0b3b80550e8588a998ea15fd4ccfda70147e6db1a33ea2`):
   aligned two invalid god references (`chaac_god` and `dzahui_god`) to `tlaloc_god` matching the English replace file and EU5 1.4.9 god database;
+  since v140.5 the opening of `yazidi_group_desc` names the Yazidis, `folk_caribbean_group_desc` uses the existing key `caribbean_region`,
+  and `jain_desc` uses the existing key `dharmic` (was `dharmic_ADJ`);
   all other lines are unchanged from version 1.2.3.
+- `in_game/localization/english/replace/lde_history_entries_replace_l_english.yml` (upstream SHA-256 `bef0c846b82f1928a9c824ee96fd293dd595daec55cfb1c8ec97ef8dbebb2c03`):
+  since v140.5, corrected references that EU5's own texts
+  have wrong: `worship_chinchaycamac_desc` names `chinchaycamac_god` (was `uscovilca_god`), `worship_phi_water_god_desc` names `phi_water_god`
+  (was `phi_heaven_god`), `manichaean_group_desc`, `jain_desc` and `folk_caribbean_group_desc` use the existing keys `manichaean_group`,
+  `dharmic` and `caribbean_region`; all other lines are unchanged from version 1.2.3.
 - `in_game/gui/zz_lde_history_tooltips.gui`: tiered history blocks — 4-tier Country (`oe_chron_lde_country_desc` -> `oe_lde_country_desc` -> `lde_country_desc` -> `oe_lde_country_fallback`), 3-tier Culture (`oe_chron_lde_culture_desc` -> `oe_lde_culture_desc` -> `lde_culture_desc`), and 2-tier Dynasty (`oe_lde_dynasty_desc` -> `lde_dynasty_desc`). Nothing else in the file is changed.
 - `in_game/common/customizable_localization/oe_lde_overlay.txt`, `in_game/common/customizable_localization/oe_chron_lde_overlay.txt`, and `main_menu/localization/*/oe_lde_overlay_l_*.yml`:
   55 new descriptions for countries, dynasties and cultures not covered by Descriptions Expanded, 148 era-aware country entries, 16 Tier-4 universal country fallbacks (kept strictly after Descriptions Expanded), 2 empty cross-mod Chronicles VFS stubs (`oe_chron_lde_country_desc`, `oe_chron_lde_culture_desc` in `oe_chron_lde_overlay.txt`), and 8 adapted ones:
