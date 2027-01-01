@@ -1,5 +1,130 @@
 # 凤凰计划更新日志 / Project Phoenix Changelog
 
+## v140.6（2027-01-01）
+
+适配 **EU5 1.4.10** ｜ 在 v140.5 基础上的更新 ｜ **不兼容旧版本存档，请新开一局** ｜ 编年史需要主模组
+Built for **EU5 1.4.10** | update on top of v140.5 | **not compatible with old saves; please start a new game** | Chronicles requires the main mod
+
+**实机情况：**v140.6 的全部 18 个开局都已实机载入并检查过第一天；第一天以后的进程、事件和决议，v139.8 以来的改动都未实机复测。
+
+**Test status:** All 18 starts of v140.6 were loaded in the game and checked on day one; for later play, events and decisions, the changes since v139.8 have not been re-tested in the game.
+
+### 实机检查 / In-game checks
+
+- 全部 18 个开局都用主模组加编年史载入并检查过第一天。国家命运、地图样式和 Glorp UI 适配没有随 v140.6 启动过。
+  All 18 starts were loaded with the main mod and Chronicles and checked on day one. National Destinies, the map styles and the Glorp UI adaptation were not started with v140.6.
+
+### 867 与 1066 开局（编年史） / The 867 and 1066 starts (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 867 年的教皇国恢复为教权国，由教宗选举产生继任者；威尼斯恢复为共和国，由总督选举产生元首。两国的法律也改得与政体相配。那不勒斯按萨利克法继承。
+  In 867 the Papal States are a theocracy again and choose their ruler by papal election, and Venice is a republic again and elects its doge. Their laws now fit these governments. Naples follows Salic succession.
+- 867 年的本笃会改随当时西方教会的信仰，这样才能选出自己的首领。
+  In 867 the Benedictines follow the faith of the western church of the day, which they need in order to choose a head of their own.
+- 印度尼西亚、菲律宾、台湾和婆罗洲等地的 51 个岛屿小国改为部落政体，其中 867 年 26 个，1066 年 25 个。867 年的那 26 个，起始科技等级由 3 降为 1。
+  51 small island realms in Indonesia, the Philippines, Taiwan and Borneo are tribes now, 26 in 867 and 25 in 1066. The 26 in 867 start at technology level 1 instead of 3.
+- 1066 年有 12 个小国与邻国重名，其实是同一个国家的两块。它们的 66 处土地并入达莫特、博尔古、果洛、卡布、孔格、哥那威、姆扎卜、努佩、韦哈勒、亚滕加和桑给巴尔。
+  In 1066 twelve small realms shared their name with a neighbour and were really parts of the same country. Their 66 locations now belong to Damot, Borgu, Golog, Kaabu, Kong, Konawe, Mzab, Nupe, Wehale, Yatenga and Zanzibar.
+- 1066 年另有三个同名国家改用自己的名字：乌戈通（原来也叫伊费）、纳土纳（原来也叫廖内）和绒布（原来也叫安多）。
+  Three more realms of 1066 that shared a name have one of their own: Ughoton (was a second Ife), Natuna (was a second Riau) and Rongpo (was a second Amdo).
+- 1066 年的波斯尼亚是君主国，按半萨利克法继承。
+  Bosnia in 1066 is a monarchy with semi-Salic succession.
+- 1066 年信奉基督合性派的巴津和信奉博里泛灵论的扎造不再带有伊斯兰教法学派。
+  In 1066 Miaphysite Bazin and Zazzau of the Bori faith no longer have an Islamic school of law.
+- 编年史的九个骑士团和禁卫组织从创立年份起才能出现，例如嘉德骑士团是 1348 年。
+  Nine orders and guards of Chronicles can exist from their founding year only, such as the Garter from 1348.
+
+### 1204 与 1205 开局（编年史） / The 1204 and 1205 starts (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 冰岛是独立的自由邦，由法律宣讲人哈尔·吉祖拉松主持，不再臣属挪威；格陵兰仍属挪威。
+  Iceland is an independent commonwealth led by the lawspeaker Hallr Gizurarson and no longer a Norwegian subject; Greenland stays Norwegian.
+- 医院骑士团驻守叙利亚的马尔加特（游戏里是巴尼亚斯），由大团长葡萄牙的阿方索率领，与耶路撒冷和的黎波里结盟；罗得岛归尼西亚。骑士团的任务要先拿下罗得岛、尼科西亚、安条克或耶路撒冷才能开始，部分事件要等拿下罗得岛。
+  The Knights Hospitaller hold Margat in Syria (Baniyas in the game) under grand master Afonso of Portugal and are allied with Jerusalem and Tripoli; Rhodes belongs to Nicaea. Their missions open once they hold Rhodes, Nicosia, Antioch or Jerusalem, and some events wait until they hold Rhodes.
+- 安纳托利亚的突厥居民由约 32% 降到约 13%，多出的人口改为当地的希腊人、亚美尼亚人等，各地总人口不变。罗姆苏丹国境内仍有大批突厥人。
+  Turkic peoples fall from about 32% to about 13% of the population of Anatolia; the rest are Greeks, Armenians and other local peoples again, with the total of every location unchanged. The Sultanate of Rum still has a large Turkic population.
+- 波斯、呼罗珊、新月沃土和高加索不再有过早到来的蒙古和卫拉特居民，西辽除外。阿尔图格和阿赫拉特有了自己的突厥居民，忽希斯坦和图尔希兹最大的信仰仍是伊斯玛仪派。
+  Persia, Khorasan, the Fertile Crescent and the Caucasus no longer have Mongol and Oirat settlers who came only later, except in Qara Khitai. The Artuqids and Akhlat have Turks of their own, and Ismailis remain the largest group in Quhistan and Turshiz.
+- 1204、1205 年拉丁帝国和罗姆苏丹国开局接受与容忍的文化减少，但仍略高于容纳能力。
+  In 1204 and 1205 the Latin Empire and the Sultanate of Rum start with fewer accepted and tolerated cultures; both are still somewhat above their cultural capacity.
+
+### 1444、1445 与 1460 开局（编年史） / The 1444, 1445 and 1460 starts (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 吕贝克是有领地的帝国自由市，有自己的任务。汉萨同盟改为没有领地的商站组织，吕贝克、汉堡和不来梅是成员；格雷沃斯米伦归梅克伦堡。
+  Lübeck is a free imperial city with its own land and has its own missions. The Hansa is a trading league without land whose members are Lübeck, Hamburg and Bremen; Grevesmühlen belongs to Mecklenburg.
+- 明朝的六个土司保留土司身份，明朝不能再直接吞并它们。1644 年有两个土司也是如此。
+  Six tusi of the Ming keep that status, so the Ming can no longer annex them directly. The same goes for two tusi in 1644.
+
+### 1821 年的大清（编年史） / The Qing in 1821 (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 1821 年的大清和 1644、1776 年用同一套国家内容，包括任务、决议、事件、内阁行动和局势，各项内容仍按年份开放，国名仍是“清”。原来的十个朝贡国与附庸不变。
+  The Qing of 1821 share the content of the 1644 and 1776 Qing, including missions, decisions, events, cabinet actions and situations, each still within its own years, and are still called Qing. Their ten tributaries and vassals are unchanged.
+
+### 其他开局（编年史） / Other starts (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 各开局调整了国教和法律的先后次序。以前七百多个国家开局会丢掉写好的教育法或宫廷法，现在应当能保留。
+  Faith and laws are now set in a different order at the start. More than seven hundred countries used to lose the education or court law written for them on day one and should now keep it.
+- 1444、1445、1460 和 1644 年合计 257 个国家用回各自的起始科技等级，例如塞浦路斯、教皇国、那不勒斯、非斯和埃塞俄比亚。
+  In 1444, 1445, 1460 and 1644 a total of 257 countries have their own starting technology level back, among them Cyprus, the Papal States, Naples, Fez and Ethiopia.
+- 贵霜的法律、特权、内阁行动、任务、事件和局势只在 361 年开局出现；650 年以前的其他开局仍可以按条件建立大贵霜。
+  The laws, privileges, cabinet actions, missions, events and situation of the Kushans appear only in the 361 start; Greater Kushan can still be formed in other starts before 650.
+- 南北朝局势里有两个事件只在 532 年以前发生。632 年的旧大保加利亚有了自己的国家介绍。
+  Two events of the Northern and Southern Dynasties situation happen only before 532. Old Great Bulgaria has its own country history in 632.
+- 1445、1644 和 1776 年补上了几处缺少的地图知识，例如 1644 年的阿曼与葡萄牙、1776 年的迈索尔与英国。
+  A few gaps in known maps are closed in 1445, 1644 and 1776, for example between Oman and Portugal in 1644 and between Mysore and Britain in 1776.
+
+### 地名与说明文字（编年史） / Place names and descriptions (Chronicles)
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 中英文各删去 2,275 个机械拼成的地名，改用原来的地名；59 个希腊地名与主模组统一。
+  2,275 place names that had been put together mechanically are gone in each language, and the original names are back; 59 Greek names match the main mod.
+- 314 个历史加成有了中文说明，297 个有了英文说明，不再只有占位文字；几个加成改了名称，例如“罗马紫衣薪火”。
+  314 historical modifiers have a real description in Chinese and 297 in English instead of placeholder text; a few modifiers have a new name, such as Flame of Roman Renewal.
+
+### 主模组 / Main mod
+
+本节改动只实机检查过开局第一天，第一天以后的内容未实机复测。
+Of the changes in this section only day one of each start was checked in the game; later play is not yet tested in the game.
+
+- 拜占庭任务“南望雅典”里，占有摩里亚和希腊北部的条件仍是八成土地，现在只计算能够占有的地点，不再把山地和湖泊算进去。
+  The Byzantine missions “Looking South to Athens” still ask for 80% of the Morea and of northern Greece but now count only locations that can be owned, not mountains and lakes.
+- 英国任务“联合法案”现在要求大不列颠 234 个可占地点中的 188 个；以前把不能占有的地点也算进去，几乎不可能完成。苏格兰高地和低地的几个条件也只计算可占地点。
+  The British mission for the Act of Union now asks for 188 of the 234 locations in Great Britain that can be owned; it used to count locations that cannot be owned too, which put the goal all but out of reach. Several conditions on the Scottish Highlands and Lowlands count only such locations too.
+- 阿提卡的农业任务要先占有能领到奖励的土地才能开始，只有雅典和阿塔兰蒂时不能开始。
+  The farming mission in Attica starts only once you own land that can receive the reward; Athens and Atalanti alone are not enough.
+- 卡斯蒂利亚、西班牙、葡萄牙、英格兰、大不列颠和法国的跨大西洋克里奥尔帝国宪章从 1492 年起才能颁布。
+  The Transatlantic Creole Imperial Charter of Castile, Spain, Portugal, England, Great Britain and France is available from 1492.
+- 通用贸易任务要求有一个城镇或城市港口，目标不存在时会跳过最后的海运一步；首都经济任务在目标市场消失时中止。
+  The generic trade missions need a port in a town or city, and the last maritime step is skipped if it has no target; the capital economy mission ends if its market disappears.
+- 修正 24 条原版中文文字，例如枢机主教、独立战争目标、宗教团体成员和移民条约的提示。
+  24 Chinese texts of the base game are corrected, such as the hints on cardinals, the war goal for independence, members of religious orders and the migration treaty.
+- 八个骑士团和禁卫兄弟会从 1337 年起才能出现，更早的开局不再列出。
+  Eight orders and guard brotherhoods can exist from 1337 only and are no longer listed in earlier starts.
+- 1337 年的元朝现在符合玄甲与赤羽先锋兄弟会的条件，与建立它的决议一致。
+  The Yuan of 1337 now meet the conditions of the Brotherhood of the Xuanjia & Red-Plume Vanguard, in line with the decision that founds it.
+
+### 其他子模组 / Other packages
+
+- 国家命运深度整合：努比亚和马里亚纳的占地比例只计算可占地点，以前把不能占有的地点也算进去，几乎达不到。其他内容与 v140.5 相同。同时开着编年史时，1821 年的大清可能会弹出一次“满洲的命运”选择。未实机复测。
+  National Destinies Deep Integration: the land shares for Nubia and the Marianas count only locations that can be owned; before, locations that cannot be owned counted too, which put them all but out of reach. Everything else is identical to v140.5. With Chronicles enabled, the Qing of 1821 may get the choice “The Manchu Destiny” once. Not yet tested in the game.
+- 兼容桥、三个地图样式和 Glorp UI 适配只同步版本号，内容与 v140.5 相同，未实机复测。
+  The bridge, the three map styles and the Glorp UI adaptation only sync the version number, with content identical to v140.5; not yet tested in the game.
+
 ## v140.5（2026-12-27）
 
 适配 **EU5 1.4.10** ｜ 在 v140.4 基础上的更新 ｜ **不兼容旧版本存档，请新开一局** ｜ 编年史需要主模组

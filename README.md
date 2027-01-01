@@ -1,4 +1,4 @@
-# 凤凰计划 Project Phoenix — v140.5（EU5 1.4.10）
+# 凤凰计划 Project Phoenix — v140.6（EU5 1.4.10）
 
 - 适配 / Built for: Europa Universalis V 1.4.10「Río Salado」（官方 DLC 全开 / official DLC enabled）
 - 不兼容旧存档，请新开一局。/ Not compatible with old saves; please start a new game.
@@ -14,6 +14,17 @@
   The changes listed under “Fixes in Chronicles” need Chronicles (3844848618); they take effect only with Chronicles enabled.
 
 ## 主模组本包的改动 / Changes in this package
+
+### v140.6
+
+- 本版第一天以后的内容未实机复测。拜占庭与英国的领地比例只计算可占地点。联合法案要求玩家拥有大不列颠 234 个可占地点中的 188 个。农业任务须有能领取奖励的土地。
+  Play after day one of this version is not yet tested in the game. Byzantine and British territorial shares now count ownable locations. Players need 188 of Britain's 234 ownable locations for the Act of Union. The Attic farming task requires suitable land.
+- 跨大西洋克里奥尔帝国宪章从 1492 年起开放。通用贸易任务要求城镇港口。首都经济任务在目标市场消失时中止。修正了 24 处原版中文提示。
+  The Transatlantic Creole Imperial Charter opens in 1492. Generic trade missions require an urban port. Capital economy missions end if the selected market disappears. Updated 24 Chinese tooltips.
+- 八个骑士团和禁卫兄弟会从 1337 年起才能出现，更早的开局不再列出。
+  Eight orders and guard brotherhoods can exist from 1337 only and are no longer listed in earlier starts.
+- 1337 年的元朝现在符合玄甲与赤羽先锋兄弟会的条件，与建立它的决议一致。
+  The Yuan of 1337 now meet the conditions of the Brotherhood of the Xuanjia & Red-Plume Vanguard, in line with the decision that founds it.
 
 ### v140.5（只实机检查过开局第一天 / only day one checked in the game）
 

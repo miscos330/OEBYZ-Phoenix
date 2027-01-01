@@ -281,6 +281,10 @@ REPLACE:capable_cabinet = {
 
 # --- From in_game/common/missions/generic_capital_economy_mission_pack.txt (1 block) ---
 REPLACE:generic_capital_economy = {
+	abort = {
+		NOT = { exists = scope:mission_target_market }
+		NOT = { exists = var:mission_target_market }
+	}
 	icon = generic_capital_economy 
 	repeatable = yes
 	player_playstyle = administrative
@@ -591,7 +595,7 @@ REPLACE:generic_capital_economy = {
 				data = name
 			}
 			visible = {
-				scope:mission_target_market = {
+				scope:mission_target_market ?= {
 					NOT = { is_export_banned = root }
 				}
 				goods_category = produced
@@ -930,7 +934,7 @@ REPLACE:generic_capital_economy = {
 					has_variable = mission_target_goods 
 					has_variable = mission_target_market
 				}
-				scope:mission_target_market = {
+				scope:mission_target_market ?= {
 					any_export = {
 						owner ?= root
 						goods = root.var:mission_target_goods
@@ -940,7 +944,7 @@ REPLACE:generic_capital_economy = {
 			}
 			trigger_else_if = {
 				limit = { has_variable = mission_target_market }
-				scope:mission_target_market = {
+				scope:mission_target_market ?= {
 					any_export = {
 						owner ?= root
 						trade_profit > 0
@@ -962,7 +966,7 @@ REPLACE:generic_capital_economy = {
 					limit = {
 						exists = root.var:mission_target_goods
 					}
-					scope:mission_target_market = {
+					scope:mission_target_market ?= {
 						random_export = {
 							limit = {
 								owner ?= root
@@ -1008,7 +1012,7 @@ REPLACE:generic_capital_economy = {
 		enabled = {
 			trigger_if = {
 				limit = { has_variable = mission_profit_to_beat }
-				scope:mission_target_market = {
+				scope:mission_target_market ?= {
 					any_export = {
 						owner ?= root
 						goods = root.var:mission_target_goods
@@ -1039,7 +1043,7 @@ REPLACE:generic_capital_economy = {
 		icon = merchant_power_from_maritime_reformation_advance
 		requires = { mission_embrace_capital_economy }
 		enabled = {
-			scope:mission_target_market = {
+			scope:mission_target_market ?= {
 				has_merchant = root
 				used_merchant_capacity = {
 					country = root
@@ -1105,7 +1109,7 @@ REPLACE:generic_capital_economy = {
 		enabled = { 
 			trigger_if = {
 				limit = { has_variable = mission_task_merchant_capacity_increase }
-				scope:mission_target_market = {
+				scope:mission_target_market ?= {
 					merchant_capacity = {
 						country = root
 						value >= root.var:mission_task_merchant_capacity_increase
@@ -1132,7 +1136,7 @@ REPLACE:generic_capital_economy = {
 		enabled = { 
 			trigger_if = {
 				limit = { has_variable = mission_task_merchant_power_increase }
-				scope:mission_target_market = {
+				scope:mission_target_market ?= {
 					merchant_power_in_market = {
 						country = root
 						value >= root.var:mission_task_merchant_power_increase
@@ -1162,7 +1166,7 @@ REPLACE:generic_capital_economy = {
 		icon = merchants_and_trade
 		requires = { mission_expand_merchant_capacity }
 		enabled = { 
-			scope:mission_target_market = {
+			scope:mission_target_market ?= {
 				any_export = {
 					owner ?= root
 					trade_profit > 0
@@ -1182,7 +1186,7 @@ REPLACE:generic_capital_economy = {
 		icon = merchant_power_from_maritime_reformation_advance
 		requires = { mission_expand_merchant_power }
 		enabled = { 
-			scope:mission_target_market = {
+			scope:mission_target_market ?= {
 				any_import = {
 					owner ?= root
 					trade_profit > 0
@@ -1216,7 +1220,7 @@ REPLACE:generic_capital_economy = {
 		enabled = { 
 			trigger_if = {
 				limit = { has_variable = mission_task_total_goods_value_increase }
-				scope:mission_target_market = {
+				scope:mission_target_market ?= {
 					total_goods_value_traded > root.var:mission_task_total_goods_value_increase
 				}
 			}
@@ -4297,7 +4301,7 @@ REPLACE:generic_trade = {
 
 	enabled = {
 		exists = capital.market
-		has_ports = yes
+		num_of_non_rural_ports > 0
 		num_of_non_rural > 0
 		has_embraced_institution = institution:banking
 	}
@@ -4895,8 +4899,9 @@ REPLACE:generic_trade = {
 		icon = continental_trade
 		requires = { mission_build_entrepot mission_burgher_privileges mission_protect_our_coasts }
 		final = yes
+		bypass = { NOT = { exists = scope:target_maritime_mission_location } }
 		enabled = {
-			scope:target_maritime_mission_location = {
+			scope:target_maritime_mission_location ?= {
 				location_maritime_presence_power = {
 					country = ROOT
 					value >= root.var:target_location_maritime_presence_variable
